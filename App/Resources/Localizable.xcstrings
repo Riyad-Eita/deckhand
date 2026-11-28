@@ -1114,6 +1114,16 @@
         }
       }
     },
+    "1 day": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Tag"
+          }
+        }
+      }
+    },
     "1 failed login in 24 hours": {
       "localizations": {
         "de": {
@@ -1240,6 +1250,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "7 Tage"
+          }
+        }
+      }
+    },
+    "A CNAME at the zone itself only works behind Cloudflare's proxy.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein CNAME auf der Zone selbst geht nur hinter Cloudflares Proxy."
           }
         }
       }
@@ -1870,6 +1890,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hinterlege einen Modell-Key in den Einstellungen oder melde dich auf diesem Server bei Claude Code oder Codex an, um Vorschläge zu bekommen."
+          }
+        }
+      }
+    },
+    "Add a record": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eintrag hinzufügen"
           }
         }
       }
@@ -2507,6 +2537,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Auch von außen erreichbar"
+          }
+        }
+      }
+    },
+    "An A record points to an IPv4 address, like 203.0.113.10.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein A-Eintrag zeigt auf eine IPv4-Adresse, z. B. 203.0.113.10."
+          }
+        }
+      }
+    },
+    "An AAAA record points to an IPv6 address, like 2001:db8::1.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein AAAA-Eintrag zeigt auf eine IPv6-Adresse, z. B. 2001:db8::1."
+          }
+        }
+      }
+    },
+    "An MX record points to a mail server's host name.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein MX-Eintrag zeigt auf den Hostnamen eines Mailservers."
           }
         }
       }
@@ -4935,6 +4995,56 @@
         }
       }
     },
+    "Cloudflare": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloudflare"
+          }
+        }
+      }
+    },
+    "Cloudflare API token": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloudflare-API-Token"
+          }
+        }
+      }
+    },
+    "Cloudflare refused the request.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloudflare hat die Anfrage abgelehnt."
+          }
+        }
+      }
+    },
+    "Cloudflare refused the token. It needs Zone → DNS → Edit for this zone.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloudflare hat das Token abgelehnt. Es braucht Zone → DNS → Edit für diese Zone."
+          }
+        }
+      }
+    },
+    "Cloudflare sent an answer Deckhand can't read.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloudflare hat eine Antwort geschickt, die Deckhand nicht lesen kann."
+          }
+        }
+      }
+    },
     "Code": {
       "localizations": {
         "de": {
@@ -5422,6 +5532,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enthält einen Befehl, der sich nicht leicht rückgängig machen lässt – nur die App kann ihn freigeben, mit %@."
+          }
+        }
+      }
+    },
+    "Content": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inhalt"
           }
         }
       }
@@ -6072,6 +6192,16 @@
         }
       }
     },
+    "Create a token at Cloudflare": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token bei Cloudflare erstellen"
+          }
+        }
+      }
+    },
     "Create a token at github.com → Settings → Developer settings → Personal access tokens. One-tap GitHub sign-in is coming.": {
       "localizations": {
         "de": {
@@ -6229,6 +6359,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kunden, Zahlungen, Abos und Erstattungen."
+          }
+        }
+      }
+    },
+    "DNS": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DNS"
           }
         }
       }
@@ -7017,6 +7157,16 @@
         }
       }
     },
+    "Disconnect Cloudflare": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloudflare trennen"
+          }
+        }
+      }
+    },
     "Disconnect GitHub from %@?": {
       "localizations": {
         "de": {
@@ -7655,6 +7805,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dateien bearbeiten"
+          }
+        }
+      }
+    },
+    "Edit record": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eintrag bearbeiten"
           }
         }
       }
@@ -9299,6 +9459,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gib Claude Code oder Codex eine wiederkehrende Aufgabe: „Jeden Montag um 6:00 Sicherheitsupdates installieren und neu starten, was es braucht.“"
+          }
+        }
+      }
+    },
+    "Give the record a name (@ for the zone itself).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib dem Eintrag einen Namen (@ für die Zone selbst)."
           }
         }
       }
@@ -12226,6 +12396,16 @@
         }
       }
     },
+    "Names that use it stop resolving within minutes.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namen, die ihn nutzen, lösen sich innerhalb von Minuten nicht mehr auf."
+          }
+        }
+      }
+    },
     "Needs Apple Intelligence on this device or a model key in Settings.": {
       "localizations": {
         "de": {
@@ -12552,6 +12732,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Neuer Port"
+          }
+        }
+      }
+    },
+    "New record": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuer Eintrag"
           }
         }
       }
@@ -14126,6 +14316,16 @@
         }
       }
     },
+    "Only A, AAAA and CNAME records can go through Cloudflare's proxy.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur A-, AAAA- und CNAME-Einträge können über Cloudflares Proxy laufen."
+          }
+        }
+      }
+    },
     "Only SSH is public. The database port opens just for the app servers you name.": {
       "localizations": {
         "de": {
@@ -15236,6 +15436,16 @@
         }
       }
     },
+    "Priority %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Priorität %lld"
+          }
+        }
+      }
+    },
     "Privacy": {
       "localizations": {
         "de": {
@@ -15433,6 +15643,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fehler beim Anbieter %1$lld: %2$@"
+          }
+        }
+      }
+    },
+    "Proxied": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Über Proxy"
           }
         }
       }
@@ -15968,6 +16188,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eintrag"
+          }
+        }
+      }
+    },
+    "Records at Cloudflare: add, change, delete, with checks": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einträge bei Cloudflare: hinzufügen, ändern, löschen, mit Prüfung"
           }
         }
       }
@@ -18163,6 +18393,16 @@
         }
       }
     },
+    "Serve with HTTPS on %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit HTTPS auf %@ bereitstellen"
+          }
+        }
+      }
+    },
     "Server": {
       "localizations": {
         "de": {
@@ -20064,6 +20304,26 @@
         }
       }
     },
+    "TTL": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TTL"
+          }
+        }
+      }
+    },
+    "TXT content is limited to 2048 characters.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TXT-Inhalt ist auf 2048 Zeichen begrenzt."
+          }
+        }
+      }
+    },
     "Tab %lld": {
       "localizations": {
         "de": {
@@ -20454,6 +20714,16 @@
         }
       }
     },
+    "That name isn't a valid host name.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Name ist kein gültiger Hostname."
+          }
+        }
+      }
+    },
     "That part of the server can't be written to. The disk may have errors — check the system log.": {
       "localizations": {
         "de": {
@@ -20600,6 +20870,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Der Kurzbefehl wurde nicht fertig. Kurzbefehle, die etwas fragen oder anzeigen, brauchen jemanden am Mac."
+          }
+        }
+      }
+    },
+    "The TTL is Auto or between 60 and 86400 seconds.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die TTL ist Auto oder zwischen 60 und 86400 Sekunden."
           }
         }
       }
@@ -21254,6 +21534,16 @@
         }
       }
     },
+    "The priority goes from 0 to 65535.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Priorität geht von 0 bis 65535."
+          }
+        }
+      }
+    },
     "The provider answered %lld.": {
       "localizations": {
         "de": {
@@ -21280,6 +21570,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Der Pull Request konnte nicht geladen werden."
+          }
+        }
+      }
+    },
+    "The record needs content.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Eintrag braucht einen Inhalt."
           }
         }
       }
@@ -22014,6 +22314,16 @@
         }
       }
     },
+    "This record points to a host name, like app.example.net.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Eintrag zeigt auf einen Hostnamen, z. B. app.example.net."
+          }
+        }
+      }
+    },
     "This run is no longer on the server.": {
       "localizations": {
         "de": {
@@ -22264,6 +22574,16 @@
         }
       }
     },
+    "This token can't see any zone.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Token sieht keine Zone."
+          }
+        }
+      }
+    },
     "This user can't use sudo on the server. Log in as root or as an admin user.": {
       "localizations": {
         "de": {
@@ -22300,6 +22620,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gedanken"
+          }
+        }
+      }
+    },
+    "Through Cloudflare's proxy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Über Cloudflares Proxy"
           }
         }
       }
@@ -23415,6 +23745,16 @@
         }
       }
     },
+    "Use the template “Edit zone DNS”. The token stays in this device's Keychain and only goes to Cloudflare.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nimm die Vorlage „Edit zone DNS“. Das Token bleibt im Schlüsselbund dieses Geräts und geht nur an Cloudflare."
+          }
+        }
+      }
+    },
     "Use this Mac from your iPhone": {
       "localizations": {
         "de": {
@@ -23591,6 +23931,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ansicht"
+          }
+        }
+      }
+    },
+    "Visitors reach Cloudflare, which forwards to your server; with Caddy on the server, choose SSL mode Full (strict) at Cloudflare.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Besucher erreichen Cloudflare, das an deinen Server weiterleitet; mit Caddy auf dem Server wähle bei Cloudflare den SSL-Modus Full (strict)."
           }
         }
       }
@@ -24878,6 +25228,16 @@
         }
       }
     },
+    "Zones": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zonen"
+          }
+        }
+      }
+    },
     "a removed server": {
       "localizations": {
         "de": {
@@ -25725,6 +26085,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "ging live"
+          }
+        }
+      }
+    },
+    "www or @": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "www oder @"
           }
         }
       }
