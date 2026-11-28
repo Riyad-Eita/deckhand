@@ -497,13 +497,15 @@ final class ChatModel {
 enum PendingPrompt {
     private static var prompts: [UUID: String] = [:]
     private static var access: [UUID: CLIAccess] = [:]
-    static func set(_ prompt: String, for thread: UUID, access level: CLIAccess? = nil) {
+    private static var images: [UUID: [Data]] = [:]
+    static func set(_ prompt: String, for thread: UUID, access level: CLIAccess? = nil, images pictures: [Data] = []) {
         prompts[thread] = prompt
         access[thread] = level
+        if !pictures.isEmpty { images[thread] = pictures }
     }
-    static func take(for thread: UUID) -> (text: String, access: CLIAccess?)? {
+    static func take(for thread: UUID) -> (text: String, access: CLIAccess?, images: [Data])? {
         guard let text = prompts.removeValue(forKey: thread) else { return nil }
-        return (text, access.removeValue(forKey: thread))
+        return (text, access.removeValue(forKey: thread), images.removeValue(forKey: thread) ?? [])
     }
 
     /// Text the composer of a new chat starts with, not sent (e.g. "Have a look at `app.py`: ").

@@ -210,7 +210,7 @@ struct AgentChatView: View {
         .task { await PlanUsageStore.shared.refresh(model.server) }
         .task {
             model.resumeIfNeeded()
-            if let pending = PendingPrompt.take(for: model.thread.id), model.messages.isEmpty { model.send(pending.text, access: pending.access) }
+            if let pending = PendingPrompt.take(for: model.thread.id), model.messages.isEmpty { model.send(pending.text, access: pending.access, images: pending.images) }
             if let draft = PendingPrompt.takeDraft(for: model.thread.id) { self.draft = draft; composerFocused = true }
             let pictures = PendingPrompt.takeDraftImages(for: model.thread.id)
             if !pictures.isEmpty { images = pictures }

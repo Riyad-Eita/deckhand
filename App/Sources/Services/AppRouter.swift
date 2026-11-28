@@ -100,6 +100,8 @@ final class AppRouter {
             if let c = HostLink.parse(url) { pendingImport = ImportLink(candidates: [c]) }
         case "briefing":
             pendingBriefing = true
+        case "share":
+            break   // the shared items are picked up when the app becomes active
         case "deploy":
             if parts.count == 2, let server = UUID(uuidString: parts[0]), Deploys.App.isValidName(parts[1]) { pendingDeploy = DeployLink(server: server, app: parts[1]) }
         case "uptime":

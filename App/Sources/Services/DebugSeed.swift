@@ -395,6 +395,12 @@ enum DebugSeed {
             try? context.save()
             AppRouter.shared.pendingThread = thread.id
         }
+        // DECKHAND_SEED_SHARE=<text>: something shared to the seeded server, as the share extension leaves it (with a picture).
+        if let text = env["DECKHAND_SEED_SHARE"] {
+            let size = CGSize(width: 120, height: 80)
+            let picture = UIGraphicsImageRenderer(size: size).image { ctx in UIColor.systemOrange.setFill(); ctx.fill(CGRect(origin: .zero, size: size)) }.jpegData(compressionQuality: 0.8) ?? Data()
+            try? ShareInbox.put(ShareInbox.Item(server: server.id, serverName: server.displayName, engine: "ownKey", text: text), images: [picture])
+        }
         // DECKHAND_SEED_EMPTYTASK=1: a new, empty own-key task on the seeded server, opened at launch.
         if env["DECKHAND_SEED_EMPTYTASK"] == "1" {
             let thread = ChatThread(server: server, workingDirectory: "~")
