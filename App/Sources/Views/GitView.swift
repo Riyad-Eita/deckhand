@@ -68,6 +68,9 @@ struct GitRepoView: View {
     @State private var showIdentity = false
     @State private var confirmDiscard: Git.FileChange?
     @State private var suggesting = false
+    /// "merge", "rebase" or "cherry-pick" while one stopped on conflicts.
+    @State private var opState = ""
+    @State private var confirmAbort = false
     @FocusState private var messageFocused: Bool
 
     var body: some View {
@@ -93,6 +96,34 @@ struct GitRepoView: View {
                     if let hint {
                         Label(LocalizedStringKey(hint), systemImage: "lightbulb").font(.footnote).foregroundStyle(.orange)
                         if hint.contains("who you are") { Button("Set name and email") { showIdentity = true }.font(.footnote) }
+                    }
+                }
+                let conflicted = status.files.filter { $0.unstaged == .conflicted }
+                if !conflicted.isEmpty || !opState.isEmpty {
+                    Section {
+                        ForEach(conflicted) { f in
+                            NavigationLink {
+                                MergeConflictView(server: server, repo: repo, path: f.path) { Task { await refresh() } }
+                            } label: {
+                                Label(f.path, systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange).font(Theme.monoSmall)
+                            }
+                            .accessibilityIdentifier("git.conflict.\(f.path)")
+                        }
+                        if conflicted.isEmpty, let finish = MergeConflicts.finishCommand(repo, state: opState) {
+                            Button {
+                                run(finish) { _ in Task { await refresh() } }
+                            } label: {
+                                Label(opState == "merge" ? String(localized: "Finish the merge") : String(localized: "Continue the \(opState)"), systemImage: "checkmark.circle")
+                            }
+                            .accessibilityIdentifier("git.finishMerge")
+                        }
+                        if !opState.isEmpty {
+                            Button(String(localized: "Abort the \(opState)"), role: .destructive) { confirmAbort = true }
+                        }
+                    } header: {
+                        Text(conflicted.isEmpty ? String(localized: "Conflicts resolved") : String(localized: "\(conflicted.count) files with conflicts"))
+                    } footer: {
+                        Text("Open a file to pick, per conflict, your side, theirs, both, or a suggestion from the model.")
                     }
                 }
                 if status.isClean {
@@ -145,6 +176,11 @@ struct GitRepoView: View {
         .refreshable { await refresh(fetch: true) }
         .appSheet(isPresented: $showBranches, onDismiss: { Task { await refresh() } }) { GitBranchesView(server: server, repo: repo) }
         .appSheet(isPresented: $showIdentity, onDismiss: { Task { await refresh() } }) { GitIdentityView(server: server, repo: repo) }
+        .confirmationDialog("Abort the \(opState)?", isPresented: $confirmAbort, titleVisibility: .visible) {
+            Button("Abort", role: .destructive) { if let c = MergeConflicts.abortCommand(repo, state: opState) { run(c) { _ in Task { await refresh() } } } }
+        } message: {
+            Text("The repository goes back to how it was before; resolved conflicts are lost.")
+        }
         .confirmationDialog("Throw away the changes to \(confirmDiscard?.path ?? "")?", isPresented: Binding(get: { confirmDiscard != nil }, set: { if !$0 { confirmDiscard = nil } }), titleVisibility: .visible) {
             Button("Throw away", role: .destructive) { if let f = confirmDiscard { run(Git.discardCommand(repo, file: f)) } }
         } message: {
@@ -201,6 +237,7 @@ struct GitRepoView: View {
         guard let conn = try? await connections.connection(for: server) else { return }
         if fetch { _ = try? await conn.run(Git.fetchCommand(repo), timeout: .seconds(30)) }
         if let r = try? await conn.run(Git.statusCommand(repo), timeout: .seconds(30)) { status = Git.parseStatus(r.stdout) }
+        opState = (try? await conn.run(MergeConflicts.stateCommand(repo), timeout: .seconds(15)).stdout)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
     }
 
     /// A commit message from your own model key, or from Claude Code / Codex on the server.

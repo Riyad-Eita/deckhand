@@ -18,6 +18,7 @@ struct ServerDashboardView: View {
     @State private var seedTeam = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "team"
     @State private var seedBackground = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "background"
     @State private var seedBrowser = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "browser"
+    @State private var seedConflict = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "conflict"
     @State private var seedSessions = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "sessions"
     @State private var seedSkills = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "skills"
     @State private var seedPRs = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "pullRequests"
@@ -457,6 +458,7 @@ struct ServerDashboardView: View {
         .navigationDestination(isPresented: $seedTeam) { TeamView(server: server) }
         .navigationDestination(isPresented: $seedBackground) { BackgroundTasksView(server: server) }
         .navigationDestination(isPresented: $seedBrowser) { BrowserSetupView(server: server) }
+        .navigationDestination(isPresented: $seedConflict) { MergeConflictView(server: server, repo: "~/web", path: "src/config.swift") {} }
         .navigationDestination(isPresented: $seedSkills) { SkillsView(server: server) }
         .navigationDestination(isPresented: $seedPRs) { PullRequestsView(server: server) }
         .navigationDestination(isPresented: $seedActions) { ActionsView(server: server) }

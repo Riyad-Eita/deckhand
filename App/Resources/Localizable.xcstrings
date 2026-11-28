@@ -668,6 +668,16 @@
         }
       }
     },
+    "%lld files with conflicts": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Dateien mit Konflikten"
+          }
+        }
+      }
+    },
     "%lld findings to look at": {
       "localizations": {
         "de": {
@@ -1060,6 +1070,16 @@
     },
     "%lld.": {
       "shouldTranslate": false
+    },
+    "(nothing)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(nichts)"
+          }
+        }
+      }
     },
     "+%lld −%lld in %lld files": {
       "localizations": {
@@ -1570,6 +1590,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "API-Schlüssel-Header"
+          }
+        }
+      }
+    },
+    "Abort": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbrechen"
+          }
+        }
+      }
+    },
+    "Abort the %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ abbrechen"
+          }
+        }
+      }
+    },
+    "Abort the %@?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ abbrechen?"
           }
         }
       }
@@ -3424,6 +3474,16 @@
         }
       }
     },
+    "Before both changes: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vor beiden Änderungen: %@"
+          }
+        }
+      }
+    },
     "Before → now": {
       "localizations": {
         "de": {
@@ -3540,6 +3600,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Body"
+          }
+        }
+      }
+    },
+    "Both": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beides"
           }
         }
       }
@@ -4505,6 +4575,16 @@
         }
       }
     },
+    "Choose for %lld more": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch für %lld wählen"
+          }
+        }
+      }
+    },
     "Choose the .p8 file": {
       "localizations": {
         "de": {
@@ -5175,6 +5255,26 @@
         }
       }
     },
+    "Conflict %lld of %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konflikt %1$lld von %2$lld"
+          }
+        }
+      }
+    },
+    "Conflicts resolved": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konflikte gelöst"
+          }
+        }
+      }
+    },
     "Connect": {
       "localizations": {
         "de": {
@@ -5372,6 +5472,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Auf einem Computer weitermachen …"
+          }
+        }
+      }
+    },
+    "Continue the %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ fortsetzen"
           }
         }
       }
@@ -8537,6 +8647,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Funde"
+          }
+        }
+      }
+    },
+    "Finish the merge": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merge abschließen"
           }
         }
       }
@@ -12816,6 +12936,16 @@
         }
       }
     },
+    "No conflict markers left in this file.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In dieser Datei sind keine Konfliktmarkierungen mehr."
+          }
+        }
+      }
+    },
     "No cron jobs for %@ yet.": {
       "localizations": {
         "de": {
@@ -14142,6 +14272,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Teilen-Einstellungen öffnen"
+          }
+        }
+      }
+    },
+    "Open a file to pick, per conflict, your side, theirs, both, or a suggestion from the model.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne eine Datei und wähle pro Konflikt deine Seite, ihre, beide oder einen Vorschlag vom Modell."
           }
         }
       }
@@ -17299,6 +17439,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sichern"
+          }
+        }
+      }
+    },
+    "Save and mark resolved": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sichern und als gelöst markieren"
           }
         }
       }
@@ -21144,6 +21294,16 @@
         }
       }
     },
+    "The repository goes back to how it was before; resolved conflicts are lost.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Repository geht zurück auf den Stand davor; gelöste Konflikte gehen verloren."
+          }
+        }
+      }
+    },
     "The server asks for your sudo password for this. Deckhand opens the terminal with the command so you can type it there.": {
       "localizations": {
         "de": {
@@ -21560,6 +21720,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ein eigenes Konto ohne sudo. Die Person kann sich umsehen und lesen, aber weder das System noch deine Dateien ändern."
+          }
+        }
+      }
+    },
+    "Theirs · %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihres · %@"
           }
         }
       }
@@ -24694,6 +24864,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deine"
+          }
+        }
+      }
+    },
+    "Yours · %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deins · %@"
           }
         }
       }
