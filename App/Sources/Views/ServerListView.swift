@@ -192,6 +192,7 @@ struct ServerListView: View {
                 }
             }
         }
+        .modifier(DeployLinkSheet(servers: servers))
         .appSheet(item: Binding(get: { AppRouter.shared.pendingIncident }, set: { AppRouter.shared.pendingIncident = $0 })) { link in
             // A tapped uptime push: the incident for that check, over whatever is on screen.
             if let server = servers.first(where: { $0.id == link.server }) {
@@ -544,6 +545,25 @@ private struct FleetSection: View {
             }
             .sidebarRow("profiles")
             .accessibilityIdentifier("home.profiles")
+        }
+    }
+}
+
+
+/// A tapped site-check push (`deckhand://deploy/<server>/<app>`): the app, with its check and one-tap rollback.
+private struct DeployLinkSheet: ViewModifier {
+    let servers: [Server]
+
+    func body(content: Content) -> some View {
+        content.appSheet(item: Binding(get: { AppRouter.shared.pendingDeploy }, set: { AppRouter.shared.pendingDeploy = $0 })) { link in
+            NavigationStack {
+                if let server = servers.first(where: { $0.id == link.server }) {
+                    AppDetailView(server: server, name: link.app)
+                        .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Done") { AppRouter.shared.pendingDeploy = nil } } }
+                } else {
+                    ContentUnavailableView("Server not found", systemImage: "server.rack", description: Text("This alert is for a server that isn't in Deckhand anymore."))
+                }
+            }
         }
     }
 }

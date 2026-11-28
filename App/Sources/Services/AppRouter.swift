@@ -25,6 +25,14 @@ final class AppRouter {
     /// The morning briefing to open (`deckhand://briefing`, the link in the briefing push).
     var pendingBriefing = false
 
+    /// A deployed app to open (`deckhand://deploy/<server>/<app>`, the link in a site-check push).
+    var pendingDeploy: DeployLink?
+    struct DeployLink: Identifiable, Equatable {
+        let server: UUID
+        let app: String
+        var id: String { server.uuidString + app }
+    }
+
     /// An investigation to open (`deckhand://investigation/<server>/<id>`, the link in its push).
     var pendingInvestigation: InvestigationLink?
 
@@ -92,6 +100,8 @@ final class AppRouter {
             if let c = HostLink.parse(url) { pendingImport = ImportLink(candidates: [c]) }
         case "briefing":
             pendingBriefing = true
+        case "deploy":
+            if parts.count == 2, let server = UUID(uuidString: parts[0]), Deploys.App.isValidName(parts[1]) { pendingDeploy = DeployLink(server: server, app: parts[1]) }
         case "uptime":
             if parts.count == 2, let server = UUID(uuidString: parts[0]) { pendingIncident = IncidentLink(server: server, check: parts[1]) }
         default:

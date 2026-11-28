@@ -548,6 +548,16 @@
         }
       }
     },
+    "%lld %% changed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld % verändert"
+          }
+        }
+      }
+    },
     "%lld %% of the %@ limit used.": {
       "localizations": {
         "de": {
@@ -1994,6 +2004,16 @@
         }
       }
     },
+    "Add the pages to look at after every deploy.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge die Seiten hinzu, die nach jedem Deploy geprüft werden."
+          }
+        }
+      }
+    },
     "Add this public key to the server once:": {
       "localizations": {
         "de": {
@@ -2210,6 +2230,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nach 1 Stunde"
+          }
+        }
+      }
+    },
+    "After every deploy, the browser on this server opens these pages, checks they answer without errors, and compares them with the last good screenshots. A problem sends a push with the screenshot and one tap to roll back. Needs Browser for the agent on this server.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach jedem Deploy öffnet der Browser auf diesem Server diese Seiten, prüft, ob sie ohne Fehler antworten, und vergleicht sie mit den letzten guten Screenshots. Bei einem Problem kommt eine Push-Nachricht mit Screenshot und einem Tipp zum Zurückrollen. Braucht „Browser für den Agent“ auf diesem Server."
           }
         }
       }
@@ -4641,6 +4671,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Noch für %lld wählen"
+          }
+        }
+      }
+    },
+    "Choose pages": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seiten wählen"
           }
         }
       }
@@ -10836,6 +10876,16 @@
         }
       }
     },
+    "It's fine: take this as the new look": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passt so: als neue Optik übernehmen"
+          }
+        }
+      }
+    },
     "Its containers stop and are removed. A domain stays in Caddy until you remove it under Domains.": {
       "localizations": {
         "de": {
@@ -11812,6 +11862,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kunden und Zahlungen nachschlagen und bearbeiten. Nutze einen eingeschränkten Schlüssel mit genau den Rechten, die der Agent haben soll."
+          }
+        }
+      }
+    },
+    "Looked fine after the last deploy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach dem letzten Deploy sah alles gut aus"
           }
         }
       }
@@ -14836,6 +14896,26 @@
         }
       }
     },
+    "Pages": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seiten"
+          }
+        }
+      }
+    },
+    "Pages to check, e.g. https://example.com/ https://example.com/login": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu prüfende Seiten, z. B. https://example.com/ https://example.com/login"
+          }
+        }
+      }
+    },
     "Pair with %@": {
       "localizations": {
         "de": {
@@ -17073,6 +17153,16 @@
         }
       }
     },
+    "Roll back to the release before": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum vorherigen Release zurückrollen"
+          }
+        }
+      }
+    },
     "Roll back to this release?": {
       "localizations": {
         "de": {
@@ -17423,6 +17513,16 @@
         }
       }
     },
+    "Runs after every deploy with the browser on this server. A different look above %lld %%, an error page or a JavaScript error counts as a problem and sends a push.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läuft nach jedem Deploy mit dem Browser auf diesem Server. Eine Änderung der Optik über %lld %, eine Fehlerseite oder ein JavaScript-Fehler gilt als Problem und schickt eine Push-Nachricht."
+          }
+        }
+      }
+    },
     "Runs in the app": {
       "localizations": {
         "de": {
@@ -17719,6 +17819,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Als Vorlage sichern"
+          }
+        }
+      }
+    },
+    "Save pages": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seiten sichern"
           }
         }
       }
@@ -19353,6 +19463,16 @@
         }
       }
     },
+    "Site check": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Site-Prüfung"
+          }
+        }
+      }
+    },
     "Size": {
       "localizations": {
         "de": {
@@ -19529,6 +19649,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Etwas anderes auf dem Server nutzt diesen Port bereits."
+          }
+        }
+      }
+    },
+    "Something looked wrong": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etwas sah falsch aus"
           }
         }
       }
