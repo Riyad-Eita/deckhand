@@ -68,6 +68,22 @@ Face ID, notifications, Live Activities, network changes (Wi-Fi ↔ cellular, ai
 For release work: TestFlight build processed and installable, App Store Connect metadata complete, privacy label
 correct, review notes present, submission state.
 
+### Store assets
+
+For every screenshot, app preview, product page header, search art or In-App Event image before it is uploaded:
+
+- [ ] `python3 tools/check-store-assets.py --ocr <folder>` reports **0 failed**. It matches each file to every App
+      Store slot its size fits (iPhone, iPhone Duo, iPad, Mac, header, search, universal, events) and checks the
+      format, alpha channel, and for videos the length, frame rate, codec and audio. Videos need `ffprobe` (FFmpeg).
+- [ ] Every OCR warning was looked at. `--ocr` reads the text in each image (Apple's Vision framework, macOS) and flags
+      prices, discounts, "free", "best", "#1", URLs, ©, Apple awards and other platforms (English and German).
+      Real UI can trigger it (a `free -h` command, a demo host), so a person decides. Reserved example names
+      (`example.com`, `*.test`) are never flagged; demo data should use them.
+- [ ] Checked by eye: the app is shown in use, demo data only (no real hosts, addresses, user names or keys), 4+
+      content, no other platforms, key text inside the safe area, English and German sets both present.
+- [ ] After the upload, App Store Connect's product page preview shows the header, screenshots and search result
+      together as intended.
+
 ## V7 Security review
 
 For anything touching keys, tokens, servers or permissions:
