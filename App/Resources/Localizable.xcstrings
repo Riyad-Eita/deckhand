@@ -18993,6 +18993,16 @@
         }
       }
     },
+    "Shared pictures": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geteilte Bilder"
+          }
+        }
+      }
+    },
     "Shell %lld": {
       "localizations": {
         "de": {

@@ -166,6 +166,7 @@ struct RootView: View {
         }
         .task(id: scenePhase) {
             guard scenePhase == .active else { return }
+            ShareIntake.process(context)   // things shared to Deckhand while it was closed
             await connections.checkConnections()
             await connections.heartbeat()
         }

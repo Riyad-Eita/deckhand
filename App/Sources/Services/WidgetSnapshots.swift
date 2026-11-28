@@ -28,6 +28,9 @@ enum WidgetSnapshots {
 
     /// Drop servers that are gone and follow renames (at launch and after a delete).
     static func sync(_ servers: [Server]) {
+        // The share extension offers these (names only).
+        ShareInbox.saveServers(servers.sorted { $0.displayName.localizedCaseInsensitiveCompare($1.displayName) == .orderedAscending }
+            .map { ShareInbox.ServerEntry(id: $0.id, name: $0.displayName) })
         let names = Dictionary(servers.map { ($0.id, $0.displayName) }, uniquingKeysWith: { a, _ in a })
         let list = ServerSnapshots.load()
         let kept = list.compactMap { s -> ServerSnapshot? in
