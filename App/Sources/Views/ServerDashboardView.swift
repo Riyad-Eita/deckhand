@@ -19,6 +19,7 @@ struct ServerDashboardView: View {
     @State private var seedBackground = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "background"
     @State private var seedBrowser = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "browser"
     @State private var seedDNS = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "dns"
+    @State private var seedPrivateSSH = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "privateSSH"
     @State private var seedConflict = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "conflict"
     @State private var seedSessions = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "sessions"
     @State private var seedSkills = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "skills"
@@ -348,6 +349,14 @@ struct ServerDashboardView: View {
                             .accessibilityIdentifier("dashboard.sshPort")
                             Divider().padding(.leading, 58)
                             NavigationLink {
+                                PrivateSSHView(server: server)
+                            } label: {
+                                ManageRow(title: "Private SSH", subtitle: "SSH only through Tailscale, closed to the internet", symbol: "point.3.connected.trianglepath.dotted")
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("dashboard.privateSSH")
+                            Divider().padding(.leading, 58)
+                            NavigationLink {
                                 FirewallView(server: server)
                             } label: {
                                 ManageRow(title: "Firewall", subtitle: "Rules, presets and a check from outside", symbol: "flame")
@@ -468,6 +477,7 @@ struct ServerDashboardView: View {
         .navigationDestination(isPresented: $seedBackground) { BackgroundTasksView(server: server) }
         .navigationDestination(isPresented: $seedBrowser) { BrowserSetupView(server: server) }
         .navigationDestination(isPresented: $seedDNS) { DNSView(server: server) }
+        .navigationDestination(isPresented: $seedPrivateSSH) { PrivateSSHView(server: server) }
         .navigationDestination(isPresented: $seedConflict) { MergeConflictView(server: server, repo: "~/web", path: "src/config.swift") {} }
         .navigationDestination(isPresented: $seedSkills) { SkillsView(server: server) }
         .navigationDestination(isPresented: $seedPRs) { PullRequestsView(server: server) }

@@ -2264,6 +2264,16 @@
         }
       }
     },
+    "Afterwards only devices in your tailnet can log in. If Deckhand can't confirm over Tailscale, the server opens SSH again by itself within 5 minutes.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danach können sich nur noch Geräte in deinem Tailnet anmelden. Kann Deckhand das nicht über Tailscale bestätigen, öffnet der Server SSH innerhalb von 5 Minuten von selbst wieder."
+          }
+        }
+      }
+    },
     "Afterwards you log in as %@ with this %@'s key; root and password logins are turned off. Keep the sudo password somewhere safe.": {
       "localizations": {
         "de": {
@@ -4975,12 +4985,42 @@
         }
       }
     },
+    "Close SSH to the internet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH zum Internet schließen"
+          }
+        }
+      }
+    },
+    "Close SSH to the internet?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH zum Internet schließen?"
+          }
+        }
+      }
+    },
     "Close Tab": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Tab schließen"
+          }
+        }
+      }
+    },
+    "Close it": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließen"
           }
         }
       }
@@ -5015,12 +5055,32 @@
         }
       }
     },
+    "Closed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geschlossen"
+          }
+        }
+      }
+    },
     "Closes: %@": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Schließt: %@"
+          }
+        }
+      }
+    },
+    "Closing SSH to the internet…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH zum Internet wird geschlossen …"
           }
         }
       }
@@ -5471,6 +5531,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zuerst GitHub verbinden: Werkzeuge → GitHub verbinden meldet die GitHub-CLI des Servers an."
+          }
+        }
+      }
+    },
+    "Connect through Tailscale": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Über Tailscale verbinden"
           }
         }
       }
@@ -6699,6 +6769,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deckhand merkt, wenn es fertig ist, und schließt die Seite."
+          }
+        }
+      }
+    },
+    "Deckhand now reaches %@ through Tailscale.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deckhand erreicht %@ jetzt über Tailscale."
           }
         }
       }
@@ -9363,6 +9443,16 @@
         }
       }
     },
+    "Get Tailscale for this device": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale für dieses Gerät laden"
+          }
+        }
+      }
+    },
     "Get the ntfy app": {
       "localizations": {
         "de": {
@@ -10376,6 +10466,16 @@
         }
       }
     },
+    "Install Tailscale": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale installieren"
+          }
+        }
+      }
+    },
     "Install apps": {
       "localizations": {
         "de": {
@@ -10496,6 +10596,16 @@
         }
       }
     },
+    "Installing Tailscale…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale wird installiert …"
+          }
+        }
+      }
+    },
     "Installing the GitHub CLI…": {
       "localizations": {
         "de": {
@@ -10562,6 +10672,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Installiert Playwright und ein Chromium ohne Fenster in deinen Home-Ordner (auch Node.js, falls der Server keins hat) – ohne root, etwa 400 MB. Der Browser läuft nur, solange der Agent ihn nutzt, gestartet über deine SSH-Verbindung. Nichts lauscht im Netzwerk, und jeder Chat beginnt mit einem frischen Browser-Profil."
+          }
+        }
+      }
+    },
+    "Installs Tailscale with its official installer. Free for personal use; you sign in with your own account.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installiert Tailscale mit dem offiziellen Installer. Für den privaten Gebrauch kostenlos; du meldest dich mit deinem eigenen Konto an."
           }
         }
       }
@@ -11816,6 +11936,16 @@
         }
       }
     },
+    "Logging in at %@…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmeldung unter %@ …"
+          }
+        }
+      }
+    },
     "Login": {
       "localizations": {
         "de": {
@@ -12562,6 +12692,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Braucht python3 auf dem Server."
+          }
+        }
+      }
+    },
+    "Needs sign-in": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmeldung nötig"
           }
         }
       }
@@ -14566,6 +14706,26 @@
         }
       }
     },
+    "Open SSH to the internet again": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH wieder zum Internet öffnen"
+          }
+        }
+      }
+    },
+    "Open SSH to the internet again?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH wieder zum Internet öffnen?"
+          }
+        }
+      }
+    },
     "Open Sharing Settings": {
       "localizations": {
         "de": {
@@ -14636,6 +14796,16 @@
         }
       }
     },
+    "Open it": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnen"
+          }
+        }
+      }
+    },
     "Open on GitHub": {
       "localizations": {
         "de": {
@@ -14696,6 +14866,16 @@
         }
       }
     },
+    "Open the sign-in page again": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmeldeseite erneut öffnen"
+          }
+        }
+      }
+    },
     "Open through Deckhand": {
       "localizations": {
         "de": {
@@ -14746,6 +14926,16 @@
         }
       }
     },
+    "Opening SSH to the internet…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH wird zum Internet geöffnet …"
+          }
+        }
+      }
+    },
     "Opening a tunnel to port %@…": {
       "localizations": {
         "de": {
@@ -14762,6 +14952,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Öffnet Deckhand und gibt dem Agenten eine Aufgabe auf einem deiner Server."
+          }
+        }
+      }
+    },
+    "Opens Tailscale's sign-in page. Use the same account as on this device.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnet die Anmeldeseite von Tailscale. Nutze dasselbe Konto wie auf diesem Gerät."
           }
         }
       }
@@ -15446,6 +15646,16 @@
         }
       }
     },
+    "Port scanners and password guessers can't reach SSH anymore. If Tailscale stops on the server, you get back in through your hosting provider's console. A firewall at your provider is separate; you can close port %@ there too.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portscanner und Passwort-Rater erreichen SSH nicht mehr. Falls Tailscale auf dem Server stoppt, kommst du über die Konsole deines Hosters wieder hinein. Eine Firewall bei deinem Anbieter ist davon getrennt; dort kannst du Port %@ ebenfalls schließen."
+          }
+        }
+      }
+    },
     "Port, list or range (8080, 80,443, 6000:6007)": {
       "localizations": {
         "de": {
@@ -15582,6 +15792,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Datenschutzfreundliche Webanalyse."
+          }
+        }
+      }
+    },
+    "Private SSH": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privates SSH"
           }
         }
       }
@@ -16047,6 +16267,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gescheiterte Jobs neu starten"
+          }
+        }
+      }
+    },
+    "Reachable": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erreichbar"
+          }
+        }
+      }
+    },
+    "Reachable (no firewall)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erreichbar (keine Firewall)"
           }
         }
       }
@@ -17683,12 +17923,32 @@
         }
       }
     },
+    "SSH answers on the internet again. Deckhand keeps using Tailscale.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH antwortet wieder im Internet. Deckhand nutzt weiter Tailscale."
+          }
+        }
+      }
+    },
     "SSH from anywhere; your services only from your home network and Tailscale.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "SSH von überall; deine Dienste nur aus deinem Heimnetz und über Tailscale."
+          }
+        }
+      }
+    },
+    "SSH from the internet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH aus dem Internet"
           }
         }
       }
@@ -17753,6 +18013,26 @@
         }
       }
     },
+    "SSH only answers on Tailscale now.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH antwortet jetzt nur noch über Tailscale."
+          }
+        }
+      }
+    },
+    "SSH only answers on Tailscale.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH antwortet nur noch über Tailscale."
+          }
+        }
+      }
+    },
     "SSH only from this %@": {
       "localizations": {
         "de": {
@@ -17769,6 +18049,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "SSH nur von diesem iPhone"
+          }
+        }
+      }
+    },
+    "SSH only through Tailscale, closed to the internet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH nur über Tailscale, zum Internet hin geschlossen"
           }
         }
       }
@@ -19353,6 +19643,16 @@
         }
       }
     },
+    "Sign in to Tailscale": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei Tailscale anmelden"
+          }
+        }
+      }
+    },
     "Sign in to the CLI on the server: Server Tools → Sign in.": {
       "localizations": {
         "de": {
@@ -20514,6 +20814,29 @@
         }
       }
     },
+    "Tailscale": {
+      "shouldTranslate": false
+    },
+    "Tailscale couldn't be installed (%@).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale konnte nicht installiert werden (%@)."
+          }
+        }
+      }
+    },
+    "Tailscale didn't show a sign-in link.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale hat keinen Anmeldelink angezeigt."
+          }
+        }
+      }
+    },
     "Tailscale names and IPs work too.": {
       "localizations": {
         "de": {
@@ -21484,6 +21807,26 @@
         }
       }
     },
+    "The firewall couldn't be changed (%@).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Firewall konnte nicht geändert werden (%@)."
+          }
+        }
+      }
+    },
+    "The firewall couldn't be changed (%@). Its previous rules were put back.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Firewall konnte nicht geändert werden (%@). Die vorherigen Regeln wurden wiederhergestellt."
+          }
+        }
+      }
+    },
     "The firewall will block port %@ from the internet. Services on it keep running for the server itself.": {
       "localizations": {
         "de": {
@@ -21610,6 +21953,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Der Anmeldeschlüsselbund ist gesperrt. Bauen und Testen funktionieren; Archivieren und Hochladen brauchen Codesignierung – melde dich dafür einmal am Mac an."
+          }
+        }
+      }
+    },
+    "The login over Tailscale after the change failed, so the server opens SSH again by itself within 5 minutes.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Anmeldung über Tailscale nach der Änderung ist fehlgeschlagen, deshalb öffnet der Server SSH innerhalb von 5 Minuten von selbst wieder."
           }
         }
       }
@@ -22084,6 +22437,16 @@
         }
       }
     },
+    "The sign-in didn't finish. Open the page again and try once more.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Anmeldung wurde nicht abgeschlossen. Öffne die Seite erneut und versuche es noch einmal."
+          }
+        }
+      }
+    },
     "The sign-in ended without a code. Try again.": {
       "localizations": {
         "de": {
@@ -22390,6 +22753,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dieser Befehl kann Schaden anrichten"
+          }
+        }
+      }
+    },
+    "This device": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Gerät"
+          }
+        }
+      }
+    },
+    "This device can't reach %@: %@ Is Tailscale on and signed in to the same account?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Gerät erreicht %1$@ nicht: %2$@ Ist Tailscale eingeschaltet und mit demselben Konto angemeldet?"
           }
         }
       }
@@ -23214,6 +23597,16 @@
         }
       }
     },
+    "Turn Tailscale on on this device with the same account, then connect. Deckhand logs in at %@ and keeps that address for this server.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schalte Tailscale auf diesem Gerät mit demselben Konto ein und verbinde dich dann. Deckhand meldet sich unter %@ an und behält diese Adresse für den Server."
+          }
+        }
+      }
+    },
     "Turn off": {
       "localizations": {
         "de": {
@@ -23330,6 +23723,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Firewall einschalten"
+          }
+        }
+      }
+    },
+    "Turn on the firewall first (Security → Firewall). Without it Deckhand can't close SSH to the internet and keep it open on Tailscale.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schalte zuerst die Firewall ein (Sicherheit → Firewall). Ohne sie kann Deckhand SSH nicht zum Internet schließen und über Tailscale offen lassen."
           }
         }
       }
@@ -24201,6 +24604,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wartet auf Review"
+          }
+        }
+      }
+    },
+    "Waiting for the sign-in…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warte auf die Anmeldung …"
           }
         }
       }
