@@ -7,6 +7,9 @@ public enum A2UI {
     public static let toolName = "show_ui"
     public static let version = "1.0"
     public static let basicCatalogID = "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json"
+    /// Deckhand's catalog: the basic components plus ones made for servers (the default for new views).
+    public static let deckhandCatalogID = "https://github.com/Riyad-Eita/deckhand/a2ui/catalog/v1.json"
+    static let deckhandComponents: Set<String> = ["MetricTile", "ServiceRow", "LogExcerpt", "DiffBlock", "PortList"]
     /// Fenced block that carries a tap back to the agent; the chat shows only the readable part.
     public static let actionFence = "a2ui-action"
     /// Fenced block a server session (Claude Code, Codex) writes a view in; the chat draws it in place of the block.
@@ -36,7 +39,7 @@ public enum A2UI {
             guard case .object(var o) = m else { return m }
             if o["version"] == nil { o["version"] = .string(version) }
             if case .object(var create)? = o["createSurface"], create["catalogId"] == nil {
-                create["catalogId"] = .string(basicCatalogID)
+                create["catalogId"] = .string(deckhandCatalogID)
                 o["createSurface"] = .object(create)
             }
             return .object(o)
@@ -50,6 +53,7 @@ public enum A2UI {
         if messages.count > maxMessages { return "Too many messages (\(messages.count)); send at most \(maxMessages) per call." }
         if JSONValue.array(messages).jsonString().utf8.count > maxBytes { return "The view is too large; keep it under \(maxBytes / 1000) kB." }
         var created = Set<String>()
+        var basicOnly = Set<String>()
         var componentCount = 0
         for (i, m) in messages.enumerated() {
             let at = "messages[\(i)]"
@@ -64,8 +68,12 @@ public enum A2UI {
                 return "\(at).\(kind).surfaceId must be letters, digits, '-', '_' or '.' (up to 64)."
             }
             if kind == "createSurface" {
-                guard body["catalogId"]?.stringValue == basicCatalogID else { return "\(at): only the basic catalog \(basicCatalogID) is available." }
+                let catalog = body["catalogId"]?.stringValue
+                guard catalog == basicCatalogID || catalog == deckhandCatalogID else {
+                    return "\(at): use the Deckhand catalog \(deckhandCatalogID) (or leave catalogId out)."
+                }
                 created.insert(surface)
+                if catalog == basicCatalogID { basicOnly.insert(surface) }
             }
             if let list = body["components"] {
                 guard let components = list.arrayValue else { return "\(at).\(kind).components must be a list." }
@@ -74,8 +82,9 @@ public enum A2UI {
                     guard let id = c["id"]?.stringValue, !id.isEmpty else { return "\(at).\(kind).components[\(j)] needs an \"id\"." }
                     guard isComponentID(id) else { return "Component id \"\(id)\" must be letters, digits and _ only (no '-'), e.g. \"\(id.replacingOccurrences(of: "-", with: "_"))\"." }
                     guard let type = c["component"]?.stringValue else { return "Component \"\(id)\" needs a \"component\" type." }
-                    guard Self.components.contains(type) else {
-                        return "Component \"\(id)\": \"\(type)\" isn't available. Use one of: \(Self.components.sorted().joined(separator: ", "))."
+                    let allowed = basicOnly.contains(surface) ? Self.components : Self.components.union(deckhandComponents)
+                    guard allowed.contains(type) else {
+                        return "Component \"\(id)\": \"\(type)\" isn't available. Use one of: \(allowed.sorted().joined(separator: ", "))."
                     }
                 }
                 if kind == "createSurface", !components.isEmpty, !components.contains(where: { $0["id"]?.stringValue == "root" }) {
@@ -219,7 +228,7 @@ public enum A2UI {
 
     /// What the own-key agent is told about its `show_ui` tool.
     static let guide = """
-    Show the user a native, interactive view in the chat (A2UI v1.0, basic catalog). Use it when a view is clearer \
+    Show the user a native, interactive view in the chat (A2UI v1.0, Deckhand catalog). Use it when a view is clearer \
     than text: a status overview, a table of items, a choice between options, a form to fill in, a confirmation. \
     Don't use it for a plain answer. Don't repeat the view's content in text afterwards.
 
@@ -228,7 +237,7 @@ public enum A2UI {
     /// What a server session (Claude Code, Codex) is told, appended to its system prompt.
     public static let sessionGuide = """
     The user follows this session in Deckhand, an iPhone app that draws native, interactive views (A2UI v1.0, \
-    basic catalog) from blocks in your reply. When a view is clearer than text — a status overview, a table of \
+    Deckhand catalog) from blocks in your reply. When a view is clearer than text — a status overview, a table of \
     items, a choice between options, a form to fill in, a confirmation — write a fenced code block with the info \
     string \(viewFence) in your final reply, holding the JSON described below:
 
@@ -246,7 +255,7 @@ public enum A2UI {
     static let format = """
     The JSON is {"messages": [ … ]}. Each message is {"version": "1.0", <one of createSurface | updateComponents | \
     updateDataModel | deleteSurface>}.
-    - createSurface: {"surfaceId", "components": [...], "dataModel": {...}} (catalogId defaults to the basic catalog). \
+    - createSurface: {"surfaceId", "components": [...], "dataModel": {...}} (catalogId defaults to the Deckhand catalog). \
     Use a new, unique surfaceId for each new view (e.g. "services-1").
     - updateComponents: {"surfaceId", "components": [...]} replaces components by id (to change a view you showed).
     - updateDataModel: {"surfaceId", "path": "/a/b", "value": …} (value null deletes).
@@ -265,6 +274,14 @@ public enum A2UI {
     - CheckBox {label, value}   - ChoicePicker {label, options: [{label, value}], value: [..], \
     variant: mutuallyExclusive|multipleSelection}   - Slider {label, min, max, value}   - DateTimeInput {label, value, \
     enableDate, enableTime}
+    Made for servers (prefer these for status, logs and changes):
+    - MetricTile {label, value, unit, trend: up|down|flat, status: ok|warning|critical, detail} — one number at a \
+    glance; put two or three in a Row with weight 1 each.
+    - ServiceRow {name, state: running|failed|stopped|starting, detail (e.g. "up 3 days")} — one service per row, \
+    stack them in a Column or Card.
+    - LogExcerpt {title, text (log lines, newline-separated)} — errors and warnings are colored.
+    - DiffBlock {title (file), text (unified diff)} — a change to review.
+    - PortList {ports: [{port, process, address}]} — listening ports; public addresses stand out.
     Any component inside a Row or Column may set "weight" (a number, like flex-grow). There is no font weight; \
     use Markdown in Text. Values can be literals or bound to the data model: {"@path": "/form/name"}. Inputs write \
     to their bound path. \
