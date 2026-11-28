@@ -1,6 +1,6 @@
 # Deckhand privacy policy
 
-_Last updated: November 9, 2026_
+_Last updated: November 28, 2026_
 
 Deckhand does not collect any data. There is no Deckhand account, no Deckhand server, no analytics and no tracking.
 
@@ -22,6 +22,9 @@ Deckhand does not collect any data. There is no Deckhand account, no Deckhand se
   chose (ntfy.sh or your own ntfy server).
 - **Country lookups**: to show where blocked or unexpected logins come from, the *addresses of those logins* (not
   yours) are looked up at ipwho.is.
+- **Lookups you start**: a DNS check in *Network tools* asks Cloudflare's public resolver (cloudflare-dns.com) for
+  the name you typed, from your device. Your server looks up its own public address at api.ipify.org when you set up a
+  domain, and the expiry date of your domains at rdap.org (the public domain registry lookup).
 - **Sign-in pages** for Claude Code, Codex and GitHub open in Apple's secure sign-in sheet; Deckhand never sees your
   password there.
 
@@ -41,5 +44,7 @@ Deckhand erhebt keine Daten. Es gibt kein Deckhand-Konto, keinen Deckhand-Server
 - Spracheingabe (optional) läuft vollständig auf dem Gerät; Audio verlässt dein iPhone nicht.
 - Daten gehen nur dorthin, wo du sie hinschickst: an deine eigenen Server (SSH), an den von dir eingerichteten
   KI-Anbieter, an von dir verbundene Dienste (MCP) und – bei Codex/Claude Code – an deinen Server und dein Konto dort.
+- Nachschlagen, das du auslöst: DNS-Abfragen in den Netzwerk-Werkzeugen gehen an Cloudflare (cloudflare-dns.com);
+  dein Server fragt seine öffentliche Adresse bei api.ipify.org und Ablaufdaten deiner Domains bei rdap.org ab.
 
 Kontakt: https://github.com/Riyad-Eita/deckhand/issues
