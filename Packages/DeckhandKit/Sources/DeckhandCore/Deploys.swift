@@ -15,10 +15,12 @@ public enum Deploys {
         public var health: String = ""
         public var keep: Int = 5
         public var autoDeploy = false
+        /// Pages to check after every deploy (space separated URLs); empty = no site check.
+        public var checks: String = ""
         public var id: String { name }
-        public init(name: String, repo: String, branch: String = "main", build: String = "", start: String = "", health: String = "", keep: Int = 5, autoDeploy: Bool = false) {
+        public init(name: String, repo: String, branch: String = "main", build: String = "", start: String = "", health: String = "", keep: Int = 5, autoDeploy: Bool = false, checks: String = "") {
             self.name = name; self.repo = repo; self.branch = branch; self.build = build; self.start = start; self.health = health
-            self.keep = keep; self.autoDeploy = autoDeploy
+            self.keep = keep; self.autoDeploy = autoDeploy; self.checks = checks
         }
         public static func isValidName(_ n: String) -> Bool { n.range(of: "^[a-z0-9][a-z0-9-]{0,39}$", options: .regularExpression) != nil }
     }
@@ -83,6 +85,8 @@ public enum Deploys {
     sha=$(grep -m1 '^== commit' "$L" | awk '{print $3}'); msg=$(grep -m1 '^== commit' "$L" | cut -d' ' -f4-)
     echo "$(date +%s) $ts ${sha:--} $st ${msg:-}" >> "$A/deploys.log"
     if [ "$st" != live ] && [ -n "${TOPIC:-}" ]; then curl -fsS -m 10 -H "Title: Deploy of $NAME $st" -H "Priority: high" -H "Tags: warning" --data-binary @"$L" "$TOPIC" >/dev/null 2>&1; fi
+    # Live: look at the site as a visitor would (pages, errors, screenshots against the last good ones).
+    if [ "$st" = live ] && [ -n "${CHECKS:-}" ] && [ -x "$A/sitecheck.sh" ]; then "$A/sitecheck.sh" "$ts" 9>&-; fi
     exit $rc
     """#
 
@@ -97,20 +101,23 @@ public enum Deploys {
 
     static func dir(_ name: String) -> String { "\(root)/\(name)" }
 
-    static func env(_ a: App, topic: String) -> String {
+    static func env(_ a: App, topic: String, server: String = "") -> String {
         [("NAME", a.name), ("REPO", a.repo), ("BRANCH", a.branch), ("BUILD", a.build), ("START", a.start), ("HEALTH", a.health),
-         ("KEEP", String(max(1, a.keep))), ("TOPIC", topic)].map { "\($0)=\(q($1))" }.joined(separator: "\n")
+         ("KEEP", String(max(1, a.keep))), ("TOPIC", topic), ("CHECKS", SiteCheck.pages(a.checks).joined(separator: " ")),
+         ("SERVER", server.filter { $0.isLetter || $0.isNumber || $0 == "-" })].map { "\($0)=\(q($1))" }.joined(separator: "\n")
     }
 
     /// Saves (or updates) the app and its schedule lines; does not deploy. Prints `@@ok` or `@@nogit`.
-    public static func saveCommand(_ a: App, topic: String) -> String {
+    public static func saveCommand(_ a: App, topic: String, server: String = "") -> String {
         let d = dir(a.name)
         let cron = "\(d)/deploy.sh --if-changed >/dev/null 2>&1 # deckhand-deploy:\(a.name)"
         let boot = "@reboot \(d)/start.sh >/dev/null 2>&1 # deckhand-deploy:\(a.name)"
         return """
         command -v git >/dev/null 2>&1 || { echo '@@nogit'; exit 0; }
         D=\(d); mkdir -p "$D" && chmod 700 "$D"
-        printf '%s\\n' \(q(env(a, topic: topic))) > "$D/app.env"
+        printf '%s\\n' \(q(env(a, topic: topic, server: server))) > "$D/app.env"
+        printf '%s\\n' \(q(SiteCheck.script)) > "$D/sitecheck.js"
+        printf '%s\\n' \(q(SiteCheck.runner)) > "$D/sitecheck.sh" && chmod 700 "$D/sitecheck.sh"
         printf '%s\\n' \(q(deployScript)) > "$D/deploy.sh" && chmod 700 "$D/deploy.sh"
         printf '%s\\n' \(q(startScript)) > "$D/start.sh" && chmod 700 "$D/start.sh"
         { crontab -l 2>/dev/null | grep -v '# deckhand-deploy:\(a.name)$'; \(a.autoDeploy ? "echo \"* * * * * \(cron)\";" : "") echo "\(boot)"; } | crontab - 2>/dev/null
@@ -149,6 +156,8 @@ public enum Deploys {
     for A in \(root)/*/; do A=${A%/}; [ -f "$A/app.env" ] || continue
       ( . "$A/app.env"
         printf '@@app %s\\t%s\\t%s\\t%s\\t%s\\t%s\\t%s\\n' "$NAME" "$REPO" "$BRANCH" "$KEEP" "$HEALTH" "$(printf '%s' "$BUILD" | tr '\\t\\n' '  ')" "$(printf '%s' "$START" | tr '\\t\\n' '  ')"
+        [ -n "${CHECKS:-}" ] && echo "@@checks $CHECKS"
+        [ -f "$A/checks.log" ] && echo "@@check $(tail -n 1 "$A/checks.log")"
         crontab -l 2>/dev/null | grep -q "deploy.sh --if-changed.*# deckhand-deploy:$NAME\\$" && echo '@@auto'
         [ -L "$A/current" ] && echo "@@current $(basename "$(readlink "$A/current")")"
         if [ -f "$A/app.pid" ] && kill -0 "$(cat "$A/app.pid")" 2>/dev/null; then echo '@@running'; fi
@@ -177,7 +186,14 @@ public enum Deploys {
         public var deploying = false
         public var releases: [String] = []
         public var deploys: [Deploy] = []
+        /// The last site check: stamp and ok / problem / failed / nobrowser.
+        public var lastCheck: (stamp: String, state: String)?
         public var id: String { app.name }
+        public static func == (a: Status, b: Status) -> Bool {
+            a.app == b.app && a.current == b.current && a.running == b.running && a.deploying == b.deploying && a.releases == b.releases
+                && a.deploys == b.deploys && a.lastCheck?.stamp == b.lastCheck?.stamp && a.lastCheck?.state == b.lastCheck?.state
+        }
+        public func hash(into h: inout Hasher) { h.combine(app); h.combine(current); h.combine(lastCheck?.stamp) }
         /// Short commit of the live release (`<stamp>-<sha>`).
         public var liveCommit: String? { current?.split(separator: "-").last.map(String.init) }
     }
@@ -197,6 +213,11 @@ public enum Deploys {
             else if line == "@@running" { all[i].running = true }
             else if line == "@@deploying" { all[i].deploying = true }
             else if line.hasPrefix("@@current ") { all[i].current = String(line.dropFirst(10)) }
+            else if line.hasPrefix("@@checks ") { all[i].app.checks = String(line.dropFirst(9)) }
+            else if line.hasPrefix("@@check ") {
+                let p = line.dropFirst(8).split(separator: " ").map(String.init)
+                if p.count >= 3 { all[i].lastCheck = (p[1], p[2]) }
+            }
             else if line.hasPrefix("@@release ") { all[i].releases.append(String(line.dropFirst(10))) }
             else if line.hasPrefix("@@deploy ") {
                 let p = line.dropFirst(9).split(separator: " ", maxSplits: 4).map(String.init)
