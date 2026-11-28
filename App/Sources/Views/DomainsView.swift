@@ -4,6 +4,8 @@ import SwiftUI
 /// Domains served by Caddy with automatic HTTPS: DNS check first, then a guarded change; certificate status per domain.
 struct DomainsView: View {
     let server: Server
+    /// A name to start adding right away (from a DNS record).
+    var suggestedName: String? = nil
     private var connections: Connections { .shared }
     @State private var root = RootRunner()
     @State private var caddy: String?
@@ -57,9 +59,9 @@ struct DomainsView: View {
         .navigationTitle("Domains")
         .toolbar { ToolbarItem(placement: .primaryAction) { Button { _Concurrency.Task { await load() } } label: { Image(systemName: "arrow.clockwise") }.accessibilityLabel("Refresh") } }
         .sudoPassword(root, server: server)
-        .task { await load() }
+        .task { await load(); if suggestedName != nil { adding = true } }
         .appSheet(isPresented: $adding) {
-            AddDomainSheet(server: server) { d in
+            AddDomainSheet(server: server, initialName: suggestedName) { d in
                 let c = Domains.addChange(d)
                 task = Task(id: ConfigChange.makeID(title: c.title), change: c,
                             summary: String(localized: "Installs Caddy if needed and serves \(d.name) from \(d.upstream) with HTTPS."))
@@ -85,6 +87,7 @@ struct DomainsView: View {
 
 private struct AddDomainSheet: View {
     let server: Server
+    var initialName: String? = nil
     let add: (Domains.Domain) -> Void
     private var connections: Connections { .shared }
     @Environment(\.dismiss) private var dismiss
@@ -104,6 +107,7 @@ private struct AddDomainSheet: View {
                 Section {
                     TextField("app.example.com", text: $name).textInputAutocapitalization(.never).autocorrectionDisabled().keyboardType(.URL)
                         .onChange(of: name) { check = nil }
+                        .onAppear { if name.isEmpty, let initialName { name = initialName } }
                         .accessibilityIdentifier("domain.name")
                     TextField("127.0.0.1:3000", text: $upstream).textInputAutocapitalization(.never).autocorrectionDisabled().font(.callout.monospaced())
                         .accessibilityIdentifier("domain.upstream")

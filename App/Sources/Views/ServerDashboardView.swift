@@ -18,6 +18,7 @@ struct ServerDashboardView: View {
     @State private var seedTeam = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "team"
     @State private var seedBackground = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "background"
     @State private var seedBrowser = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "browser"
+    @State private var seedDNS = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "dns"
     @State private var seedConflict = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "conflict"
     @State private var seedSessions = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "sessions"
     @State private var seedSkills = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "skills"
@@ -132,6 +133,14 @@ struct ServerDashboardView: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("dashboard.domains")
+                        Divider().padding(.leading, 58)
+                        NavigationLink {
+                            DNSView(server: server)
+                        } label: {
+                            ManageRow(title: "DNS", subtitle: "Records at Cloudflare: add, change, delete, with checks", symbol: "globe")
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("dashboard.dns")
                         Divider().padding(.leading, 58)
                         NavigationLink {
                             ExpiryView(server: server)
@@ -458,6 +467,7 @@ struct ServerDashboardView: View {
         .navigationDestination(isPresented: $seedTeam) { TeamView(server: server) }
         .navigationDestination(isPresented: $seedBackground) { BackgroundTasksView(server: server) }
         .navigationDestination(isPresented: $seedBrowser) { BrowserSetupView(server: server) }
+        .navigationDestination(isPresented: $seedDNS) { DNSView(server: server) }
         .navigationDestination(isPresented: $seedConflict) { MergeConflictView(server: server, repo: "~/web", path: "src/config.swift") {} }
         .navigationDestination(isPresented: $seedSkills) { SkillsView(server: server) }
         .navigationDestination(isPresented: $seedPRs) { PullRequestsView(server: server) }
