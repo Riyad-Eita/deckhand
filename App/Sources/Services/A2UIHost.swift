@@ -13,6 +13,8 @@ import UIKit
 final class A2UIHost: ObservableObject {
     let processor: MessageProcessor
     let catalog: Catalog<ComponentImplementation>
+    /// Views made with the basic catalog only (older chats, MCP tools) still draw.
+    let basic: Catalog<ComponentImplementation>
     private let parser = MessageParser()
     private let outbox = Outbox()
     private let links = LinkOpener()
@@ -22,8 +24,9 @@ final class A2UIHost: ObservableObject {
     @Published private(set) var problems: [String: String] = [:]
 
     init() {
-        catalog = BasicCatalogImplementation.makeCatalog(version: .v10, openURLHandler: links)
-        processor = MessageProcessor(catalogs: [catalog])
+        catalog = DeckhandCatalog.make(openURLHandler: links)
+        basic = BasicCatalogImplementation.makeCatalog(version: .v10, openURLHandler: links)
+        processor = MessageProcessor(catalogs: [catalog, basic])
         let outbox = self.outbox
         processor.outboundListener = { [weak self] message in
             guard let data = try? JSONEncoder().encode(message),
@@ -135,20 +138,20 @@ struct A2UISurfaceView: View {
     var pending = false
 
     var body: some View {
-        SurfaceSlot(group: host.processor.surfaceGroupModel, catalog: host.catalog, surfaceID: surfaceID, pending: pending)
+        SurfaceSlot(group: host.processor.surfaceGroupModel, catalogs: [host.catalog, host.basic], surfaceID: surfaceID, pending: pending)
             .accessibilityIdentifier("a2ui.surface.\(surfaceID)")
     }
 }
 
 private struct SurfaceSlot: View {
     @ObservedObject var group: SurfaceGroupModel
-    let catalog: Catalog<ComponentImplementation>
+    let catalogs: [Catalog<ComponentImplementation>]
     let surfaceID: String
     let pending: Bool
 
     var body: some View {
         if let vm = group[surfaceID] {
-            SurfaceBox(viewModel: vm, catalog: catalog)
+            SurfaceBox(viewModel: vm, catalogs: catalogs)
         } else if pending {
             ProgressView().controlSize(.small).frame(maxWidth: .infinity, alignment: .leading)
         } else {
@@ -160,11 +163,11 @@ private struct SurfaceSlot: View {
 
 private struct SurfaceBox: View {
     @ObservedObject var viewModel: SurfaceViewModel
-    let catalog: Catalog<ComponentImplementation>
+    let catalogs: [Catalog<ComponentImplementation>]
 
     var body: some View {
         // Inline like the agent's text: the agent's own Cards group things, so no box around the whole view.
-        Surface(viewModel: viewModel, catalogs: [catalog])
+        Surface(viewModel: viewModel, catalogs: catalogs)
             .a2uiButtonStyle(DeckhandButtonStyle())
             .tint(Theme.accent)
             .frame(maxWidth: .infinity, alignment: .leading)

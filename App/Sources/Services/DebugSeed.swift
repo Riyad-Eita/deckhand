@@ -202,6 +202,24 @@ enum DebugSeed {
      ]}}]}
     """#
 
+    /// DECKHAND_SEED_A2UI=deckhand: a status overview with Deckhand's own components.
+    static let a2uiDeckhandDemo = #"""
+    {"messages":[{"version":"1.0","createSurface":{"surfaceId":"status-1","components":[
+      {"id":"root","component":"Column","children":["tiles","svc","log","ports"]},
+      {"id":"tiles","component":"Row","children":["cpu","mem","disk"]},
+      {"id":"cpu","component":"MetricTile","label":"CPU","value":"38","unit":"%","trend":"flat","status":"ok","weight":1},
+      {"id":"mem","component":"MetricTile","label":"Memory","value":"71","unit":"%","trend":"up","status":"ok","weight":1},
+      {"id":"disk","component":"MetricTile","label":"Disk /var","value":"91","unit":"%","trend":"up","status":"warning","detail":"6.2 GB old images","weight":1},
+      {"id":"svc","component":"Card","child":"svccol"},
+      {"id":"svccol","component":"Column","children":["s1","s2","s3"]},
+      {"id":"s1","component":"ServiceRow","name":"nginx","state":"failed","detail":"since 12 min"},
+      {"id":"s2","component":"ServiceRow","name":"postgresql","state":"running","detail":"up 18 days"},
+      {"id":"s3","component":"ServiceRow","name":"app-worker","state":"running","detail":"up 2 h"},
+      {"id":"log","component":"LogExcerpt","title":"journalctl -u nginx","text":"Nov 28 18:02:11 web-1 nginx[812]: [emerg] bind() to 0.0.0.0:443 failed (98: Address already in use)\nNov 28 18:02:11 web-1 systemd[1]: nginx.service: Failed with result 'exit-code'.\nNov 28 18:02:11 web-1 systemd[1]: Failed to start A high performance web server."},
+      {"id":"ports","component":"PortList","ports":[{"port":"443","process":"caddy","address":"0.0.0.0"},{"port":"5432","process":"postgres","address":"127.0.0.1"},{"port":"22","process":"sshd","address":"0.0.0.0"}]}
+    ]}}]}
+    """#
+
     /// The plain chat DECKHAND_SEED_PLANCHAT made, opened on the home screen.
     @MainActor static var planChatID: UUID?
 
@@ -362,13 +380,13 @@ enum DebugSeed {
             let thread = ChatThread(server: server, workingDirectory: "~")
             thread.id = UUID(uuidString: "00000000-0000-0000-0000-00000000a2a1")!
             thread.title = "What needs attention?"
-            let source = seedUI == "1" ? DebugSeed.a2uiDemo : (try? String(contentsOfFile: seedUI, encoding: .utf8)) ?? ""
+            let source = seedUI == "1" ? DebugSeed.a2uiDemo : seedUI == "deckhand" ? DebugSeed.a2uiDeckhandDemo : (try? String(contentsOfFile: seedUI, encoding: .utf8)) ?? ""
             let view = (try? JSONValue.parse(source)) ?? .object([:])
             let call = ToolCall(id: "seed-ui", name: A2UI.toolName, input: view)
             thread.messages = [
                 .user("What needs attention on this server?"),
                 Message(role: .assistant, blocks: [.text("Two things need you; everything else is fine."), .toolUse(call)]),
-                Message(role: .user, blocks: [.toolResult(ToolResult(toolUseID: "seed-ui", content: "Shown in the chat (attention-1)."))]),
+                Message(role: .user, blocks: [.toolResult(ToolResult(toolUseID: "seed-ui", content: "Shown in the chat."))]),
             ]
             context.insert(thread)
             try? context.save()

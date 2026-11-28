@@ -27,6 +27,10 @@ packages:
   A2UI:
     url: https://github.com/a2ui-project/a2ui
     revision: 36725eee042da90c526f469f94246f96e16fdc35
+  # The schema type A2UI component definitions use (same version A2UI resolves), for Deckhand's own components.
+  SwiftJSONSchema:
+    url: https://github.com/ajevans99/swift-json-schema
+    exactVersion: 0.13.2
 targets:
   Deckhand:
     type: application
@@ -62,6 +66,8 @@ targets:
         product: BasicCatalog
       - package: A2UI
         product: BasicCatalogSwiftUI
+      - package: SwiftJSONSchema
+        product: JSONSchema
     entitlements:
       path: App/Deckhand.entitlements
       properties:

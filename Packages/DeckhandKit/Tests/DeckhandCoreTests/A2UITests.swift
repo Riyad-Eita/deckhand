@@ -14,7 +14,7 @@ import Testing
     @Test func acceptsAViewAndFillsInTheCatalog() throws {
         let messages = A2UI.normalize(A2UI.messages(card))
         #expect(A2UI.check(messages) == nil)
-        #expect(messages[0]["createSurface"]?["catalogId"]?.stringValue == A2UI.basicCatalogID)
+        #expect(messages[0]["createSurface"]?["catalogId"]?.stringValue == A2UI.deckhandCatalogID)
         #expect(A2UI.createdSurfaces(card) == ["svc-1"])
         // A missing version is filled in too.
         let bare: JSONValue = ["messages": [["deleteSurface": ["surfaceId": "svc-1"]]]]
@@ -27,7 +27,7 @@ import Testing
         #expect(problem(["version": "1.0", "deleteSurface": ["surfaceId": "a"], "updateDataModel": ["surfaceId": "a"]]).contains("exactly one"))
         #expect(problem(["version": "1.0", "callRendererFunction": ["surfaceId": "a"]]).contains("exactly one"))
         #expect(problem(["version": "1.0", "deleteSurface": ["surfaceId": "a b/../"]]).contains("surfaceId"))
-        #expect(problem(["version": "1.0", "createSurface": ["surfaceId": "a", "catalogId": "https://evil.example/catalog.json"]]).contains("basic catalog"))
+        #expect(problem(["version": "1.0", "createSurface": ["surfaceId": "a", "catalogId": "https://evil.example/catalog.json"]]).contains("Deckhand catalog"))
         #expect(problem(["version": "1.0", "createSurface": ["surfaceId": "a", "components": [["id": "x", "component": "Text", "text": "hi"]]]]).contains("\"root\""))
         #expect(problem(["version": "1.0", "updateComponents": ["surfaceId": "a", "components": [["id": "root", "component": "WebView"]]]]).contains("isn't available"))
         #expect(problem(["version": "1.0", "updateComponents": ["surfaceId": "a", "components": [["id": "main-col", "component": "Column", "children": []]]]]).contains("main_col"))
@@ -67,7 +67,7 @@ import Testing
         #expect(A2UI.segments(reply) == [.text("Here is the disk:"), .view(view), .text("Anything else?")])
         #expect(A2UI.viewBlocks(reply) == [view])
         let messages = try A2UI.parseBlock(view).get()
-        #expect(messages[0]["createSurface"]?["catalogId"]?.stringValue == A2UI.basicCatalogID)
+        #expect(messages[0]["createSurface"]?["catalogId"]?.stringValue == A2UI.deckhandCatalogID)
         // Other code blocks and the tap block stay text; a block still streaming is pending.
         let code = "Run:\n```sh\nls\n```"
         #expect(A2UI.segments(code) == [.text(code)])
@@ -90,5 +90,21 @@ import Testing
         #expect(A2UI.mcpTemplateURI(["ui": ["resourceUri": "a2ui://card", "mimeType": .string(A2UI.mimeType)]]) == "a2ui://card")
         #expect(A2UI.mcpTemplateURI(["ui": ["resourceUri": "ui://widget", "mimeType": "text/html;profile=mcp-app"]]) == nil)
         #expect(A2UI.mcpTemplateURI(nil) == nil)
+    }
+
+    /// Deckhand's server components: allowed in the Deckhand catalog (the default), not in a basic-only view.
+    @Test func deckhandComponents() {
+        let tiles: JSONValue = ["messages": [["version": "1.0", "createSurface": ["surfaceId": "load-1", "components": [
+            ["id": "root", "component": "Row", "children": ["cpu", "svc"]],
+            ["id": "cpu", "component": "MetricTile", "label": "CPU", "value": "38", "unit": "%", "trend": "up", "status": "ok", "weight": 1],
+            ["id": "svc", "component": "ServiceRow", "name": "nginx", "state": "failed", "detail": "since 12 min"],
+        ]]]]]
+        #expect(A2UI.check(A2UI.normalize(A2UI.messages(tiles))) == nil)
+        var basic = A2UI.messages(tiles)
+        if case .object(var o) = basic[0], case .object(var c)? = o["createSurface"] {
+            c["catalogId"] = .string(A2UI.basicCatalogID); o["createSurface"] = .object(c); basic[0] = .object(o)
+        }
+        #expect(A2UI.check(basic)?.contains("isn't available") == true)
+        #expect(A2UI.guide.contains("MetricTile") && A2UI.sessionGuide.contains("PortList"))
     }
 }
