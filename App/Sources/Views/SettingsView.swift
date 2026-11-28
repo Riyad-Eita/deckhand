@@ -402,7 +402,10 @@ private struct VoiceSettingsSection: View {
     @State private var confirmDelete = false
 
     var body: some View {
+        @Bindable var settings = AppSettings.shared
         Section {
+            Toggle("Live dictation", isOn: $settings.liveDictation)
+                .accessibilityIdentifier("settings.liveDictation")
             switch voice.state {
             case .notInstalled:
                 Button { voice.install() } label: {
@@ -427,7 +430,7 @@ private struct VoiceSettingsSection: View {
         } header: {
             Text("Voice input")
         } footer: {
-            Text("Speech is turned into text on this \(Device.name) with OpenAI's Whisper model. Once it is installed, a microphone appears next to the message field.")
+            Text("Live dictation writes while you speak and stops after a pause, with Apple's speech recognition on this \(Device.name) (the language model downloads once). Without it, or in languages it doesn't know, the optional Whisper model turns a recording into text, also on this \(Device.name).")
         }
         .confirmationDialog("Remove the Whisper model?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Remove", role: .destructive) { voice.remove() }

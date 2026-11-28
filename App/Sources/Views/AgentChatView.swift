@@ -18,6 +18,8 @@ struct AgentChatView: View {
     /// A house-rule block the user waved away.
     @State private var dismissedBlock: String?
     @State private var voice = VoiceInput.shared
+    /// Apple's live dictation works in this language here (checked once).
+    @State private var liveDictation = false
     @FocusState private var composerFocused: Bool
     @State private var browsing: BrowserTarget?
     @State private var photoItem: PhotosPickerItem?
@@ -326,12 +328,13 @@ struct AgentChatView: View {
                 .lineLimit(1...6)
                 .focused($composerFocused)
                 .accessibilityIdentifier("chat.input")
+                .task { let ok = await LiveDictation.isSupported(); liveDictation = AppSettings.shared.liveDictation && ok }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
                 .background(Theme.card, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Theme.hairline))
-            if voice.isInstalled && !model.isRunning {
-                MicButton(voice: voice) { text in
+            if (voice.isInstalled || liveDictation) && !model.isRunning {
+                MicButton(voice: voice, live: liveDictation, draft: $draft) { text in
                     draft = draft.isEmpty ? text : draft + " " + text
                     composerFocused = true
                 }
@@ -1040,43 +1043,65 @@ private struct EditPreview: View {
 /// Tap to talk, tap again to stop; the transcript lands in the message field.
 private struct MicButton: View {
     let voice: VoiceInput
+    /// Live dictation (Apple, on device): the words appear in `draft` while you speak.
+    var live = false
+    @Binding var draft: String
     let onText: (String) -> Void
+    @State private var dictation = LiveDictation.shared
+    @State private var before = ""
     @State private var error: String?
+
+    private var recording: Bool { live ? dictation.isListening : voice.isRecording }
+    private var level: Float { live ? dictation.level : voice.level }
 
     var body: some View {
         Button {
-            Task {
-                if voice.isRecording {
-                    do {
-                        let text = try await voice.stopAndTranscribe()
-                        if !text.isEmpty { onText(text) }
-                    } catch {
-                        self.error = error.localizedDescription
-                    }
-                } else if !(await voice.startRecording()) {
-                    error = "Allow microphone access for Deckhand in Settings."
-                }
-            }
+            Task { live ? await toggleLive() : await toggleWhisper() }
         } label: {
             ZStack {
-                if voice.isTranscribing {
+                if !live && voice.isTranscribing {
                     ProgressView()
                 } else {
-                    Image(systemName: voice.isRecording ? "stop.circle.fill" : "mic.circle.fill")
+                    Image(systemName: recording ? "stop.circle.fill" : "mic.circle.fill")
                         .font(.system(size: 32))
-                        .foregroundStyle(voice.isRecording ? .red : Theme.accent)
-                        .scaleEffect(voice.isRecording ? 1 + CGFloat(voice.level) * 0.25 : 1)
-                        .animation(.easeOut(duration: 0.08), value: voice.level)
+                        .foregroundStyle(recording ? .red : Theme.accent)
+                        .scaleEffect(recording ? 1 + CGFloat(level) * 0.25 : 1)
+                        .animation(.easeOut(duration: 0.08), value: level)
                 }
             }
             .frame(width: 32, height: 32)
         }
-        .disabled(voice.isTranscribing)
-        .accessibilityLabel(voice.isRecording ? "Stop recording" : "Dictate")
+        .disabled(!live && voice.isTranscribing)
+        .accessibilityLabel(recording ? "Stop recording" : "Dictate")
+        .accessibilityIdentifier("chat.mic")
         .alert("Voice input", isPresented: Binding(get: { error != nil }, set: { if !$0 { error = nil } })) {
             Button("OK") { error = nil }
         } message: {
             Text(error ?? "")
+        }
+    }
+
+    private func toggleLive() async {
+        if dictation.isListening { await dictation.stop(); return }
+        before = draft
+        let prefix = before.isEmpty ? "" : before + " "
+        do {
+            try await dictation.start(partial: { text in draft = prefix + text }, finished: { text in draft = text.isEmpty ? before : prefix + text })
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+
+    private func toggleWhisper() async {
+        if voice.isRecording {
+            do {
+                let text = DictationFixes.apply(try await voice.stopAndTranscribe())
+                if !text.isEmpty { onText(text) }
+            } catch {
+                self.error = error.localizedDescription
+            }
+        } else if !(await voice.startRecording()) {
+            error = String(localized: "Allow microphone access for Deckhand in Settings.")
         }
     }
 }

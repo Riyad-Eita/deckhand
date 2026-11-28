@@ -11546,6 +11546,36 @@
         }
       }
     },
+    "Live dictation": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live-Diktat"
+          }
+        }
+      }
+    },
+    "Live dictation isn't available in this language on this device.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live-Diktat ist in dieser Sprache auf diesem Gerät nicht verfügbar."
+          }
+        }
+      }
+    },
+    "Live dictation writes while you speak and stops after a pause, with Apple's speech recognition on this %@ (the language model downloads once). Without it, or in languages it doesn't know, the optional Whisper model turns a recording into text, also on this %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live-Diktat schreibt, während du sprichst, und stoppt nach einer Pause – mit Apples Spracherkennung auf diesem %1$@ (das Sprachmodell wird einmal geladen). Ohne Live-Diktat oder in Sprachen, die es nicht kennt, macht das optionale Whisper-Modell aus einer Aufnahme Text, ebenfalls auf diesem %2$@."
+          }
+        }
+      }
+    },
     "Load": {
       "localizations": {
         "de": {
@@ -19553,16 +19583,6 @@
         }
       }
     },
-    "Speech is turned into text on this %@ with OpenAI's Whisper model. Once it is installed, a microphone appears next to the message field.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sprache wird auf diesem %@ mit OpenAIs Whisper-Modell in Text umgewandelt. Nach der Installation erscheint ein Mikrofon neben dem Eingabefeld."
-          }
-        }
-      }
-    },
     "Speech is turned into text on this iPhone with OpenAI's Whisper model. Once it is installed, a microphone appears next to the message field.": {
       "localizations": {
         "de": {
@@ -21440,6 +21460,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die Anmeldung wurde abgelehnt."
+          }
+        }
+      }
+    },
+    "The microphone couldn't be used for dictation.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Mikrofon konnte nicht zum Diktieren genutzt werden."
           }
         }
       }

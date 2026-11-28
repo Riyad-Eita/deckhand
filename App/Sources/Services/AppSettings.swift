@@ -33,6 +33,8 @@ final class AppSettings {
     var ntfyTopicURL: String { didSet { defaults.set(ntfyTopicURL, forKey: "notify.ntfy") } }
     /// Tokens, keys and passwords: masked in the chat, replaced before tool output goes to your model.
     var hideSecrets: Bool { didSet { defaults.set(hideSecrets, forKey: "agent.hideSecrets") } }
+    /// Dictation with Apple's on-device live transcription (words appear while speaking); Whisper otherwise.
+    var liveDictation: Bool { didSet { defaults.set(liveDictation, forKey: "voice.live") } }
     /// The own-key agent may search and read the web (Anthropic's web tools; a fetch through the server otherwise).
     var webResearch: Bool { didSet { defaults.set(webResearch, forKey: "agent.webResearch") } }
     /// Spending limits for the own key, in US dollars (0 = no limit).
@@ -120,6 +122,7 @@ final class AppSettings {
         terminalFontSize = defaults.object(forKey: "terminal.fontSize") as? Double ?? TerminalFont.default
         ntfyTopicURL = defaults.string(forKey: "notify.ntfy") ?? ""
         hideSecrets = defaults.object(forKey: "agent.hideSecrets") as? Bool ?? true
+        liveDictation = defaults.object(forKey: "voice.live") as? Bool ?? true
         webResearch = defaults.object(forKey: "agent.webResearch") as? Bool ?? true
         taskLimitUSD = defaults.double(forKey: "spend.limit.task")
         dayLimitUSD = defaults.double(forKey: "spend.limit.day")
