@@ -193,8 +193,7 @@ private struct ConnectionSyncSection: View {
         do {
             let conn = try await Connections.shared.connection(for: server)
             let enabled = await MCPAuth.resolved(connections.filter(\.enabled))
-            let r = try await conn.run(ConnectionSync.script(enabled), timeout: .seconds(180))
-            results = ConnectionSync.results(r.stdout)
+            results = try await ConnectionSync.sync(enabled, on: conn)
             if enabled.isEmpty { results = [:] }
         } catch {
             self.error = error.localizedDescription
