@@ -85,6 +85,11 @@ struct ServerListView: View {
                     }
                     .sidebarRow("briefing")
                     .accessibilityIdentifier("home.briefing")
+                    NavigationLink { CloudServersView().sidebarPage("cloud") } label: {
+                        Label("Cloud servers", systemImage: "cloud")
+                    }
+                    .sidebarRow("cloud")
+                    .accessibilityIdentifier("home.cloud")
                     NavigationLink { AppStoreView().sidebarPage("appstore") } label: {
                         Label("App Store Connect", systemImage: "app.badge.checkmark")
                     }

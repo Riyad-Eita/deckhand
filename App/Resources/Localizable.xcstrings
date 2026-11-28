@@ -35,6 +35,9 @@
     "%@ %@?": {
       "shouldTranslate": false
     },
+    "%@ (%@)": {
+      "shouldTranslate": false
+    },
     "%@ MB": {
       "localizations": {
         "de": {
@@ -65,12 +68,42 @@
         }
       }
     },
+    "%@ answered with status %lld.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ hat mit Status %2$lld geantwortet."
+          }
+        }
+      }
+    },
     "%@ answers with your own plan — no API key. It runs in an empty folder on that server and only reads. Switch any time from the title.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ antwortet mit deinem eigenen Abo – ohne API-Schlüssel. Es läuft in einem leeren Ordner auf diesem Server und liest nur. Wechseln jederzeit im Titel."
+          }
+        }
+      }
+    },
+    "%@ bills this server to your account until you delete it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ berechnet diesen Server deinem Konto, bis du ihn löschst."
+          }
+        }
+      }
+    },
+    "%@ didn't accept the token. %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ hat das Token nicht akzeptiert. %2$@"
           }
         }
       }
@@ -215,6 +248,16 @@
         }
       }
     },
+    "%@ is rate limiting. Try again in a minute.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ bremst gerade. Versuch es in einer Minute noch einmal."
+          }
+        }
+      }
+    },
     "%@ is reachable from outside": {
       "localizations": {
         "de": {
@@ -261,6 +304,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ startet noch."
+          }
+        }
+      }
+    },
+    "%@ is still working on it. Check back in a while.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ arbeitet noch daran. Schau später noch einmal nach."
           }
         }
       }
@@ -477,6 +530,9 @@
           }
         }
       }
+    },
+    "%@ — %@%@": {
+      "shouldTranslate": false
     },
     "%@ — done": {
       "localizations": {
@@ -1314,6 +1370,16 @@
         }
       }
     },
+    "A copy of the whole disk. The provider bills its storage until you delete it there.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Kopie der ganzen Festplatte. Der Anbieter berechnet den Speicher, bis du sie dort löschst."
+          }
+        }
+      }
+    },
     "A download didn't match its checksum, so nothing was installed.": {
       "localizations": {
         "de": {
@@ -1624,6 +1690,26 @@
         }
       }
     },
+    "API token": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-Token"
+          }
+        }
+      }
+    },
+    "API → Generate New Token, with write access (or custom scopes: droplet, ssh_key, actions, regions, sizes, snapshot).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API → Generate New Token, mit Schreibzugriff (oder eigenen Scopes: droplet, ssh_key, actions, regions, sizes, snapshot)."
+          }
+        }
+      }
+    },
     "Abort": {
       "localizations": {
         "de": {
@@ -1680,6 +1766,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Access Key"
+          }
+        }
+      }
+    },
+    "Access key ID": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zugriffsschlüssel-ID"
           }
         }
       }
@@ -2070,6 +2166,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hinzufügen · %@"
+          }
+        }
+      }
+    },
+    "Added to Deckhand": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu Deckhand hinzugefügt"
           }
         }
       }
@@ -2581,6 +2687,16 @@
         }
       }
     },
+    "Also remove it from Deckhand": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auch aus Deckhand entfernen"
+          }
+        }
+      }
+    },
     "An A record points to an IPv4 address, like 203.0.113.10.": {
       "localizations": {
         "de": {
@@ -2597,6 +2713,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ein AAAA-Eintrag zeigt auf eine IPv6-Adresse, z. B. 2001:db8::1."
+          }
+        }
+      }
+    },
+    "An IAM user's access key with Lightsail permissions. Servers are created in this region.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Zugriffsschlüssel eines IAM-Benutzers mit Lightsail-Rechten. Server werden in dieser Region erstellt."
           }
         }
       }
@@ -4125,6 +4251,16 @@
         }
       }
     },
+    "Change": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ändern"
+          }
+        }
+      }
+    },
     "Change %@": {
       "localizations": {
         "de": {
@@ -4181,6 +4317,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Job ändern"
+          }
+        }
+      }
+    },
+    "Change plan": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarif ändern"
           }
         }
       }
@@ -4301,6 +4447,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Änderungen angefordert."
+          }
+        }
+      }
+    },
+    "Changing the plan — the server restarts…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarif wird geändert – der Server startet neu …"
           }
         }
       }
@@ -5091,6 +5247,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cloud-Schlüssel (root)"
+          }
+        }
+      }
+    },
+    "Cloud servers": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud-Server"
           }
         }
       }
@@ -6242,6 +6408,16 @@
         }
       }
     },
+    "Create %@?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ erstellen?"
+          }
+        }
+      }
+    },
     "Create Account and Show Code": {
       "localizations": {
         "de": {
@@ -6292,12 +6468,42 @@
         }
       }
     },
+    "Create a server": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server erstellen"
+          }
+        }
+      }
+    },
+    "Create a server with your own account, ready to use: Deckhand adds it with a key made on this device and knows its identity from the first connect. Tokens stay in this device's Keychain and only go to the provider.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstelle einen Server mit deinem eigenen Konto, sofort einsatzbereit: Deckhand fügt ihn mit einem auf diesem Gerät erzeugten Schlüssel hinzu und kennt seine Identität schon beim ersten Verbinden. Tokens bleiben im Schlüsselbund dieses Geräts und gehen nur an den Anbieter."
+          }
+        }
+      }
+    },
     "Create a token": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Token erstellen"
+          }
+        }
+      }
+    },
+    "Create a token at %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token bei %@ erstellen"
           }
         }
       }
@@ -6332,6 +6538,16 @@
         }
       }
     },
+    "Create for %@/month": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für %@/Monat erstellen"
+          }
+        }
+      }
+    },
     "Create the admin account on the first visit.": {
       "localizations": {
         "de": {
@@ -6358,6 +6574,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lege dein Konto im Web-Tresor an und melde dich dann in den Bitwarden-Apps mit der Adresse dieses Servers an."
+          }
+        }
+      }
+    },
+    "Create — %@/month": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstellen – %@/Monat"
+          }
+        }
+      }
+    },
+    "Creating %@ at %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ wird bei %2$@ erstellt"
           }
         }
       }
@@ -6763,6 +6999,16 @@
         }
       }
     },
+    "Deckhand makes a login key and the server's identity on this device and hands them to the server when it starts, so the first connection is already trusted. Hardening adds an admin user, turns off root and password logins and sets up a firewall — you check each step.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deckhand erzeugt einen Anmeldeschlüssel und die Identität des Servers auf diesem Gerät und übergibt beides beim Start an den Server – so ist schon die erste Verbindung vertrauenswürdig. Das Absichern legt einen Admin-Benutzer an, schaltet Root- und Passwort-Anmeldung ab und richtet eine Firewall ein – jeden Schritt prüfst du selbst."
+          }
+        }
+      }
+    },
     "Deckhand notices when it's done and closes the page.": {
       "localizations": {
         "de": {
@@ -6886,6 +7132,16 @@
         }
       }
     },
+    "Delete %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ löschen"
+          }
+        }
+      }
+    },
     "Delete %@?": {
       "localizations": {
         "de": {
@@ -6946,6 +7202,16 @@
         }
       }
     },
+    "Delete server": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server löschen"
+          }
+        }
+      }
+    },
     "Delete the notes?": {
       "localizations": {
         "de": {
@@ -6996,12 +7262,32 @@
         }
       }
     },
+    "Deleted.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelöscht."
+          }
+        }
+      }
+    },
     "Deletes Playwright and the browser from your home folder. Node.js stays.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Löscht Playwright und den Browser aus deinem Home-Ordner. Node.js bleibt."
+          }
+        }
+      }
+    },
+    "Deleting…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird gelöscht …"
           }
         }
       }
@@ -7226,6 +7512,36 @@
         }
       }
     },
+    "DigitalOcean couldn't finish the action.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DigitalOcean konnte die Aktion nicht abschließen."
+          }
+        }
+      }
+    },
+    "DigitalOcean didn't return the new droplet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DigitalOcean hat das neue Droplet nicht zurückgegeben."
+          }
+        }
+      }
+    },
+    "DigitalOcean didn't store the key.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DigitalOcean hat den Schlüssel nicht gespeichert."
+          }
+        }
+      }
+    },
     "Disable": {
       "extractionState": "manual",
       "localizations": {
@@ -7263,6 +7579,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trennen"
+          }
+        }
+      }
+    },
+    "Disconnect %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ trennen"
           }
         }
       }
@@ -9736,12 +10062,32 @@
         }
       }
     },
+    "Harden %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ absichern"
+          }
+        }
+      }
+    },
     "Harden SSH logins": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "SSH-Logins absichern"
+          }
+        }
+      }
+    },
+    "Harden it next": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danach absichern"
           }
         }
       }
@@ -9852,6 +10198,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "So sieht %@ gerade aus: "
+          }
+        }
+      }
+    },
+    "Hetzner didn't return the new server.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hetzner hat den neuen Server nicht zurückgegeben."
+          }
+        }
+      }
+    },
+    "Hetzner didn't store the key.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hetzner hat den Schlüssel nicht gespeichert."
+          }
+        }
+      }
+    },
+    "Hetzner reported an error.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hetzner hat einen Fehler gemeldet."
           }
         }
       }
@@ -10086,6 +10462,12 @@
         }
       }
     },
+    "IPv4": {
+      "shouldTranslate": false
+    },
+    "IPv6": {
+      "shouldTranslate": false
+    },
     "Ideas": {
       "localizations": {
         "de": {
@@ -10276,6 +10658,16 @@
         }
       }
     },
+    "In Deckhand": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Deckhand"
+          }
+        }
+      }
+    },
     "In beta review": {
       "localizations": {
         "de": {
@@ -10312,6 +10704,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "In Gebrauch"
+          }
+        }
+      }
+    },
+    "In your project: Security → API tokens → Generate, with Read & Write.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In deinem Projekt: Security → API tokens → Generate, mit Read & Write."
           }
         }
       }
@@ -11642,6 +12044,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Damit kann diese Aufgabe sudo als %1$@ auf %2$@ nutzen. Deckhand behält das Passwort nur im Speicher, bis du die App beendest; der Server löscht seine Kopie, sobald die Aufgabe endet."
+          }
+        }
+      }
+    },
+    "Lightsail can't resize an instance. Take a snapshot and create a bigger instance from it in the Lightsail console.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lightsail kann eine Instanz nicht vergrößern. Erstelle einen Snapshot und daraus in der Lightsail-Konsole eine größere Instanz."
           }
         }
       }
@@ -12996,6 +13408,16 @@
         }
       }
     },
+    "New server": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuer Server"
+          }
+        }
+      }
+    },
     "New session": {
       "localizations": {
         "de": {
@@ -13662,6 +14084,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keine Server in %@ gefunden."
+          }
+        }
+      }
+    },
+    "No servers in this account yet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In diesem Konto gibt es noch keine Server."
           }
         }
       }
@@ -14676,6 +15108,16 @@
         }
       }
     },
+    "Open %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ öffnen"
+          }
+        }
+      }
+    },
     "Open %@ once first, so Deckhand knows its host key.": {
       "localizations": {
         "de": {
@@ -14772,6 +15214,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apps auf dem Server öffnen, auch reine localhost-Apps"
+          }
+        }
+      }
+    },
+    "Open in Deckhand": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Deckhand öffnen"
           }
         }
       }
@@ -16588,6 +17040,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paketlisten aktualisieren"
+          }
+        }
+      }
+    },
+    "Region": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Region"
+          }
+        }
+      }
+    },
+    "Region, e.g. eu-central-1": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Region, z. B. eu-central-1"
           }
         }
       }
@@ -18643,6 +19115,16 @@
         }
       }
     },
+    "Secret access key": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geheimer Zugriffsschlüssel"
+          }
+        }
+      }
+    },
     "Secret key": {
       "localizations": {
         "de": {
@@ -19943,6 +20425,16 @@
         }
       }
     },
+    "Snapshot taken.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snapshot erstellt."
+          }
+        }
+      }
+    },
     "Snapshots": {
       "localizations": {
         "de": {
@@ -20230,6 +20722,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gestartet von"
+          }
+        }
+      }
+    },
+    "Starting": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird gestartet"
           }
         }
       }
@@ -20847,6 +21349,16 @@
         }
       }
     },
+    "Take a snapshot": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snapshot erstellen"
+          }
+        }
+      }
+    },
     "Take another": {
       "localizations": {
         "de": {
@@ -20857,12 +21369,32 @@
         }
       }
     },
+    "Take snapshot": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snapshot erstellen"
+          }
+        }
+      }
+    },
     "Takes websites and databases offline until you give the all clear.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Nimmt Websites und Datenbanken offline, bis du Entwarnung gibst."
+          }
+        }
+      }
+    },
+    "Taking the snapshot…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snapshot wird erstellt …"
           }
         }
       }
@@ -22077,6 +22609,16 @@
         }
       }
     },
+    "The plan is now %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Tarif ist jetzt %@."
+          }
+        }
+      }
+    },
     "The priority goes from 0 to 65535.": {
       "localizations": {
         "de": {
@@ -22143,6 +22685,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Das Repository geht zurück auf den Stand davor; gelöste Konflikte gehen verloren."
+          }
+        }
+      }
+    },
+    "The server and everything on its disk are gone for good. Snapshots stay.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Server und alles auf seiner Festplatte sind endgültig weg. Snapshots bleiben."
+          }
+        }
+      }
+    },
+    "The server answered with a different identity than the one Deckhand gave it. Don't use it; delete it at the provider.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Server hat sich mit einer anderen Identität gemeldet als der, die Deckhand ihm gegeben hat. Nutze ihn nicht und lösche ihn beim Anbieter."
           }
         }
       }
@@ -22257,6 +22819,16 @@
         }
       }
     },
+    "The server didn't start within five minutes. Check it at %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Server ist nicht innerhalb von fünf Minuten gestartet. Sieh bei %@ nach."
+          }
+        }
+      }
+    },
     "The server didn't take the key: %@": {
       "localizations": {
         "de": {
@@ -22297,6 +22869,26 @@
         }
       }
     },
+    "The server has no public address.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Server hat keine öffentliche Adresse."
+          }
+        }
+      }
+    },
+    "The server is switched off for a minute while the plan changes. The disk keeps its size, so you can go back to a smaller plan.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Server wird für eine Minute ausgeschaltet, während der Tarif wechselt. Die Festplatte behält ihre Größe, so kannst du später zu einem kleineren Tarif zurück."
+          }
+        }
+      }
+    },
     "The server logs in there with its own SSH key; add it to the other machine first.": {
       "localizations": {
         "de": {
@@ -22333,6 +22925,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Der Server führt diese Lösung selbst aus, wenn die Prüfung wieder fehlschlägt."
+          }
+        }
+      }
+    },
+    "The server runs, but SSH didn't answer within five minutes. %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Server läuft, aber SSH hat innerhalb von fünf Minuten nicht geantwortet. %@"
           }
         }
       }
@@ -23777,6 +24379,16 @@
         }
       }
     },
+    "Type %@ to delete it": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib %@ ein, um ihn zu löschen"
+          }
+        }
+      }
+    },
     "Ultra": {
       "localizations": {
         "de": {
@@ -24308,6 +24920,26 @@
         }
       }
     },
+    "Use letters, digits and dashes for the name.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nutze für den Namen Buchstaben, Ziffern und Bindestriche."
+          }
+        }
+      }
+    },
+    "Use letters, digits and dashes.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Buchstaben, Ziffern und Bindestriche."
+          }
+        }
+      }
+    },
     "Use lowercase letters, digits, - or _, and not a system name.": {
       "localizations": {
         "de": {
@@ -24574,6 +25206,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Warte, bis das Limit zurückgesetzt ist, oder wechsle zu einem anderen Modell."
+          }
+        }
+      }
+    },
+    "Waiting for SSH on %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warte auf SSH unter %@"
           }
         }
       }
