@@ -13,9 +13,20 @@ import Testing
         let gh = MCPConnection(name: "GitHub", transport: .http(url: "https://api.githubcopilot.com/mcp/"))
         let fs = MCPConnection(name: "files", transport: .stdio(command: "npx -y @modelcontextprotocol/server-filesystem ~"))
         let s = ConnectionSync.script([(gh, "tok'en"), (fs, nil)])
-        #expect(s.contains("claude mcp add -s user --transport http 'github' 'https://api.githubcopilot.com/mcp/' -H 'Authorization: Bearer tok'\\''en'"))
+        #expect(s.contains("claude mcp add -s user --transport http 'github' 'https://api.githubcopilot.com/mcp/' -H \"Authorization: Bearer ${DECKHAND_MCP_GITHUB_TOKEN}\""))
         #expect(s.contains("codex mcp add 'github' --url 'https://api.githubcopilot.com/mcp/' --bearer-token-env-var DECKHAND_MCP_GITHUB_TOKEN"))
         #expect(s.contains("codex mcp add 'files' -- bash -lc 'npx -y @modelcontextprotocol/server-filesystem ~'"))
+    }
+
+    /// The tokens travel on stdin only: the script (a command line on the server) never holds them.
+    @Test func tokensStayOutOfTheCommandLine() {
+        let gh = MCPConnection(name: "GitHub", transport: .http(url: "https://example.com/mcp"))
+        let s = ConnectionSync.script([(gh, "ghp_supersecret")])
+        #expect(!s.contains("supersecret"))
+        #expect(ConnectionSync.tokenLines([(gh, "ghp_supersecret")]) == ["export DECKHAND_MCP_GITHUB_TOKEN='ghp_supersecret'", "@@end"])
+        // A token with a line break can't be written safely; it is left out (the connection syncs without it).
+        #expect(ConnectionSync.tokenLines([(gh, "a\nexport X=1")]) == ["@@end"])
+        #expect(!ConnectionSync.script([(gh, "a\nb")]).contains("Bearer"))
     }
 
     /// Runs the script in a fake HOME with stub `claude`/`codex` that log their arguments.
@@ -29,11 +40,15 @@ import Testing
         }
         let gh = MCPConnection(name: "GitHub", transport: .http(url: "https://example.com/mcp"))
         let wiki = MCPConnection(name: "wiki", transport: .http(url: "https://w.example/mcp"))
-        func run(_ conns: [(MCPConnection, String?)]) async throws -> CommandResult {
-            try await LocalShell().run("HOME='\(home)' PATH='\(bin):/usr/bin:/bin' sh -c \(ShellQuote.quote(ConnectionSync.script(conns)))", timeout: .seconds(30))
+        func run(_ conns: [(MCPConnection, String?)]) async throws -> [String: [ServerCLI: Bool]] {
+            let channel = try LocalProcessChannel(command: "HOME='\(home)' PATH='\(bin):/usr/bin:/bin' bash -c \(ShellQuote.quote(ConnectionSync.script(conns)))")
+            return try await ConnectionSync.run(conns, through: channel)
         }
         let first = try await run([(gh, "secret"), (wiki, nil)])
-        #expect(ConnectionSync.results(first.stdout) == ["github": [.claudeCode: true, .codex: true], "wiki": [.claudeCode: true, .codex: true]])
+        #expect(first == ["github": [.claudeCode: true, .codex: true], "wiki": [.claudeCode: true, .codex: true]])
+        // Claude Code got the header with the token from the env file; the stubs don't read stdin, so nothing hung.
+        let claudeLog = try String(contentsOfFile: home + "/claude.log", encoding: .utf8)
+        #expect(claudeLog.contains("-H Authorization: Bearer secret"))
         let env = try String(contentsOfFile: home + "/.config/deckhand/env", encoding: .utf8)
         #expect(env == "export DECKHAND_MCP_GITHUB_TOKEN='secret'\n")
         let attrs = try FileManager.default.attributesOfItem(atPath: home + "/.config/deckhand/env")
