@@ -30,6 +30,8 @@ jobs:
           path: Packages/DeckhandKit/.build
           key: spm-${{ runner.os }}-${{ hashFiles('Packages/DeckhandKit/Package.resolved') }}
           restore-keys: spm-${{ runner.os }}-
+      - name: Store asset check tests
+        run: python3 tools/test_check_store_assets.py
       - name: swift test
         working-directory: Packages/DeckhandKit
         # Live tests against real servers are skipped: they need DECKHAND_TEST_* settings.
