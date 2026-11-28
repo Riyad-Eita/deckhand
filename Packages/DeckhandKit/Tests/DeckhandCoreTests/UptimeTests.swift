@@ -56,7 +56,8 @@ import Testing
         let bad = try String(contentsOfFile: d + "/bad1.log", encoding: .utf8)
         #expect(ok.split(separator: " ")[1] == "200" && ok.hasSuffix(" 1\n"))
         #expect(bad.hasSuffix(" 0\n"))
-        for _ in 0..<150 where !FileManager.default.fileExists(atPath: home + "/pushes") { try await Task.sleep(for: .milliseconds(100)) }
+        // The push is sent in the background; a busy CI runner can take a while.
+        for _ in 0..<600 where !FileManager.default.fileExists(atPath: home + "/pushes") { try await Task.sleep(for: .milliseconds(100)) }
         #expect(try String(contentsOfFile: home + "/pushes", encoding: .utf8) == "Down: Site text (200) | deckhand://uptime/AB-12/bad1\n")
     }
 

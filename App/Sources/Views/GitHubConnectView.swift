@@ -90,7 +90,7 @@ struct GitHubSection: View {
         record.enabled = true
         Keychain.set(token, for: record.secretAccount)
         let enabled = records.filter(\.enabled).map { ($0.spec, $0.token) } + (records.contains(record) ? [] : [(record.spec, token)])
-        _ = try? await conn.run(ConnectionSync.script(enabled), timeout: .seconds(180))
+        _ = try? await ConnectionSync.sync(enabled, on: conn)
         message = String(localized: "Git, gh and the agents on this server can use GitHub now.")
     }
 
@@ -104,7 +104,7 @@ struct GitHubSection: View {
             context.delete(r)
         }
         let remaining = records.filter { $0.enabled && $0.url != GitHubConnect.mcpURL }.map { ($0.spec, $0.token) }
-        _ = try? await conn.run(ConnectionSync.script(remaining), timeout: .seconds(180))
+        _ = try? await ConnectionSync.sync(remaining, on: conn)
         message = String(localized: "GitHub is disconnected from this server.")
         await refresh()
     }
