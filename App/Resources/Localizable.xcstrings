@@ -5892,6 +5892,26 @@
         }
       }
     },
+    "Create a key at aistudio.google.com → Get API key.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstelle einen Schlüssel unter aistudio.google.com → Get API key."
+          }
+        }
+      }
+    },
+    "Create a key at console.mistral.ai → API Keys.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstelle einen Schlüssel unter console.mistral.ai → API Keys."
+          }
+        }
+      }
+    },
     "Create a merge commit": {
       "localizations": {
         "de": {
@@ -8427,6 +8447,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Filtern nach"
+          }
+        }
+      }
+    },
+    "Find Ollama and LM Studio": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ollama und LM Studio suchen"
           }
         }
       }
@@ -11476,6 +11506,16 @@
         }
       }
     },
+    "Looks on your Wi-Fi network and at your servers' addresses. For a model on a server without opening its port, use Your own AI model on the server's page instead.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sucht in deinem WLAN und unter den Adressen deiner Server. Für ein Modell auf einem Server, ohne dessen Port zu öffnen, nutze stattdessen „Dein eigenes KI-Modell“ auf der Seite des Servers."
+          }
+        }
+      }
+    },
     "Lost the connection to the run.": {
       "localizations": {
         "de": {
@@ -13392,6 +13432,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Notizen für den Entwurf (optional): behoben in 1.3, kommt nächsten Monat …"
+          }
+        }
+      }
+    },
+    "Nothing answered on ports 11434 (Ollama) or 1234 (LM Studio). LM Studio must allow other devices (Developer → Serve on Local Network); Ollama needs OLLAMA_HOST=0.0.0.0.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf den Ports 11434 (Ollama) und 1234 (LM Studio) hat nichts geantwortet. LM Studio muss andere Geräte erlauben (Developer → Serve on Local Network); Ollama braucht OLLAMA_HOST=0.0.0.0."
           }
         }
       }

@@ -92,6 +92,7 @@ struct SettingsView: View {
                                 .font(Theme.mono)
                         }
                     }
+                    if settings.providerKind == .custom { LocalModelsSection() }
                 }
 
                 AppLockSection()
@@ -221,6 +222,8 @@ struct SettingsView: View {
         case .anthropic: "Create a key at console.anthropic.com → API Keys."
         case .openAI: "Create a key at platform.openai.com → API keys."
         case .openRouter: "Create a key at openrouter.ai → Keys. One key, many models."
+        case .gemini: "Create a key at aistudio.google.com → Get API key."
+        case .mistral: "Create a key at console.mistral.ai → API Keys."
         case .custom: "Any OpenAI-compatible server, e.g. Ollama on your own machine."
         }
     }
@@ -257,6 +260,84 @@ private struct SpendLimitsSection: View {
                 .accessibilityIdentifier(id + ".amount")
             }
         }
+    }
+}
+
+/// Ollama and LM Studio on this network or on your servers: found by their usual ports, picked with one tap.
+private struct LocalModelsSection: View {
+    private var settings: AppSettings { .shared }
+    @Query(sort: \Server.name) private var servers: [Server]
+    @State private var found: [LocalModelDiscovery.Found]?
+    @State private var scanning = false
+
+    var body: some View {
+        Section {
+            Button {
+                Task { await scan() }
+            } label: {
+                HStack { Text("Find Ollama and LM Studio"); Spacer(); if scanning { ProgressView() } }
+            }
+            .disabled(scanning)
+            .accessibilityIdentifier("settings.findLocal")
+            if let found {
+                if found.isEmpty {
+                    Text("Nothing answered on ports 11434 (Ollama) or 1234 (LM Studio). LM Studio must allow other devices (Developer → Serve on Local Network); Ollama needs OLLAMA_HOST=0.0.0.0.")
+                        .font(.caption).foregroundStyle(.secondary)
+                }
+                ForEach(found) { f in FoundModelRow(found: f) }
+            }
+        } footer: {
+            Text("Looks on your Wi-Fi network and at your servers' addresses. For a model on a server without opening its port, use Your own AI model on the server's page instead.")
+        }
+    }
+
+    private func scan() async {
+        scanning = true; defer { scanning = false }
+        #if DEBUG
+        if let seed = ProcessInfo.processInfo.environment["DECKHAND_SEED_LOCALMODELS"] {
+            found = seed.split(separator: "|").compactMap { (item: Substring) -> LocalModelDiscovery.Found? in
+                let p: [String] = item.split(separator: ",").map(String.init)
+                guard p.count >= 3, let kind = LocalModelDiscovery.Kind(rawValue: p[0]) else { return nil }
+                return LocalModelDiscovery.Found(kind: kind, host: p[1], models: Array(p[2...]))
+            }
+            return
+        }
+        #endif
+        let lan: [String] = LocalModelDiscovery.localIPv4().map { LocalModelDiscovery.subnetHosts(around: $0) } ?? []
+        var hosts = lan
+        for server in servers where !lan.contains(server.host) { hosts.append(server.host) }
+        #if targetEnvironment(macCatalyst)
+        hosts.insert("127.0.0.1", at: 0)
+        #endif
+        found = await LocalModelDiscovery.scan(hosts: hosts)
+    }
+}
+
+private struct FoundModelRow: View {
+    let found: LocalModelDiscovery.Found
+    private var settings: AppSettings { .shared }
+
+    var body: some View {
+        Button(action: pick) {
+            VStack(alignment: .leading, spacing: 2) {
+                HStack {
+                    Text("\(found.kind.displayName) on \(found.host)").foregroundStyle(.primary)
+                    Spacer()
+                    if settings.baseURL == found.baseURL { Image(systemName: "checkmark").foregroundStyle(Theme.accent) }
+                }
+                Text(modelsLine).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+            }
+        }
+        .accessibilityIdentifier("settings.local.\(found.host)")
+    }
+
+    private var modelsLine: String {
+        found.models.prefix(4).joined(separator: ", ") + (found.models.count > 4 ? " …" : "")
+    }
+
+    private func pick() {
+        settings.baseURL = found.baseURL
+        if let m = found.models.first, !found.models.contains(settings.model) { settings.model = m }
     }
 }
 
