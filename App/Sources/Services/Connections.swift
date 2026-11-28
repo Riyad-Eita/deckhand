@@ -93,14 +93,15 @@ final class Connections {
     }
 
     /// Logs in on another port with the saved credentials; the host key must match the pinned one.
-    func testLogin(_ server: Server, port: Int, username: String? = nil, credential: SSHCredential? = nil) async throws -> SSHConnection {
+    /// `host` tries another address for the same server (e.g. its Tailscale address); the pinned key still applies.
+    func testLogin(_ server: Server, port: Int, host: String? = nil, username: String? = nil, credential: SSHCredential? = nil) async throws -> SSHConnection {
         if credential == nil { try await KeyProtection.shared.ensureUnlocked() }
         guard let credential = credential ?? Self.credential(for: server) else {
             throw SSHError.unsupportedKey("No password or key saved for this server.")
         }
         let via = try await jumpConnection(for: server)
         let connection = SSHConnection(
-            endpoint: DemoHosts.endpoint(host: server.host, port: port, username: username ?? server.username), credential: credential, via: via)
+            endpoint: DemoHosts.endpoint(host: host ?? server.host, port: port, username: username ?? server.username), credential: credential, via: via)
         let pinned = server.pinnedHostKey
         try await withThrowingTaskGroup(of: Void.self) { group in
             group.addTask { try await connection.connect(pinnedHostKey: pinned) { _, _ in false } }
@@ -115,10 +116,11 @@ final class Connections {
         return connection
     }
 
-    /// Makes `connection` (on `port`) the server's connection and saves the new port.
-    func adopt(_ connection: SSHConnection, for server: Server, port: Int) async {
+    /// Makes `connection` (on `port`, and `host` if given) the server's connection and saves the new address.
+    func adopt(_ connection: SSHConnection, for server: Server, port: Int, host: String? = nil) async {
         if let old = connections[server.id], old !== connection { await old.disconnect() }
         server.port = port
+        if let host { server.host = host }
         connections[server.id] = connection
         states[server.id] = .connected
     }
