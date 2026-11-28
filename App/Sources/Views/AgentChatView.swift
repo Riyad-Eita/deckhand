@@ -20,6 +20,10 @@ struct AgentChatView: View {
     @State private var voice = VoiceInput.shared
     /// Apple's live dictation works in this language here (checked once).
     @State private var liveDictation = false
+    /// iPad and Mac: the server's terminal next to the chat.
+    @AppStorage("chat.terminalBeside") private var terminalBeside = false
+    @State private var sideCommand: String?
+    @Environment(\.horizontalSizeClass) private var horizontalSize
     @FocusState private var composerFocused: Bool
     @State private var browsing: BrowserTarget?
     @State private var photoItem: PhotosPickerItem?
@@ -46,6 +50,20 @@ struct AgentChatView: View {
     }
 
     var body: some View {
+        if horizontalSize == .regular && terminalBeside {
+            HStack(spacing: 0) {
+                chat.frame(minWidth: 360)
+                Divider()
+                TerminalScreen(server: model.server, pendingCommand: $sideCommand)
+                    .frame(minWidth: 320, maxWidth: .infinity)
+                    .accessibilityIdentifier("chat.sideTerminal")
+            }
+        } else {
+            chat
+        }
+    }
+
+    private var chat: some View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
@@ -175,6 +193,16 @@ struct AgentChatView: View {
                 }
             } else if !model.thread.isPlainChat {
                 ToolbarItem(placement: .primaryAction) { RunOnServerMenu(model: model) }
+            }
+            if horizontalSize == .regular {
+                ToolbarItem(placement: .primaryAction) {
+                    Button { withAnimation(.snappy) { terminalBeside.toggle() } } label: {
+                        Image(systemName: terminalBeside ? "rectangle.split.2x1.fill" : "rectangle.split.2x1")
+                    }
+                    .keyboardShortcut("j", modifiers: .command)
+                    .accessibilityLabel(terminalBeside ? "Hide the terminal" : "Terminal beside the chat")
+                    .accessibilityIdentifier("chat.toggleTerminal")
+                }
             }
             ToolbarItem(placement: .primaryAction) {
                 NavigationLink { FilesChangedView(server: model.server, thread: model.thread) } label: {
