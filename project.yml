@@ -38,6 +38,9 @@ targets:
     dependencies:
       - target: DeckhandWidgets
         embed: true
+      - target: DeckhandShare
+        embed: true
+        platformFilter: iOS
       # Mac only: the AppKit bundle behind the menu bar item, loaded at runtime from PlugIns.
       - target: DeckhandMenuBar
         embed: true
@@ -110,6 +113,27 @@ targets:
         DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER: NO
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: Widgets/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: Deckhand
+        SKIP_INSTALL: YES
+        SWIFT_EMIT_LOC_STRINGS: YES
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+  DeckhandShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Share
+      - App/Shared
+    entitlements:
+      path: Share/DeckhandShare.entitlements
+      properties:
+        com.apple.security.application-groups: [group.de.fs223.deckhand]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.fs223.deckhand.share
+        PRODUCT_NAME: DeckhandShare
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Share/Info.plist
         INFOPLIST_KEY_CFBundleDisplayName: Deckhand
         SKIP_INSTALL: YES
         SWIFT_EMIT_LOC_STRINGS: YES
