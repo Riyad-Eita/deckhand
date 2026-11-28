@@ -374,6 +374,8 @@ enum DebugSeed {
             try? context.save()
             AppRouter.shared.pendingThread = thread.id
         }
+        // DECKHAND_SEED_DEPLOYLINK=<app>: opens that app as a tapped site-check push would.
+        if let app = env["DECKHAND_SEED_DEPLOYLINK"] { AppRouter.shared.pendingDeploy = AppRouter.DeployLink(server: server.id, app: app) }
         // DECKHAND_SEED_WEBREPLY=1: a finished own-key task whose reply searched the web (sources shown).
         if env["DECKHAND_SEED_WEBREPLY"] == "1" {
             let thread = ChatThread(server: server, workingDirectory: "~")

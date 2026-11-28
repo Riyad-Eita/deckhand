@@ -1844,3 +1844,44 @@ extension LiveSSHTests {
         _ = try? await conn.run(inHome + "\(TerminalSessions.path); tmux kill-server 2>/dev/null; rm -rf \(home)", timeout: .seconds(30))
     }
 }
+
+/// Opt-in: DECKHAND_SITECHECK_TEST=1 plus the DECKHAND_TEST_* login. Installs the browser into a throwaway HOME,
+/// serves a tiny site, and runs the after-deploy check: first run becomes the reference, a different look and a 404
+/// are problems. Everything is removed afterwards.
+extension LiveSSHTests {
+    @Test(.enabled(if: ProcessInfo.processInfo.environment["DECKHAND_SITECHECK_TEST"] != nil))
+    func siteCheckLive() async throws {
+        let conn = try await connection()
+        let home = try await conn.run("mktemp -d /tmp/dh-site-XXXXXX", timeout: .seconds(20)).stdout.trimmingCharacters(in: .whitespacesAndNewlines)
+        #expect(home.hasPrefix("/tmp/dh-site-"))
+        let inHome = "export HOME=\(home); cd; "
+        func sh(_ c: String, _ t: Int = 120) async throws -> String { try await conn.run(inHome + c, timeout: .seconds(t)).stdout }
+        let port = Int.random(in: 18000...18999)
+        do {
+            let install = try await sh(BrowserSetup.installScript + " 2>&1", 1200)
+            #expect(install.contains("@@ok"), "install: \(install.suffix(400))")
+            // A site: index.html white with a title; served by python on a free port.
+            _ = try await sh("mkdir -p site && printf '<html><body style=\"background:#fff\"><h1>Hello</h1></body></html>' > site/index.html && cd site && { nohup python3 -m http.server \(port) --bind 127.0.0.1 >/dev/null 2>&1 < /dev/null & echo $! > ../http.pid; }; sleep 1")
+            let app = Deploys.App(name: "probe", repo: "https://example.com/x.git", checks: "http://127.0.0.1:\(port)/ http://127.0.0.1:\(port)/missing")
+            #expect(try await sh(Deploys.saveCommand(app, topic: "")).contains("@@ok"))
+            _ = try await sh("crontab -l 2>/dev/null | grep -v 'deckhand-deploy:probe$' | crontab - 2>/dev/null; true")   // saveCommand adds an @reboot line
+            func check(_ stamp: String) async throws -> SiteCheck.Result? {
+                _ = try await sh("$HOME/.deckhand/apps/probe/sitecheck.sh \(stamp)", 400)
+                return SiteCheck.parseLatest(try await sh(SiteCheck.latestCommand("probe")))
+            }
+            // 1: the 404 page is a problem; the home page has no reference yet.
+            let first = try #require(try await check("20261128-100000"))
+            #expect(!first.ok)
+            #expect(first.pages[0].status == 200 && first.pages[0].changed == nil && !first.pages[0].problem)
+            #expect(first.pages[1].status == 404 && first.pages[1].problem)
+            // Accept it as the reference, then change the look: the home page now counts as changed.
+            #expect(try await sh(SiteCheck.acceptCommand("probe", stamp: first.stamp)).contains("@@ok"))
+            _ = try await sh("printf '<html><body style=\"background:#000\"><h1 style=\"color:#fff\">Broken</h1></body></html>' > site/index.html")
+            let second = try #require(try await check("20261128-100100"))
+            #expect((second.pages[0].changed ?? 0) > SiteCheck.changedLimit && second.pages[0].problem)
+            let shot = try await sh(SiteCheck.screenshotCommand("probe", stamp: second.stamp, index: 0))
+            #expect((Data(base64Encoded: shot)?.count ?? 0) > 1000)
+        } catch { Issue.record(error) }
+        _ = try? await conn.run(inHome + "kill $(cat http.pid) 2>/dev/null; rm -rf \(home)", timeout: .seconds(60))
+    }
+}
