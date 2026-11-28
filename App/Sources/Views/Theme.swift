@@ -50,7 +50,7 @@ struct StatusDot: View {
 
 /// Logos of the services Deckhand works with, used to show compatibility.
 enum Brand: String, CaseIterable {
-    case claude, anthropic, openai, codex, github, openrouter, mcp, ollama, gemini
+    case claude, anthropic, openai, codex, github, openrouter, mcp, ollama, gemini, mistral
 
     var asset: String { "brand-\(rawValue)" }
 
@@ -59,6 +59,7 @@ enum Brand: String, CaseIterable {
         case .claude: Color(red: 0.851, green: 0.467, blue: 0.341) // Claude's coral
         case .gemini: Color(red: 0.557, green: 0.459, blue: 0.698)
         case .openrouter: Color(red: 0.396, green: 0.400, blue: 0.945)
+        case .mistral: Color(red: 0.98, green: 0.45, blue: 0.13)
         default: .primary
         }
     }
@@ -68,6 +69,8 @@ enum Brand: String, CaseIterable {
         case .anthropic: .claude
         case .openAI: .openai
         case .openRouter: .openrouter
+        case .gemini: .gemini
+        case .mistral: .mistral
         case .custom: nil
         }
     }

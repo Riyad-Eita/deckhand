@@ -21,7 +21,7 @@ public enum ModelList {
     public static func request(_ config: ProviderConfig) -> URLRequest {
         let url: URL = switch config.kind {
         case .anthropic: config.baseURL.appending(path: "v1/models").appending(queryItems: [URLQueryItem(name: "limit", value: "1000")])
-        case .openAI, .openRouter, .custom: config.baseURL.appending(path: "models")
+        case .openAI, .openRouter, .gemini, .mistral, .custom: config.baseURL.appending(path: "models")
         }
         var r = URLRequest(url: url, timeoutInterval: 20)
         switch config.kind {
@@ -45,7 +45,11 @@ public enum ModelList {
         }
         var out: [(Model, Double)] = []
         for m in json["data"]?.arrayValue ?? json["models"]?.arrayValue ?? [] {
-            guard let id = m["id"]?.stringValue ?? m["name"]?.stringValue, !id.isEmpty else { continue }
+            guard var id = m["id"]?.stringValue ?? m["name"]?.stringValue, !id.isEmpty else { continue }
+            // Gemini lists "models/gemini-…"; its chat endpoint takes the bare id.
+            if kind == .gemini, id.hasPrefix("models/") { id.removeFirst("models/".count) }
+            if kind == .gemini, notChat.contains(where: { id.contains($0) }) || id.contains("aqa") { continue }
+            if kind == .mistral, id.contains("embed") || id.contains("moderation") || id.contains("ocr") { continue }
             if kind == .openAI, notChat.contains(where: { id.contains($0) }) { continue }
             var price: ModelPriceCodable?
             if let p = m["pricing"], let i = Double(p["prompt"]?.stringValue ?? ""), let o = Double(p["completion"]?.stringValue ?? "") {

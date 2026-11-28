@@ -4,6 +4,8 @@ public enum ProviderKind: String, Sendable, Codable, CaseIterable, Identifiable 
     case anthropic
     case openAI
     case openRouter
+    case gemini
+    case mistral
     case custom
 
     public var id: String { rawValue }
@@ -13,6 +15,8 @@ public enum ProviderKind: String, Sendable, Codable, CaseIterable, Identifiable 
         case .anthropic: "Anthropic (Claude)"
         case .openAI: "OpenAI"
         case .openRouter: "OpenRouter"
+        case .gemini: "Google Gemini"
+        case .mistral: "Mistral"
         case .custom: "Custom (OpenAI-compatible)"
         }
     }
@@ -22,6 +26,9 @@ public enum ProviderKind: String, Sendable, Codable, CaseIterable, Identifiable 
         case .anthropic: URL(string: "https://api.anthropic.com")!
         case .openAI: URL(string: "https://api.openai.com/v1")!
         case .openRouter: URL(string: "https://openrouter.ai/api/v1")!
+        // Both speak the OpenAI chat API.
+        case .gemini: URL(string: "https://generativelanguage.googleapis.com/v1beta/openai")!
+        case .mistral: URL(string: "https://api.mistral.ai/v1")!
         case .custom: URL(string: "http://localhost:11434/v1")!
         }
     }
@@ -32,6 +39,8 @@ public enum ProviderKind: String, Sendable, Codable, CaseIterable, Identifiable 
         case .anthropic: ["claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-2", "claude-haiku-5-5"]
         case .openAI: ["gpt-5.1", "gpt-5.1-mini"]
         case .openRouter: ["anthropic/claude-opus-5-5", "openai/gpt-5.1"]
+        case .gemini: ["gemini-pro-latest", "gemini-flash-latest"]
+        case .mistral: ["mistral-large-latest", "mistral-medium-latest", "codestral-latest"]
         case .custom: []
         }
     }
@@ -107,7 +116,7 @@ public enum Providers {
     public static func make(_ config: ProviderConfig, session: URLSession = .shared) -> any LLMProvider {
         switch config.kind {
         case .anthropic: AnthropicProvider(config: config, session: session)
-        case .openAI, .openRouter, .custom: OpenAIChatProvider(config: config, session: session)
+        case .openAI, .openRouter, .gemini, .mistral, .custom: OpenAIChatProvider(config: config, session: session)
         }
     }
 }

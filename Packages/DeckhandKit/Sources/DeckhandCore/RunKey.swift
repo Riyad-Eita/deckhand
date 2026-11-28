@@ -12,7 +12,7 @@ public enum RunKey {
         switch provider {
         case .anthropic: .claudeCode
         case .openAI: .codex
-        case .openRouter, .custom: nil
+        case .openRouter, .gemini, .mistral, .custom: nil
         }
     }
 
