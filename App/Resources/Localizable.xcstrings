@@ -564,6 +564,16 @@
         }
       }
     },
+    "%@, address as above": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, Anschrift wie oben"
+          }
+        }
+      }
+    },
     "%@: %@": {
       "localizations": {
         "de": {
@@ -1269,6 +1279,9 @@
           }
         }
       }
+    },
+    "12681 Berlin": {
+      "shouldTranslate": false
     },
     "15 minutes": {
       "localizations": {
@@ -9769,6 +9782,16 @@
         }
       }
     },
+    "Germany": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deutschland"
+          }
+        }
+      }
+    },
     "Get Started": {
       "localizations": {
         "de": {
@@ -10774,6 +10797,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eingehende Verbindungen werden geblockt, außer SSH (Port %@) und Web (80, 443). Deckhand meldet sich erneut an, bevor es das behält."
+          }
+        }
+      }
+    },
+    "Independent developer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unabhängiger Entwickler"
+          }
+        }
+      }
+    },
+    "Information according to § 5 DDG": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angaben gemäß § 5 DDG"
           }
         }
       }
@@ -12018,6 +12061,26 @@
         }
       }
     },
+    "Legal notice": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impressum"
+          }
+        }
+      }
+    },
+    "Legal notice online": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impressum online"
+          }
+        }
+      }
+    },
     "Let it sleep again": {
       "localizations": {
         "de": {
@@ -12987,6 +13050,9 @@
           }
         }
       }
+    },
+    "Murtzaner Ring 55": {
+      "shouldTranslate": false
     },
     "Mute": {
       "localizations": {
@@ -16248,6 +16314,16 @@
         }
       }
     },
+    "Privacy policy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datenschutzerklärung"
+          }
+        }
+      }
+    },
     "Privacy-friendly web analytics.": {
       "localizations": {
         "de": {
@@ -17640,6 +17716,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Antwort"
+          }
+        }
+      }
+    },
+    "Responsible for the content (§ 18 (2) MStV)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV"
           }
         }
       }

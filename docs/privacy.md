@@ -1,6 +1,6 @@
 # Deckhand privacy policy
 
-_Last updated: November 28, 2026_
+_Last updated: November 29, 2026_
 
 Deckhand does not collect any data. There is no Deckhand account, no Deckhand server, no analytics and no tracking.
 
@@ -30,7 +30,14 @@ Deckhand does not collect any data. There is no Deckhand account, no Deckhand se
 
 **Children** — Deckhand is a developer tool and is not directed at children.
 
-**Contact** — Questions: open an issue at https://github.com/Riyad-Eita/deckhand/issues
+**Responsible** — Riad Eita, Murtzaner Ring 55, 12681 Berlin, Germany · riad.eita@icloud.com
+([legal notice](legal-notice.md)).
+
+**Your rights** — Deckhand's developer holds no personal data about you. For data you send to your AI provider, your
+servers or the services you connect, those providers are responsible; contact them directly. You can also complain to a
+data protection authority.
+
+**Contact** — Questions: riad.eita@icloud.com, or open an issue at https://github.com/Riyad-Eita/deckhand/issues
 
 ---
 
@@ -47,4 +54,9 @@ Deckhand erhebt keine Daten. Es gibt kein Deckhand-Konto, keinen Deckhand-Server
 - Nachschlagen, das du auslöst: DNS-Abfragen in den Netzwerk-Werkzeugen gehen an Cloudflare (cloudflare-dns.com);
   dein Server fragt seine öffentliche Adresse bei api.ipify.org und Ablaufdaten deiner Domains bei rdap.org ab.
 
-Kontakt: https://github.com/Riyad-Eita/deckhand/issues
+Verantwortlich: Riad Eita, Murtzaner Ring 55, 12681 Berlin, Deutschland · riad.eita@icloud.com ([Impressum](legal-notice.md)).
+Der Entwickler speichert keine personenbezogenen Daten über dich; für Daten, die du an deinen KI-Anbieter, deine Server
+oder verbundene Dienste schickst, sind diese verantwortlich. Du kannst dich bei einer Datenschutz-Aufsichtsbehörde
+beschweren.
+
+Kontakt: riad.eita@icloud.com oder https://github.com/Riyad-Eita/deckhand/issues
