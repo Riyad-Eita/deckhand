@@ -198,6 +198,9 @@ struct SettingsView: View {
                     LabeledContent("Requests", value: "Go straight to your provider")
                     NavigationLink("Open-source licenses") { LicensesView() }
                         .accessibilityIdentifier("settings.licenses")
+                    Link("Privacy policy", destination: LegalNoticeView.privacyPolicy)
+                    NavigationLink("Legal notice") { LegalNoticeView() }
+                        .accessibilityIdentifier("settings.legalNotice")
                 } header: {
                     Text("Privacy")
                 }
