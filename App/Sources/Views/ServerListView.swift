@@ -116,12 +116,6 @@ struct ServerListView: View {
                     }
                 }
             }
-            if !servers.isEmpty {
-                Section {} footer: {
-                    Text("Beta — new features arrive with every update.")
-                        .frame(maxWidth: .infinity)
-                }
-            }
         }
         .overlay {
             if servers.isEmpty && chats.isEmpty {
