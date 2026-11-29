@@ -90,8 +90,8 @@ targets:
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
-        # Standard SSH cryptography (swift-crypto, SwiftNIO SSH) in addition to the OS: answered in App Store Connect.
-        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: YES
+        # No ITSAppUsesNonExemptEncryption key: the app uses standard SSH cryptography (swift-crypto, SwiftNIO SSH) in addition
+        # to the OS, which is answered per build in App Store Connect until Apple issues an export compliance code.
         INFOPLIST_KEY_NSFaceIDUsageDescription: Deckhand uses Face ID to unlock the app when App Lock is on.
         INFOPLIST_KEY_NSCameraUsageDescription: Deckhand uses the camera to scan pairing codes and server links.
         INFOPLIST_KEY_NSMicrophoneUsageDescription: Deckhand records your voice to turn it into text on this iPhone. The audio never leaves the device.
