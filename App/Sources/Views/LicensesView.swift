@@ -34,6 +34,10 @@ struct LicensesView: View {
             } footer: {
                 Text("Deckhand is built with these open-source packages. Thank you to their authors.")
             }
+            Section("Trademarks") {
+                Text("Claude and Anthropic, Codex and OpenAI, Gemini, Mistral, Ollama, OpenRouter, GitHub, Tailscale, Cloudflare, Hetzner, DigitalOcean, Amazon Lightsail and other names and logos shown in the app belong to their owners. They are used only to name the services Deckhand connects to with your own account. Deckhand is an independent app and isn't affiliated with, endorsed or sponsored by any of them.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
         }
         .navigationTitle("Open-source licenses")
         .navigationBarTitleDisplayMode(.inline)

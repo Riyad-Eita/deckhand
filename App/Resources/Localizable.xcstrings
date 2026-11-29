@@ -5011,6 +5011,16 @@
         }
       }
     },
+    "Claude and Anthropic, Codex and OpenAI, Gemini, Mistral, Ollama, OpenRouter, GitHub, Tailscale, Cloudflare, Hetzner, DigitalOcean, Amazon Lightsail and other names and logos shown in the app belong to their owners. They are used only to name the services Deckhand connects to with your own account. Deckhand is an independent app and isn't affiliated with, endorsed or sponsored by any of them.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude und Anthropic, Codex und OpenAI, Gemini, Mistral, Ollama, OpenRouter, GitHub, Tailscale, Cloudflare, Hetzner, DigitalOcean, Amazon Lightsail sowie andere in der App gezeigte Namen und Logos gehören ihren Inhabern. Sie werden nur verwendet, um die Dienste zu benennen, mit denen sich Deckhand über dein eigenes Konto verbindet. Deckhand ist eine unabhängige App und steht mit keinem dieser Unternehmen in Verbindung, wird von ihnen weder unterstützt noch gesponsert."
+          }
+        }
+      }
+    },
     "Claude plan": {
       "localizations": {
         "de": {
@@ -24015,6 +24025,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Traceroute läuft auf dem Server – iPhones können es nicht senden."
+          }
+        }
+      }
+    },
+    "Trademarks": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marken"
           }
         }
       }
