@@ -564,6 +564,16 @@
         }
       }
     },
+    "%@, address as above": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, Anschrift wie oben"
+          }
+        }
+      }
+    },
     "%@: %@": {
       "localizations": {
         "de": {
@@ -1269,6 +1279,9 @@
           }
         }
       }
+    },
+    "12681 Berlin": {
+      "shouldTranslate": false
     },
     "15 minutes": {
       "localizations": {
@@ -3740,16 +3753,6 @@
         }
       }
     },
-    "Beta — new features arrive with every update.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beta – mit jedem Update kommen neue Funktionen."
-          }
-        }
-      }
-    },
     "Better reasoning; wants a graphics card or lots of memory.": {
       "localizations": {
         "de": {
@@ -5007,6 +5010,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Claude Code, Codex oder dein eigener Modell-Key reparieren, bauen und erklären für dich."
+          }
+        }
+      }
+    },
+    "Claude and Anthropic, Codex and OpenAI, Gemini, Mistral, Ollama, OpenRouter, GitHub, Tailscale, Cloudflare, Hetzner, DigitalOcean, Amazon Lightsail and other names and logos shown in the app belong to their owners. They are used only to name the services Deckhand connects to with your own account. Deckhand is an independent app and isn't affiliated with, endorsed or sponsored by any of them.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude und Anthropic, Codex und OpenAI, Gemini, Mistral, Ollama, OpenRouter, GitHub, Tailscale, Cloudflare, Hetzner, DigitalOcean, Amazon Lightsail sowie andere in der App gezeigte Namen und Logos gehören ihren Inhabern. Sie werden nur verwendet, um die Dienste zu benennen, mit denen sich Deckhand über dein eigenes Konto verbindet. Deckhand ist eine unabhängige App und steht mit keinem dieser Unternehmen in Verbindung, wird von ihnen weder unterstützt noch gesponsert."
           }
         }
       }
@@ -9759,6 +9772,16 @@
         }
       }
     },
+    "Germany": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deutschland"
+          }
+        }
+      }
+    },
     "Get Started": {
       "localizations": {
         "de": {
@@ -10764,6 +10787,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eingehende Verbindungen werden geblockt, außer SSH (Port %@) und Web (80, 443). Deckhand meldet sich erneut an, bevor es das behält."
+          }
+        }
+      }
+    },
+    "Independent developer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unabhängiger Entwickler"
+          }
+        }
+      }
+    },
+    "Information according to § 5 DDG": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angaben gemäß § 5 DDG"
           }
         }
       }
@@ -12008,6 +12051,26 @@
         }
       }
     },
+    "Legal notice": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impressum"
+          }
+        }
+      }
+    },
+    "Legal notice online": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impressum online"
+          }
+        }
+      }
+    },
     "Let it sleep again": {
       "localizations": {
         "de": {
@@ -12977,6 +13040,9 @@
           }
         }
       }
+    },
+    "Murtzaner Ring 55": {
+      "shouldTranslate": false
     },
     "Mute": {
       "localizations": {
@@ -16238,6 +16304,16 @@
         }
       }
     },
+    "Privacy policy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datenschutzerklärung"
+          }
+        }
+      }
+    },
     "Privacy-friendly web analytics.": {
       "localizations": {
         "de": {
@@ -17630,6 +17706,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Antwort"
+          }
+        }
+      }
+    },
+    "Responsible for the content (§ 18 (2) MStV)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV"
           }
         }
       }
@@ -24015,6 +24101,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Traceroute läuft auf dem Server – iPhones können es nicht senden."
+          }
+        }
+      }
+    },
+    "Trademarks": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marken"
           }
         }
       }
