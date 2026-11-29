@@ -3753,16 +3753,6 @@
         }
       }
     },
-    "Beta — new features arrive with every update.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beta – mit jedem Update kommen neue Funktionen."
-          }
-        }
-      }
-    },
     "Better reasoning; wants a graphics card or lots of memory.": {
       "localizations": {
         "de": {
