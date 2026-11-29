@@ -102,4 +102,11 @@ DECKHAND_TEST_USER=me DECKHAND_TEST_KEY=~/.ssh/id_ed25519 swift test   # live se
 | `UITests/` | End-to-end UI tests against a real server |
 | `docs/` | Verification methods, privacy policy |
 
+## Trademarks
+
+Claude and Anthropic, Codex and OpenAI, Gemini, Mistral, Ollama, OpenRouter, GitHub, Tailscale, Cloudflare, Hetzner,
+DigitalOcean, Amazon Lightsail and other product names and logos belong to their owners. Deckhand uses them only to name
+the services it connects to with the user's own account. Deckhand is an independent project and isn't affiliated with,
+endorsed or sponsored by any of them.
+
 If Deckhand is useful to you, a ⭐ helps a lot.
