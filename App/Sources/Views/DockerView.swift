@@ -161,6 +161,12 @@ struct ContainerDetailView: View {
                     } icon: { Image(systemName: "exclamationmark.shield").foregroundStyle(.orange) }
                 }
             }
+            Section {
+                NavigationLink {
+                    TwinView(server: server, container: container.name, image: container.image, port: container.innerPort.map(String.init) ?? "")
+                } label: { Label("Rehearse a change on a twin", systemImage: "square.on.square.dashed") }
+                    .accessibilityIdentifier("docker.twin")
+            }
             Section("Actions") {
                 HStack(spacing: 8) {
                     ForEach(ContainerAction.allCases, id: \.self) { action in

@@ -42,6 +42,16 @@
       "localizations": {},
       "shouldTranslate": false
     },
+    "%@ CPU · %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ CPU · %2$@"
+          }
+        }
+      }
+    },
     "%@ MB": {
       "localizations": {
         "de": {
@@ -1542,6 +1552,16 @@
         }
       }
     },
+    "A copy of %@ — same image, settings and a copy of its volumes — starts in an isolated network on this server with no published ports and no internet. It's removed again right after the checks.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Kopie von %@ – gleiches Image, gleiche Einstellungen und eine Kopie seiner Volumes – startet in einem isolierten Netz auf diesem Server, ohne veröffentlichte Ports und ohne Internet. Sie wird direkt nach den Checks wieder entfernt."
+          }
+        }
+      }
+    },
     "A copy of the whole disk. The provider bills its storage until you delete it there.": {
       "localizations": {
         "de": {
@@ -2732,6 +2752,16 @@
         }
       }
     },
+    "After the change the twin must still run without restarting and, with a port, answer HTTP with a 2xx or 3xx status.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach der Änderung muss der Zwilling weiterlaufen, ohne neu zu starten, und mit Port per HTTP mit Status 2xx oder 3xx antworten."
+          }
+        }
+      }
+    },
     "After the first connection Deckhand installs its own key on the server and forgets the password.": {
       "localizations": {
         "de": {
@@ -3520,6 +3550,16 @@
         }
       }
     },
+    "Applied.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angewendet."
+          }
+        }
+      }
+    },
     "Apply": {
       "localizations": {
         "de": {
@@ -3586,6 +3626,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lösung anwenden"
+          }
+        }
+      }
+    },
+    "Apply the change to %@?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Änderung auf %@ anwenden?"
+          }
+        }
+      }
+    },
+    "Apply to the real service": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf den echten Dienst anwenden"
           }
         }
       }
@@ -5563,6 +5623,16 @@
         }
       }
     },
+    "Checking the twin…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwilling wird geprüft …"
+          }
+        }
+      }
+    },
     "Checking your servers…": {
       "localizations": {
         "de": {
@@ -6343,6 +6413,16 @@
         }
       }
     },
+    "Commands to run inside the container": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Befehle, die im Container laufen"
+          }
+        }
+      }
+    },
     "Comment": {
       "localizations": {
         "de": {
@@ -6770,6 +6850,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nach %1$@ auf %2$@ kopiert"
+          }
+        }
+      }
+    },
+    "Copied volumes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopierte Volumes"
           }
         }
       }
@@ -10000,6 +10090,16 @@
         }
       }
     },
+    "Exit %lld.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exit %lld."
+          }
+        }
+      }
+    },
     "Exit code %d.": {
       "localizations": {
         "de": {
@@ -11382,6 +11482,9 @@
         }
       }
     },
+    "HTTP": {
+      "shouldTranslate": false
+    },
     "HTTP %lld": {
       "localizations": {},
       "shouldTranslate": false
@@ -11572,6 +11675,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Health-URL, z. B. http://127.0.0.1:3000/"
+          }
+        }
+      }
+    },
+    "Health check": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesundheitscheck"
           }
         }
       }
@@ -13644,6 +13757,16 @@
         }
       }
     },
+    "Let the agent write the change": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den Agenten die Änderung schreiben lassen"
+          }
+        }
+      }
+    },
     "Let's Encrypt only issues a certificate when the domain points here and ports 80 and 443 are reachable.": {
       "localizations": {
         "de": {
@@ -14300,6 +14423,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ein neuer Code ließ sich nicht erzeugen."
+          }
+        }
+      }
+    },
+    "Making the twin and copying its volumes…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwilling wird erstellt und seine Volumes kopiert …"
           }
         }
       }
@@ -17018,6 +17151,16 @@
         }
       }
     },
+    "Only a change that worked on the twin can be applied.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur eine Änderung, die am Zwilling funktioniert hat, kann angewendet werden."
+          }
+        }
+      }
+    },
     "Only continue if you know the server was reinstalled — then forget the saved key in the server's settings (Edit Server → Server identity) and check the new one. Otherwise ask whoever runs it: someone may be in between.": {
       "localizations": {
         "de": {
@@ -18278,6 +18421,16 @@
         }
       }
     },
+    "Port inside the container": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Port im Container"
+          }
+        }
+      }
+    },
     "Port scanners and password guessers can't reach SSH anymore. If Tailscale stops on the server, you get back in through your hosting provider's console. A firewall at your provider is separate; you can close port %@ there too.": {
       "localizations": {
         "de": {
@@ -19485,6 +19638,36 @@
         }
       }
     },
+    "Rehearse a change": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Änderung proben"
+          }
+        }
+      }
+    },
+    "Rehearse a change on a twin": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Änderung an einem Zwilling proben"
+          }
+        }
+      }
+    },
+    "Rehearse on a twin": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am Zwilling proben"
+          }
+        }
+      }
+    },
     "Rejected": {
       "localizations": {
         "de": {
@@ -19891,6 +20074,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Das Konto ließ sich nicht entfernen."
+          }
+        }
+      }
+    },
+    "Removing the twin…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwilling wird entfernt …"
           }
         }
       }
@@ -20776,6 +20969,16 @@
         }
       }
     },
+    "Running the change on the twin…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Änderung läuft am Zwilling …"
+          }
+        }
+      }
+    },
     "Runs": {
       "localizations": {
         "de": {
@@ -20892,6 +21095,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die Läufe starten aus der Crontab dieses Servers, auch wenn dein iPhone aus ist. Jeder Lauf hält sich an deine Hausregeln und den gewählten Zugriff, wartet Nutzungslimits ab und erscheint unter Hintergrundaufgaben."
+          }
+        }
+      }
+    },
+    "Runs with sh inside the container, like docker exec. Changes to the image itself (a new tag) aren't rehearsed here.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läuft mit sh im Container, wie docker exec. Änderungen am Image selbst (ein neues Tag) werden hier nicht geprobt."
           }
         }
       }
@@ -23857,6 +24070,16 @@
         }
       }
     },
+    "Still running": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läuft noch"
+          }
+        }
+      }
+    },
     "Stop": {
       "localizations": {
         "de": {
@@ -24818,6 +25041,16 @@
         }
       }
     },
+    "That container name or check can't be used.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Containername oder Check kann nicht verwendet werden."
+          }
+        }
+      }
+    },
     "That didn't work on the Mac.": {
       "localizations": {
         "de": {
@@ -25264,6 +25497,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die Kamera ist hier nicht verfügbar. Scanne den Code stattdessen mit der Kamera-App – sie öffnet Deckhand."
+          }
+        }
+      }
+    },
+    "The change": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Änderung"
+          }
+        }
+      }
+    },
+    "The change didn't work on the twin": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Änderung hat am Zwilling nicht funktioniert"
+          }
+        }
+      }
+    },
+    "The change worked on the twin": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Änderung hat am Zwilling funktioniert"
           }
         }
       }
@@ -25928,6 +26191,16 @@
         }
       }
     },
+    "The same commands run in the real container now. They worked on the twin. Changes outside its volumes are lost when the container is recreated — put lasting changes into the image or compose file too.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieselben Befehle laufen jetzt im echten Container. Am Zwilling haben sie funktioniert. Änderungen außerhalb seiner Volumes gehen verloren, wenn der Container neu erstellt wird – dauerhafte Änderungen gehören auch ins Image oder die Compose-Datei."
+          }
+        }
+      }
+    },
     "The server and everything on its disk are gone for good. Snapshots stay.": {
       "localizations": {
         "de": {
@@ -26464,6 +26737,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Das Token sieht kein Cloudflare-Konto. Gib ihm Zugriff auf Account → Cloudflare Pages."
+          }
+        }
+      }
+    },
+    "The twin and its copied data are removed.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Zwilling und seine kopierten Daten sind entfernt."
           }
         }
       }
@@ -27804,6 +28087,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Macht aus einer URL Markdown für den Agenten. Läuft auf deinem Server und braucht uv (Python)."
+          }
+        }
+      }
+    },
+    "Twin used": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwilling brauchte"
           }
         }
       }
@@ -29219,6 +29512,16 @@
         }
       }
     },
+    "What should change? e.g. raise client_max_body_size to 50m": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was soll sich ändern? z. B. client_max_body_size auf 50m erhöhen"
+          }
+        }
+      }
+    },
     "What should happen on %@?": {
       "localizations": {
         "de": {
@@ -30323,6 +30626,16 @@
         }
       }
     },
+    "exit 0": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exit 0"
+          }
+        }
+      }
+    },
     "expired": {
       "localizations": {
         "de": {
@@ -30677,6 +30990,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "nein"
+          }
+        }
+      }
+    },
+    "none": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keiner"
           }
         }
       }

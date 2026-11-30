@@ -22,6 +22,15 @@ public struct DockerContainer: Sendable, Hashable, Identifiable {
             .compactMap { $0.split(separator: "->").first.map(String.init) }
             .filter { !$0.hasPrefix("[::]") && !$0.hasPrefix(":::") }
     }
+
+    /// The first TCP port inside the container (published or only exposed), e.g. 80 for "0.0.0.0:8080->80/tcp".
+    public var innerPort: Int? {
+        ports.split(separator: ",").lazy.compactMap { entry -> Int? in
+            let inner = entry.split(separator: ">").last.map { $0.trimmingCharacters(in: .whitespaces) } ?? ""
+            guard inner.hasSuffix("/tcp") else { return nil }
+            return Int(inner.dropLast(4).split(separator: "-").first ?? "")
+        }.first
+    }
 }
 
 public struct ComposeProject: Sendable, Hashable, Identifiable {
