@@ -17,6 +17,8 @@ struct ServerToolsView: View {
     @State private var signingIn: ServerCLI?
     @State private var githubSignIn = false
     @State private var githubClosed = 0
+    @State private var connectingPlatform: PlatformLogins.Platform?
+    @State private var platformsChanged = 0
 
     var body: some View {
         NavigationStack {
@@ -33,6 +35,7 @@ struct ServerToolsView: View {
                     }
                     PlanUsageSection(server: server)
                     GitHubSection(server: server, showSignIn: { githubSignIn = true }, signInClosed: githubClosed)
+                    PlatformLoginsSection(server: server, connect: { connectingPlatform = $0 }, refresh: platformsChanged)
                     ConnectionSyncSection(server: server)
                     Section("Server") {
                         LabeledContent("System", value: inventory.os ?? "Unknown")
@@ -63,6 +66,9 @@ struct ServerToolsView: View {
             }
             .task { await refresh() }
             .appSheet(isPresented: $githubSignIn, onDismiss: { githubClosed += 1 }) { GitHubLoginSheet(server: server) }
+            .appSheet(item: $connectingPlatform, onDismiss: { platformsChanged += 1 }) { p in
+                PlatformTokenSheet(server: server, platform: p) { platformsChanged += 1 }
+            }
             .appSheet(item: $signingIn) { cli in
                 CLILoginView(server: server, cli: cli) { _ in Task { await refresh() } }
             }

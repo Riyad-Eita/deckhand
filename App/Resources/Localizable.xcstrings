@@ -1672,6 +1672,26 @@
         }
       }
     },
+    "A personal access token with Read & Write; it is used instead of your password.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Personal Access Token mit Read & Write; es ersetzt dein Passwort."
+          }
+        }
+      }
+    },
+    "A personal access token with read_repository and write_repository (add api for glab).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Personal Access Token mit read_repository und write_repository (für glab zusätzlich api)."
+          }
+        }
+      }
+    },
     "A plain chat with %@. No server, no tools — switch the model any time from the title.": {
       "localizations": {
         "de": {
@@ -3119,6 +3139,16 @@
         }
       }
     },
+    "An API token with the permissions your projects need (e.g. Workers and Pages: Edit); used as CLOUDFLARE_API_TOKEN.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein API-Token mit den Rechten, die deine Projekte brauchen (z. B. Workers and Pages: Edit); genutzt als CLOUDFLARE_API_TOKEN."
+          }
+        }
+      }
+    },
     "An IAM user's access key with Lightsail permissions. Servers are created in this region.": {
       "localizations": {
         "de": {
@@ -3155,6 +3185,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ein OAuth-Client mit dem Scope devices:core:read läuft nicht ab. Deckhand liest nur die Geräteliste. Das Secret bleibt im Schlüsselbund dieses Geräts und geht nur an Tailscale."
+          }
+        }
+      }
+    },
+    "An account token; the Vercel CLI and the agents use it as VERCEL_TOKEN.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Account-Token; die Vercel-CLI und die Agenten nutzen es als VERCEL_TOKEN."
           }
         }
       }
@@ -8756,6 +8796,16 @@
         }
       }
     },
+    "Docker Hub user name": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker-Hub-Benutzername"
+          }
+        }
+      }
+    },
     "Docker isn't installed": {
       "localizations": {
         "de": {
@@ -11088,6 +11138,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Git weiß auf diesem Server noch nicht, wer du bist. Setz Name und E-Mail für das Repository."
+          }
+        }
+      }
+    },
+    "Git push and pull to GitLab, docker login for Docker Hub, and VERCEL_TOKEN / CLOUDFLARE_API_TOKEN for their CLIs and the agents. Each token is checked first and then kept in private files on this server.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Git push und pull zu GitLab, docker login für Docker Hub und VERCEL_TOKEN / CLOUDFLARE_API_TOKEN für deren CLIs und die Agenten. Jedes Token wird zuerst geprüft und dann in privaten Dateien auf diesem Server abgelegt."
           }
         }
       }
@@ -17528,6 +17588,16 @@
         }
       }
     },
+    "Other platforms": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weitere Plattformen"
+          }
+        }
+      }
+    },
     "Other port": {
       "localizations": {
         "de": {
@@ -19491,6 +19561,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Entfernen"
+          }
+        }
+      }
+    },
+    "Remove %@ from this server?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ von diesem Server entfernen?"
           }
         }
       }
@@ -25954,6 +26034,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Der Server hat die Anmeldung für %@ nicht angenommen."
+          }
+        }
+      }
+    },
+    "The server didn't confirm. Try again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Server hat nicht bestätigt. Versuch es noch einmal."
           }
         }
       }
