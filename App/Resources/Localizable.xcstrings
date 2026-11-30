@@ -1383,6 +1383,16 @@
         }
       }
     },
+    "A TCP port that must accept connections, as the server sees it (a database, a mail server, SSH on another machine).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein TCP-Port, der Verbindungen annehmen muss, aus Sicht des Servers (eine Datenbank, ein Mailserver, SSH auf einem anderen Rechner)."
+          }
+        }
+      }
+    },
     "A backup cron job": {
       "localizations": {
         "de": {
@@ -1699,6 +1709,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eine Systemdatei, die jeder Nutzer ändern kann, ist ein einfacher Weg zu root."
+          }
+        }
+      }
+    },
+    "A systemd service that must be active. The server checks it with systemctl is-active.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein systemd-Dienst, der aktiv sein muss. Der Server prüft ihn mit systemctl is-active."
           }
         }
       }
@@ -11035,6 +11055,16 @@
         }
       }
     },
+    "Host and port, e.g. 127.0.0.1:5432": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Host und Port, z. B. 127.0.0.1:5432"
+          }
+        }
+      }
+    },
     "Host key %@ was not trusted.": {
       "localizations": {
         "de": {
@@ -15190,6 +15220,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keine Textdatei"
+          }
+        }
+      }
+    },
+    "Not active": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht aktiv"
           }
         }
       }
@@ -20777,6 +20817,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Liefert %1$@ aus %2$@ per HTTPS aus (installiert Caddy bei Bedarf)."
+          }
+        }
+      }
+    },
+    "Service": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dienst"
+          }
+        }
+      }
+    },
+    "Service, e.g. nginx.service": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dienst, z. B. nginx.service"
           }
         }
       }
@@ -27074,6 +27134,16 @@
         }
       }
     },
+    "Website": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Website"
+          }
+        }
+      }
+    },
     "Website (80, 443)": {
       "localizations": {
         "de": {
@@ -28033,6 +28103,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dein Server prüft deine Websites jede Minute – auch wenn dieses iPhone aus ist – und schickt einen Push, wenn eine ausfällt oder wieder da ist."
+          }
+        }
+      }
+    },
+    "Your server checks your sites, services and ports every minute — also while this %@ is off — and sends a push when one goes down or comes back.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Server prüft deine Seiten, Dienste und Ports jede Minute – auch wenn dieses %@ aus ist – und schickt einen Push, wenn etwas ausfällt oder wieder läuft."
           }
         }
       }

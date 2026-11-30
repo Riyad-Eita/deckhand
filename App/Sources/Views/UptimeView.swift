@@ -19,7 +19,7 @@ struct UptimeView: View {
             if let status {
                 if !status.installed {
                     Section {
-                        Label("Your server checks your sites every minute — also while this \(Device.name) is off — and sends a push when one goes down or comes back.", systemImage: "waveform.path.ecg")
+                        Label("Your server checks your sites, services and ports every minute — also while this \(Device.name) is off — and sends a push when one goes down or comes back.", systemImage: "waveform.path.ecg")
                             .font(.subheadline)
                         Button("Turn on uptime checks") { Task { await install() } }.disabled(busy)
                             .accessibilityIdentifier("uptime.install")
@@ -73,6 +73,9 @@ struct UptimeView: View {
         .navigationDestination(item: $incident) { IncidentView(server: server, checkID: $0) }
         .appSheet(isPresented: $adding) {
             AddCheckSheet { check in
+                #if DEBUG
+                if UptimeDemo.enabled { status?.checks.append(check); return }
+                #endif
                 Task {
                     // Refreshes the runner too, so pushes carry the link back into the app.
                     await run(Uptime.installCommand(topic: settings.ntfyTopicURL, server: server.id))
@@ -83,6 +86,9 @@ struct UptimeView: View {
     }
 
     private func load() async {
+        #if DEBUG
+        if UptimeDemo.enabled { if status == nil { status = UptimeDemo.status }; return }
+        #endif
         do {
             let conn = try await connections.connection(for: server)
             status = Uptime.parse(try await conn.run(Uptime.statusCommand, timeout: .seconds(30)).stdout)
@@ -114,18 +120,26 @@ private struct CheckRow: View {
     let check: Uptime.Check
     let investigate: () -> Void
 
+    private func resultText(_ last: Uptime.Result) -> String {
+        switch check.kind {
+        case .website: last.ok ? "\(last.milliseconds) ms" : (last.status == 0 ? String(localized: "No answer") : "HTTP \(last.status)")
+        case .service: last.ok ? String(localized: "Active") : String(localized: "Not active")
+        case .port: last.ok ? String(localized: "Open") : String(localized: "Closed")
+        }
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 10) {
                 Circle().fill(check.isUp == nil ? Color.secondary.opacity(0.4) : check.isUp! ? .green : .red).frame(width: 10, height: 10)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(check.name).font(.body.weight(.medium))
-                    Text(check.url).font(.caption).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
+                    Label(check.target, systemImage: check.kind.symbol).font(.caption).foregroundStyle(.secondary).lineLimit(1).truncationMode(.middle)
                 }
                 Spacer()
                 VStack(alignment: .trailing, spacing: 2) {
                     if let last = check.last {
-                        Text(last.ok ? "\(last.milliseconds) ms" : (last.status == 0 ? String(localized: "No answer") : "HTTP \(last.status)"))
+                        Text(resultText(last))
                             .font(.subheadline.monospacedDigit()).foregroundStyle(last.ok ? Color.primary : Color.red)
                     }
                     if let up = check.uptime {
@@ -174,6 +188,7 @@ private struct Sparkline: View {
 private struct AddCheckSheet: View {
     let add: (Uptime.Check) -> Void
     @Environment(\.dismiss) private var dismiss
+    @State private var kind: Uptime.Kind = .website
     @State private var name = ""
     @State private var url = ""
     @State private var every = 5
@@ -181,26 +196,51 @@ private struct AddCheckSheet: View {
     @State private var keyword = ""
 
     private var check: Uptime.Check {
-        Uptime.Check(name: name.isEmpty ? (URL(string: url)?.host ?? url) : name, url: url.trimmingCharacters(in: .whitespaces),
-                     every: every, expect: expect.trimmingCharacters(in: .whitespaces), keyword: keyword)
+        let target = url.trimmingCharacters(in: .whitespaces)
+        let fallback = kind == .website ? (URL(string: target)?.host ?? target) : target
+        return Uptime.Check(name: name.isEmpty ? fallback : name, url: kind.url(target), every: every,
+                            expect: kind == .website ? expect.trimmingCharacters(in: .whitespaces) : "200",
+                            keyword: kind == .website ? keyword : "")
     }
 
     var body: some View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("https://example.com/health", text: $url).keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
-                        .accessibilityIdentifier("check.url")
+                    Picker("Check", selection: $kind) {
+                        Text("Website").tag(Uptime.Kind.website)
+                        Text("Service").tag(Uptime.Kind.service)
+                        Text("Port").tag(Uptime.Kind.port)
+                    }
+                    .pickerStyle(.segmented)
+                    .accessibilityIdentifier("check.kind")
+                    Group {
+                        switch kind {
+                        case .website: TextField("https://example.com/health", text: $url).keyboardType(.URL)
+                        case .service: TextField("Service, e.g. nginx.service", text: $url)
+                        case .port: TextField("Host and port, e.g. 127.0.0.1:5432", text: $url).keyboardType(.URL)
+                        }
+                    }
+                    .textInputAutocapitalization(.never).autocorrectionDisabled()
+                    .accessibilityIdentifier("check.url")
                     TextField("Name (optional)", text: $name)
+                } footer: {
+                    switch kind {
+                    case .website: EmptyView()
+                    case .service: Text("A systemd service that must be active. The server checks it with systemctl is-active.")
+                    case .port: Text("A TCP port that must accept connections, as the server sees it (a database, a mail server, SSH on another machine).")
+                    }
                 }
                 Section {
                     Picker("Every", selection: $every) {
                         Text("minute").tag(1); Text("5 minutes").tag(5); Text("15 minutes").tag(15); Text("hour").tag(60)
                     }
-                    TextField("Expected status", text: $expect).keyboardType(.numbersAndPunctuation)
-                    TextField("Page must contain (optional)", text: $keyword)
+                    if kind == .website {
+                        TextField("Expected status", text: $expect).keyboardType(.numbersAndPunctuation)
+                        TextField("Page must contain (optional)", text: $keyword)
+                    }
                 } footer: {
-                    Text("Expected status: a code like 200 or a range like 200-399.")
+                    if kind == .website { Text("Expected status: a code like 200 or a range like 200-399.") }
                 }
             }
             .navigationTitle("Add a check")
@@ -214,3 +254,37 @@ private struct AddCheckSheet: View {
         }
     }
 }
+
+extension Uptime.Kind {
+    var symbol: String {
+        switch self {
+        case .website: "globe"
+        case .service: "gearshape.2"
+        case .port: "point.3.connected.trianglepath.dotted"
+        }
+    }
+}
+
+#if DEBUG
+/// DECKHAND_SEED_UPTIME=1: checks of every kind with results, for UI tests and screenshots (no server).
+enum UptimeDemo {
+    static var enabled: Bool { ProcessInfo.processInfo.environment["DECKHAND_SEED_UPTIME"] == "1" }
+    static var status: Uptime.Status {
+        func results(_ ok: (Int) -> Bool, ms: Int) -> [Uptime.Result] {
+            (0..<60).map { i in
+                Uptime.Result(date: Date(timeIntervalSinceNow: Double(i - 60) * 300), status: ok(i) ? 200 : 503,
+                              milliseconds: ok(i) && ms > 0 ? ms + (i * 7) % 40 : 0, ok: ok(i))
+            }
+        }
+        var site = Uptime.Check(id: "site", name: "Shop", url: "https://shop.example.com/health")
+        site.results = results({ _ in true }, ms: 84)
+        var web = Uptime.Check(id: "nginx", name: "Web server", url: "systemd:nginx.service", expect: "200")
+        web.results = results({ _ in true }, ms: 0)
+        var worker = Uptime.Check(id: "worker", name: "Queue worker", url: "systemd:shop-worker.service", expect: "200")
+        worker.results = results({ $0 < 55 }, ms: 0)
+        var db = Uptime.Check(id: "db", name: "Database", url: "tcp:127.0.0.1:5432", expect: "200")
+        db.results = results({ _ in true }, ms: 0)
+        return Uptime.Status(cron: true, installed: true, checks: [site, web, worker, db])
+    }
+}
+#endif

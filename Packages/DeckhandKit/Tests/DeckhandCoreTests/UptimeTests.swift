@@ -61,6 +61,57 @@ import Testing
         #expect(try String(contentsOfFile: home + "/pushes", encoding: .utf8) == "Down: Site text (200) | deckhand://uptime/AB-12/bad1\n")
     }
 
+    @Test func validatesServicesAndPorts() {
+        #expect(Uptime.Check(name: "x", url: "systemd:nginx.service").kind == .service)
+        #expect(Uptime.Check(name: "x", url: "tcp:db.example.com:5432").target == "db.example.com:5432")
+        #expect(Uptime.isValid(.init(name: "Web server", url: "systemd:nginx.service", expect: "200")))
+        #expect(Uptime.isValid(.init(name: "App", url: "systemd:app@2.service", expect: "200")))
+        #expect(!Uptime.isValid(.init(name: "x", url: "systemd:--help", expect: "200")))
+        #expect(!Uptime.isValid(.init(name: "x", url: "systemd:nginx; reboot", expect: "200")))
+        #expect(Uptime.isValid(.init(name: "DB", url: "tcp:127.0.0.1:5432", expect: "200")))
+        #expect(Uptime.isValid(.init(name: "SSH", url: "tcp:[::1]:22", expect: "200")))
+        #expect(!Uptime.isValid(.init(name: "x", url: "tcp:db.example.com", expect: "200")))
+        #expect(!Uptime.isValid(.init(name: "x", url: "tcp:db.example.com:99999", expect: "200")))
+        #expect(!Uptime.isValid(.init(name: "x", url: "tcp:-oProxy:22", expect: "200")))
+        #expect(Uptime.hostPort("[::1]:22")! == ("::1", 22))
+    }
+
+    /// Ports and services: an open port is up, a closed one and a service that isn't active push "Down" (no HTTP code).
+    @Test func runnerChecksPortsAndServices() async throws {
+        let home = FileManager.default.temporaryDirectory.appending(path: "up-\(UUID().uuidString.prefix(6))").path
+        let d = home + "/.deckhand/uptime"
+        try FileManager.default.createDirectory(atPath: d, withIntermediateDirectories: true)
+        try Uptime.runner.write(toFile: d + "/run.sh", atomically: true, encoding: .utf8)
+        let open = freePort(), closed = freePort(), hook = freePort()
+        let fake = """
+        import http.server, sys
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_POST(self):
+                n = int(self.headers.get('Content-Length', 0)); open(sys.argv[2], 'a').write(self.rfile.read(n).decode() + '\\n')
+                self.send_response(200); self.end_headers()
+            def log_message(self, *a): pass
+        http.server.HTTPServer(('127.0.0.1', int(sys.argv[1])), H).serve_forever()
+        """
+        try fake.write(toFile: home + "/fake.py", atomically: true, encoding: .utf8)
+        try "TOPIC='http://127.0.0.1:\(hook)/t'\n".write(toFile: d + "/config", atomically: true, encoding: .utf8)
+        try "p1\tOpen port\ttcp:127.0.0.1:\(open)\t1\t200\t\np2\tClosed port\ttcp:127.0.0.1:\(closed)\t1\t200\t\ns1\tNo such service\tsystemd:deckhand-test-missing.service\t1\t200\t\n"
+            .write(toFile: d + "/checks.tsv", atomically: true, encoding: .utf8)
+        let shell = LocalShell()
+        _ = try await shell.run("cd '\(home)' && (python3 -m http.server \(open) --bind 127.0.0.1 >/dev/null 2>&1 &) ; (python3 '\(home)/fake.py' \(hook) '\(home)/pushes' >/dev/null 2>&1 &) ; \(waitForPorts(open, hook))", timeout: .seconds(30))
+        defer { Task { _ = try? await shell.run("pkill -f 'http.server \(open) --bind'; pkill -f 'fake.py \(hook)'", timeout: .seconds(5)) } }
+        _ = try await shell.run("HOME='\(home)' FORCE=1 sh '\(d)/run.sh'", timeout: .seconds(60))
+        #expect(try String(contentsOfFile: d + "/p1.log", encoding: .utf8).hasSuffix(" 1\n"))
+        #expect(try String(contentsOfFile: d + "/p2.log", encoding: .utf8).hasSuffix(" 0\n"))
+        #expect(try String(contentsOfFile: d + "/s1.log", encoding: .utf8).hasSuffix(" 0\n"))
+        for _ in 0..<600 {
+            if let p = try? String(contentsOfFile: home + "/pushes", encoding: .utf8), p.split(separator: "\n").count >= 2 { break }
+            try await Task.sleep(for: .milliseconds(100))
+        }
+        let pushes = try String(contentsOfFile: home + "/pushes", encoding: .utf8)
+        #expect(pushes.contains("Down: Closed port\n") && pushes.contains("Down: No such service\n"))
+        #expect(!pushes.contains("Open port"))
+    }
+
     @Test func remedyFixesAndReports() async throws {
         let home = FileManager.default.temporaryDirectory.appending(path: "fix-\(UUID().uuidString.prefix(6))").path
         let d = home + "/.deckhand/uptime"

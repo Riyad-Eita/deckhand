@@ -272,7 +272,7 @@ public enum AutoInvestigate {
 #   inv.py finish ID CODE KIND    a run ended (KIND start or apply): read the answer, push it
 #   inv.py apply ID WHO [app]     the owner approved the fix ("app": approved in the app with Face ID)
 #   inv.py dismiss ID WHO
-import fcntl, hashlib, json, os, re, shlex, shutil, subprocess, sys, time, urllib.parse, urllib.request
+import fcntl, hashlib, json, os, re, shlex, shutil, socket, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 D = os.path.expanduser("~/.deckhand/investigate")
 RUNS = os.path.expanduser("~/.deckhand/runs")
@@ -345,6 +345,15 @@ def sh(cmd, timeout=60):
 
 
 def probe(url, expect, keyword):
+    if url.startswith("systemd:"):
+        return subprocess.run(["systemctl", "is-active", "--quiet", "--", url[len("systemd:"):]], stdin=subprocess.DEVNULL).returncode == 0
+    if url.startswith("tcp:"):
+        host, _, port = url[len("tcp:"):].rpartition(":")
+        try:
+            socket.create_connection((host.strip("[]"), int(port)), 5).close()
+            return True
+        except Exception:
+            return False
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Deckhand uptime"})
         with urllib.request.urlopen(req, timeout=20) as r:
