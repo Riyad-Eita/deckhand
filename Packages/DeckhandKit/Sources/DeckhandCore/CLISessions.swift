@@ -78,7 +78,7 @@ public enum CLISessions {
         case .codex:
             return "f=$(ls ~/.codex/sessions/*/*/*/*\(safe).jsonl 2>/dev/null | head -1); [ -n \"$f\" ] || { echo 'Session not found.' >&2; exit 1; }; "
                 + "grep '\"type\":\"response_item\"' \"$f\" | tail -n \(lines)"
-        case .gemini, .opencode:
+        case .gemini, .opencode, .antigravity:
             // Not listed (see listCommand): these CLIs keep their chats in their own formats.
             return "echo 'Sessions of this CLI are not listed yet.' >&2; exit 1"
         }
@@ -133,7 +133,7 @@ public enum CLISessions {
                     add(.user, .toolResult(ToolResult(toolUseID: p["call_id"]?.stringValue ?? "", content: out)))
                 default: break
                 }
-            case .gemini, .opencode:
+            case .gemini, .opencode, .antigravity:
                 continue
             }
         }

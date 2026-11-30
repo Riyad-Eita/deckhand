@@ -6,6 +6,7 @@ public enum ServerCLI: String, Sendable, Codable, CaseIterable, Identifiable {
     case claudeCode
     case gemini
     case opencode
+    case antigravity
 
     public var id: String { rawValue }
 
@@ -15,6 +16,7 @@ public enum ServerCLI: String, Sendable, Codable, CaseIterable, Identifiable {
         case .claudeCode: "Claude Code"
         case .gemini: "Gemini CLI"
         case .opencode: "OpenCode"
+        case .antigravity: "Antigravity CLI"
         }
     }
 
@@ -24,6 +26,7 @@ public enum ServerCLI: String, Sendable, Codable, CaseIterable, Identifiable {
         case .claudeCode: "claude"
         case .gemini: "gemini"
         case .opencode: "opencode"
+        case .antigravity: "agy"
         }
     }
 
@@ -38,6 +41,8 @@ public enum ServerCLI: String, Sendable, Codable, CaseIterable, Identifiable {
             "mkdir -p ~/.local/bin && npm install -g --prefix ~/.local @google/gemini-cli@latest"
         case .opencode:
             "mkdir -p ~/.local/bin && npm install -g --prefix ~/.local @opencode/cli@latest"
+        case .antigravity:
+            "curl -fsSL https://antigravity.google/cli/install.sh | bash -s -- --skip-aliases"
         }
     }
 
@@ -48,6 +53,7 @@ public enum ServerCLI: String, Sendable, Codable, CaseIterable, Identifiable {
         case .claudeCode: "claude auth status 2>&1"
         case .gemini: GeminiAuth.statusCommand
         case .opencode: OpenCodeAuth.statusCommand
+        case .antigravity: "command -v agy >/dev/null 2>&1 && echo installed"
         }
     }
 }
@@ -122,6 +128,18 @@ public enum ServerCLIRun {
             var cmd = "cd \(dir) && opencode run --format json\(mode)" + CLIModels.flags(cli, options)
             if let sessionID { cmd += " --session \(ShellQuote.quote(sessionID))" }
             return cmd + " \(ShellQuote.quote(text)) < /dev/null"
+        case .antigravity:
+            // Plan reads only; accept-edits changes files, other actions are soft-denied (no one can approve them);
+            // full access skips the permission checks.
+            let mode = switch access {
+            case .readOnly: " --mode plan"
+            case .edit: " --mode accept-edits"
+            case .full: " --dangerously-skip-permissions"
+            }
+            let text = options.instructions.map { "<instructions>\n\($0)\n</instructions>\n\n\(prompt)" } ?? prompt
+            var cmd = "cd \(dir) && PATH=\"$HOME/.local/bin:$PATH\" agy -p \(ShellQuote.quote(text)) --output-format stream-json\(mode)" + CLIModels.flags(cli, options)
+            if let sessionID { cmd += " --conversation \(ShellQuote.quote(sessionID))" }
+            return cmd + " < /dev/null"
         }
     }
 
@@ -231,6 +249,7 @@ extension ServerCLI {
         case .claudeCode: ClaudeCodeEventDecoder()
         case .gemini: GeminiEventDecoder()
         case .opencode: OpenCodeEventDecoder()
+        case .antigravity: AntigravityEventDecoder()
         }
     }
 }

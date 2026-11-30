@@ -31,7 +31,7 @@ struct ServerToolsView: View {
                     } header: {
                         Text("Coding agents")
                     } footer: {
-                        Text("They run on the server with your own Claude or ChatGPT subscription, Gemini CLI with a Gemini API key or Google account, or OpenCode with your provider keys. Updates install into your home folder, no root needed.")
+                        Text("They run on the server with your own Claude or ChatGPT subscription, Antigravity CLI with your Google account, Gemini CLI with a Gemini API key, or OpenCode with your provider keys. Updates install into your home folder, no root needed.")
                     }
                     PlanUsageSection(server: server)
                     GitHubSection(server: server, showSignIn: { githubSignIn = true }, signInClosed: githubClosed)
@@ -82,7 +82,7 @@ struct ServerToolsView: View {
                 BrandIcon(brand: cli.brand, size: 36)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(cli.displayName).font(.headline)
-                    Text(statusText(state)).font(.subheadline).foregroundStyle(statusColor(state))
+                    Text(statusText(state, cli: cli)).font(.subheadline).foregroundStyle(statusColor(state))
                 }
                 Spacer()
                 if busy == cli { ProgressView() }
@@ -105,14 +105,16 @@ struct ServerToolsView: View {
     }
 
     private func logIn(_ cli: ServerCLI) {
-        guard cli == .gemini || cli == .opencode else { signingIn = cli; return }
+        guard cli == .gemini || cli == .opencode || cli == .antigravity else { signingIn = cli; return }
         // Gemini CLI and OpenCode ask how to sign in (which account or provider) in their own screens: run them in the terminal.
         dismiss()
         runInTerminal(cli.loginCommand)
     }
 
-    private func statusText(_ s: ServerInventory.CLIState) -> String {
+    private func statusText(_ s: ServerInventory.CLIState, cli: ServerCLI) -> String {
         guard let version = s.version else { return "Not installed" }
+        // Antigravity CLI can't be asked whether it's signed in; the first task says so if it isn't.
+        if cli == .antigravity { return String(localized: "\(version) · sign-in is checked on the first task") }
         if s.loggedIn { return "\(version) · signed in" + (s.account.map { " (\($0))" } ?? "") }
         return "\(version) · not signed in"
     }
