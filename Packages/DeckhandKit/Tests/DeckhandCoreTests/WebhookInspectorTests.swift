@@ -43,7 +43,7 @@ import Testing
         let target = freePort()
         let capture = "import http.server,sys\nclass H(http.server.BaseHTTPRequestHandler):\n    def do_POST(self):\n        n=int(self.headers.get('Content-Length',0)); open(sys.argv[2],'w').write(self.headers.get('X-Hub-Signature','')+'|'+self.rfile.read(n).decode()); self.send_response(202); self.end_headers()\n    def log_message(self,*a): pass\nhttp.server.HTTPServer(('127.0.0.1',int(sys.argv[1])),H).serve_forever()\n"
         try capture.write(toFile: home + "/cap.py", atomically: true, encoding: .utf8)
-        _ = try await sh("(python3 '\(home)/cap.py' \(target) '\(home)/got' >/dev/null 2>&1 &) ; for i in $(seq 1 40); do (exec 3<>/dev/tcp/127.0.0.1/\(target)) 2>/dev/null && break; sleep 0.1; done")
+        _ = try await sh("(python3 '\(home)/cap.py' \(target) '\(home)/got' >/dev/null 2>&1 &) ; for i in $(seq 1 40); do python3 -c \"import socket,sys; s=socket.socket(); s.settimeout(0.5); sys.exit(s.connect_ex(('127.0.0.1',\(target))))\" && break; sleep 0.1; done")
         let replay = try await sh(WebhookInspector.replayCommand(r, to: "http://127.0.0.1:\(target)/hooks")!)
         #expect(WebhookInspector.replayCode(replay) == 202, "\(replay)")
         #expect(try String(contentsOfFile: home + "/got", encoding: .utf8) == "sha256=abc|{\"action\":\"opened\",\"n\":1}")

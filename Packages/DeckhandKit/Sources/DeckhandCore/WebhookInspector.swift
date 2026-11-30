@@ -53,13 +53,14 @@ public enum WebhookInspector {
         let b64 = Data(program.utf8).base64EncodedString()
         return """
         D=\(dir); mkdir -p $D && chmod 700 $D
-        if (exec 3<>/dev/tcp/127.0.0.1/\(port)) 2>/dev/null; then echo @@busy; exit 0; fi
+        open() { python3 -c "import socket,sys; s=socket.socket(); s.settimeout(0.5); sys.exit(0 if s.connect_ex(('127.0.0.1',\(port)))==0 else 1)"; }
+        if open; then echo @@busy; exit 0; fi
         printf %s '\(b64)' | base64 -d > $D/inspector.py
         : > $D/\(token).jsonl
         T=$(command -v timeout >/dev/null 2>&1 && echo "timeout 3600" || echo "")
         nohup $T python3 $D/inspector.py \(port) \(token) $D/\(token).jsonl >/dev/null 2>&1 </dev/null &
         echo $! > $D/\(token).pid
-        for i in $(seq 1 30); do (exec 3<>/dev/tcp/127.0.0.1/\(port)) 2>/dev/null && { echo @@started; exit 0; }; sleep 0.2; done
+        for i in $(seq 1 30); do open && { echo @@started; exit 0; }; sleep 0.2; done
         echo @@failed
         """
     }
