@@ -166,9 +166,11 @@ struct ServerListView: View {
                     .controlSize(.large)
                     Button("Import from another SSH app") { importing = true }
                         .font(.subheadline).multilineTextAlignment(.center)
+                        .frame(minHeight: 44).contentShape(Rectangle())
                         .accessibilityIdentifier("home.import")
                     Button("Or just chat with a model") { newChat() }
                         .font(.subheadline).multilineTextAlignment(.center)
+                        .frame(minHeight: 44).contentShape(Rectangle())
                         .accessibilityIdentifier("home.justChat")
                     WorksWithStrip().padding(.top, 8)
                 }

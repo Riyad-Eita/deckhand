@@ -3,9 +3,11 @@ import XCTest
 /// Xcode's accessibility audit (labels, contrast, Dynamic Type, hit areas, …) on the main screens with demo data.
 /// Needs a server for the dashboard (TEST_RUNNER_DECKHAND_UPTIME_*); the other screens run without.
 final class AccessibilityAuditUITests: XCTestCase {
-    private func launch(_ extra: [String: String] = [:]) -> XCUIApplication {
+    private func launch(_ extra: [String: String] = [:], onboarding: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchEnvironment["DECKHAND_RESET"] = "1"
+        // The onboarding covers an empty app; it has its own audit.
+        if !onboarding { app.launchArguments += ["-onboarding.done", "YES"] }
         for (k, v) in extra { app.launchEnvironment[k] = v }
         app.launch()
         return app
@@ -45,6 +47,12 @@ final class AccessibilityAuditUITests: XCTestCase {
         app.buttons["Settings"].tap()
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
         try audit(app, "settings")
+    }
+
+    func testOnboarding() throws {
+        let app = launch(onboarding: true)
+        XCTAssertTrue(app.buttons["Get Started"].waitForExistence(timeout: 20))
+        try audit(app, "onboarding")
     }
 
     func testEmptyHome() throws {
