@@ -97,6 +97,17 @@ struct AgentChatView: View {
             .scrollDismissesKeyboard(.interactively)
             .defaultScrollAnchor(.bottom)
             .onChange(of: model.messages.count) { withAnimation { proxy.scrollTo("bottom", anchor: .bottom) } }
+            // Hands-free: the reply is read aloud, then the next request can be spoken; approvals are asked out loud.
+            .onChange(of: model.isRunning) { was, now in
+                guard was, !now, HandsFree.shared.enabled, model.error == nil,
+                      let reply = model.messages.last, reply.role == .assistant, !reply.text.isEmpty else { return }
+                HandsFree.shared.speak(reply.text) { HandsFree.shared.listenForRequest { model.send($0) } }
+            }
+            .onChange(of: model.pendingApproval?.id) { _, id in
+                guard id != nil, HandsFree.shared.enabled, let approval = model.pendingApproval else { return }
+                HandsFree.shared.ask(approval) { model.stop() }
+            }
+            .onDisappear { HandsFree.shared.stopAll() }
             .onChange(of: model.liveText) { proxy.scrollTo("bottom", anchor: .bottom) }
         }
         .safeAreaInset(edge: .bottom) {
@@ -346,6 +357,10 @@ struct AgentChatView: View {
                 Toggle(isOn: Binding(get: { model.thread.planFirst }, set: { model.thread.planFirst = $0 })) {
                     Label("Plan first", systemImage: "list.bullet.clipboard")
                 }
+                Toggle(isOn: Binding(get: { HandsFree.shared.enabled }, set: { HandsFree.shared.enabled = $0 })) {
+                    Label("Hands-free", systemImage: "headphones")
+                }
+                .accessibilityIdentifier("chat.handsFree")
                 Button { queueDraft() } label: { Label("Send when the server is reachable", systemImage: "clock.arrow.circlepath") }
                     .disabled(draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || model.isRunning)
                     .accessibilityIdentifier("chat.queue")
@@ -772,6 +787,13 @@ private struct MessageView: View {
                     default:
                         EmptyView()
                     }
+                }
+            }
+            .contextMenu {
+                if !message.text.isEmpty {
+                    Button { UIPasteboard.general.string = message.text } label: { Label("Copy", systemImage: "doc.on.doc") }
+                    Button { HandsFree.shared.speak(message.text) } label: { Label("Read Aloud", systemImage: "speaker.wave.2") }
+                        .accessibilityIdentifier("reply.readAloud")
                 }
             }
         }
