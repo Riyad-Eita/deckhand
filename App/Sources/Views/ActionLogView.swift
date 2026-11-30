@@ -6,6 +6,7 @@ struct ActionLogView: View {
     let thread: ChatThread
     let server: Server
     @State private var open: Set<String> = []
+    @State private var savingRunbook: Runbook?
     private var settings: AppSettings { .shared }
 
     /// Secrets masked as in the chat (export: always redacted — it leaves the device).
@@ -29,6 +30,13 @@ struct ActionLogView: View {
                 }
                 if t.changedFiles > 0 {
                     NavigationLink { FilesChangedView(server: server, thread: thread) } label: { Label("Changed files with diffs", systemImage: "doc.badge.clock") }
+                }
+                let steps = Runbook.steps(from: thread.messages)
+                if !steps.isEmpty {
+                    Button {
+                        savingRunbook = Runbook(title: thread.title, steps: steps)
+                    } label: { Label("Save the commands as a runbook", systemImage: "list.number") }
+                    .accessibilityIdentifier("log.runbook")
                 }
             }
             Section {
@@ -61,6 +69,7 @@ struct ActionLogView: View {
                 }
             } header: { Text("Actions") }
         }
+        .appSheet(item: $savingRunbook) { RunbookEditorView(runbook: $0) }
         .navigationTitle("Action log")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
