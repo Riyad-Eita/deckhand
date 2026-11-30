@@ -32,8 +32,22 @@ public enum Incident {
         } ?? ""
         return """
         S() { printf '\\n@@section %s\\n' "$1"; }
-        S "Request"
-        curl -sS -o /dev/null -L --max-time 20 -w 'HTTP %{http_code} after %{time_total}s (connect %{time_connect}s, %{num_redirects} redirects) from %{remote_ip}\\n' \(u) 2>&1 | tail -n 3
+        U=\(u)
+        case "$U" in
+          systemd:*)
+            S "Service"
+            systemctl status --no-pager -n 0 -- "${U#systemd:}" 2>&1 | head -n 12
+            S "Service log"
+            journalctl -u "${U#systemd:}" -n 40 --no-pager -q -o short 2>&1 | tail -n 40 ;;
+          tcp:*)
+            hp=${U#tcp:}; h=${hp%:*}; p=${hp##*:}; h=${h#[}; h=${h%]}
+            S "Port"
+            if command -v nc >/dev/null 2>&1; then nc -z -v -w 5 "$h" "$p" 2>&1 | tail -n 2; else echo "nc is not installed"; fi
+            (ss -tlnpH 2>/dev/null || netstat -tlnp 2>/dev/null) | grep -E ":$p( |$)" | head -n 5 ;;
+          *)
+            S "Request"
+            curl -sS -o /dev/null -L --max-time 20 -w 'HTTP %{http_code} after %{time_total}s (connect %{time_connect}s, %{num_redirects} redirects) from %{remote_ip}\\n' "$U" 2>&1 | tail -n 3 ;;
+        esac
         S "Load and memory"
         uptime 2>/dev/null; free -m 2>/dev/null || vm_stat 2>/dev/null | head -n 6
         S "Disk"
@@ -74,15 +88,25 @@ public enum Incident {
 
     /// The first-turn prompt: evidence included, diagnosis only, fix in a fixed shape the app can pick up.
     public static func prompt(check c: Uptime.Check, evidence: [Evidence]) -> String {
-        let last = c.last.map { $0.status == 0 ? "no answer" : "HTTP \($0.status) after \($0.milliseconds) ms" } ?? "unknown"
+        let last = c.last.map { r -> String in
+            switch c.kind {
+            case .website: r.status == 0 ? "no answer" : "HTTP \(r.status) after \(r.milliseconds) ms"
+            case .service: r.ok ? "active" : "not active"
+            case .port: r.ok ? "open" : "closed or no answer"
+            }
+        } ?? "unknown"
+        let what = switch c.kind {
+        case .website: "\(c.url) expects HTTP \(c.expect)" + (c.keyword.isEmpty ? "" : " and the text \"\(c.keyword)\"")
+        case .service: "the systemd service \(c.target) must be active"
+        case .port: "the TCP port \(c.target) must accept connections"
+        }
         let since = c.downSince.map { " since \($0.formatted(.iso8601))" } ?? ""
         let facts = evidence.map { e in
             let t = e.text.count > sectionLimit ? String(e.text.suffix(sectionLimit)) : e.text
             return "### \(e.title)\n```\n\(t)\n```"
         }.joined(separator: "\n\n")
         return """
-        The uptime check "\(c.name)" is failing\(since): \(c.url) expects HTTP \(c.expect)\
-        \(c.keyword.isEmpty ? "" : " and the text \"\(c.keyword)\""), last result: \(last).
+        The uptime check "\(c.name)" is failing\(since): \(what), last result: \(last).
 
         Evidence collected on this server just now:
 

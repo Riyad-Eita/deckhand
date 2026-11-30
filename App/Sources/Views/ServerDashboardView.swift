@@ -22,6 +22,7 @@ struct ServerDashboardView: View {
     @State private var seedPrivateSSH = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "privateSSH"
     @State private var seedInbox = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "githubInbox"
     @State private var seedWebhooks = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "webhooks"
+    @State private var seedUptime = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "uptime"
     @State private var seedConflict = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "conflict"
     @State private var seedSessions = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "sessions"
     @State private var seedSkills = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "skills"
@@ -498,6 +499,7 @@ struct ServerDashboardView: View {
         .navigationDestination(isPresented: $seedPrivateSSH) { PrivateSSHView(server: server) }
         .navigationDestination(isPresented: $seedInbox) { GitHubInboxView(server: server) }
         .navigationDestination(isPresented: $seedWebhooks) { WebhookInspectorView(server: server) }
+        .navigationDestination(isPresented: $seedUptime) { UptimeView(server: server) }
         .navigationDestination(isPresented: $seedConflict) { MergeConflictView(server: server, repo: "~/web", path: "src/config.swift") {} }
         .navigationDestination(isPresented: $seedSkills) { SkillsView(server: server) }
         .navigationDestination(isPresented: $seedPRs) { PullRequestsView(server: server) }

@@ -26,6 +26,15 @@ public enum Uptime {
             self.id = id; self.name = name; self.url = url; self.every = every; self.expect = expect; self.keyword = keyword
         }
 
+        /// What is checked: a website (`url`), a systemd service (`systemd:<unit>`) or a TCP port (`tcp:<host>:<port>`).
+        public var kind: Kind {
+            if url.hasPrefix(Kind.service.prefix) { return .service }
+            if url.hasPrefix(Kind.port.prefix) { return .port }
+            return .website
+        }
+        /// The URL, unit name or host:port without the prefix.
+        public var target: String { kind == .website ? url : String(url.dropFirst(kind.prefix.count)) }
+
         public var last: Result? { results.last }
         public var isUp: Bool? { last?.ok }
         /// Share of successful checks among the stored ones (last 24 h at 1 per minute).
@@ -34,17 +43,35 @@ public enum Uptime {
         }
     }
 
+    public enum Kind: String, Sendable, CaseIterable, Identifiable {
+        case website, service, port
+        public var id: String { rawValue }
+        var prefix: String {
+            switch self {
+            case .website: ""
+            case .service: "systemd:"
+            case .port: "tcp:"
+            }
+        }
+        /// The stored form of a target of this kind.
+        public func url(_ target: String) -> String { prefix + target.trimmingCharacters(in: .whitespaces) }
+    }
+
     public struct Result: Sendable, Hashable {
         public var date: Date
         public var status: Int
         public var milliseconds: Int
         public var ok: Bool
+        public init(date: Date, status: Int, milliseconds: Int, ok: Bool) {
+            self.date = date; self.status = status; self.milliseconds = milliseconds; self.ok = ok
+        }
     }
 
     public struct Status: Sendable, Hashable {
         public var cron: Bool
         public var installed: Bool
         public var checks: [Check]
+        public init(cron: Bool, installed: Bool, checks: [Check]) { self.cron = cron; self.installed = installed; self.checks = checks }
     }
 
     /// Runs every minute from cron: due checks, results, and a push when a check goes down or comes back.
@@ -57,8 +84,22 @@ public enum Uptime {
     TOPIC=; SERVER=; [ -f "$D/config" ] && . "$D/config"
     now=$(date +%s); min=$((now / 60)); TAB=$(printf '\t')
     probe() {
-      out=$(curl -s -L -o "$D/.body" -w '%{http_code} %{time_total}' --max-time 20 "$url" 2>/dev/null) || true
-      code=$(printf '%s' "$out" | awk '{print $1+0}'); ms=$(printf '%s' "$out" | awk '{printf "%d", $2*1000}')
+      label=
+      case "$url" in
+        systemd:*)
+          # A systemd service: active = 200, anything else = 503.
+          if systemctl is-active --quiet -- "${url#systemd:}" 2>/dev/null; then code=200; else code=503; fi; ms=0; : > "$D/.body" ;;
+        tcp:*)
+          # A TCP port that must accept connections: open = 200, closed or no answer = 0.
+          hp=${url#tcp:}; h=${hp%:*}; p=${hp##*:}; h=${h#[}; h=${h%]}
+          if command -v nc >/dev/null 2>&1; then nc -z -w 5 "$h" "$p" >/dev/null 2>&1 && code=200 || code=0
+          else timeout 5 bash -c 'exec 3<>"/dev/tcp/$0/$1"' "$h" "$p" >/dev/null 2>&1 && code=200 || code=0; fi
+          ms=0; : > "$D/.body" ;;
+        *)
+          out=$(curl -s -L -o "$D/.body" -w '%{http_code} %{time_total}' --max-time 20 "$url" 2>/dev/null) || true
+          code=$(printf '%s' "$out" | awk '{print $1+0}'); ms=$(printf '%s' "$out" | awk '{printf "%d", $2*1000}')
+          label=" ($code)" ;;
+      esac
       ok=1
       case "$expect" in
         *-*) [ "$code" -ge "${expect%-*}" ] && [ "$code" -le "${expect#*-}" ] || ok=0 ;;
@@ -93,10 +134,10 @@ public enum Uptime {
       fi
       tail -n 1440 "$D/$id.log" > "$D/$id.tmp" && mv "$D/$id.tmp" "$D/$id.log"
       echo "$ok" > "$D/$id.state"
-      if [ "$remedy" = fixed ]; then push "Fixed automatically: $name ($first)" wrench
-      elif [ "$remedy" = failed ] && [ "$prev" = 1 ]; then push "Down: $name ($code). The automatic fix didn't help." rotating_light urgent
+      if [ "$remedy" = fixed ]; then push "Fixed automatically: $name${label:+ ($first)}" wrench
+      elif [ "$remedy" = failed ] && [ "$prev" = 1 ]; then push "Down: $name$label. The automatic fix didn't help." rotating_light urgent
       elif [ "$prev" != "$ok" ]; then
-        if [ "$ok" = 0 ]; then push "Down: $name ($code)" rotating_light; else push "Back up: $name" white_check_mark; fi
+        if [ "$ok" = 0 ]; then push "Down: $name$label" rotating_light; else push "Back up: $name" white_check_mark; fi
       fi
     done < "$D/checks.tsv"
     rm -f "$D/.body"
@@ -150,10 +191,27 @@ public enum Uptime {
         """
     }
 
+    /// `example.com:443`, `10.0.0.5:5432` or `[::1]:22` → host and port.
+    public static func hostPort(_ s: String) -> (host: String, port: Int)? {
+        guard let colon = s.lastIndex(of: ":"), let port = Int(s[s.index(after: colon)...]) else { return nil }
+        var host = String(s[..<colon])
+        if host.hasPrefix("[") && host.hasSuffix("]") { host = String(host.dropFirst().dropLast()) }
+        guard !host.isEmpty, !host.hasPrefix("-"), host.range(of: #"^[A-Za-z0-9.:\-]+$"#, options: .regularExpression) != nil else { return nil }
+        return (host, port)
+    }
+
     static func clean(_ s: String) -> String { s.replacingOccurrences(of: "\t", with: " ").replacingOccurrences(of: "\n", with: " ") }
 
     public static func isValid(_ c: Check) -> Bool {
-        guard let u = URL(string: c.url), let scheme = u.scheme, ["http", "https"].contains(scheme), u.host != nil else { return false }
+        switch c.kind {
+        case .website:
+            guard let u = URL(string: c.url), let scheme = u.scheme, ["http", "https"].contains(scheme), u.host != nil else { return false }
+        case .service:
+            // systemd unit names: letters, digits and :-_.@\ — never a leading dash (it would read as an option).
+            guard c.target.range(of: #"^[A-Za-z0-9@_.:\\][A-Za-z0-9@_.:\\-]{0,200}$"#, options: .regularExpression) != nil else { return false }
+        case .port:
+            guard let p = hostPort(c.target), p.port > 0, p.port <= 65535 else { return false }
+        }
         return c.expect.range(of: #"^\d{3}(-\d{3})?$"#, options: .regularExpression) != nil && c.every >= 1 && c.every <= 1440
             && !c.name.trimmingCharacters(in: .whitespaces).isEmpty
     }
