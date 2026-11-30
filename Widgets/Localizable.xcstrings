@@ -24,6 +24,36 @@
         }
       }
     },
+    "Downloads": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads"
+          }
+        }
+      }
+    },
+    "Downloads and proceeds of your apps over the last 7 days, from App Store Connect.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads und Erlöse deiner Apps der letzten 7 Tage, aus App Store Connect."
+          }
+        }
+      }
+    },
+    "Downloads · 7 days": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads · 7 Tage"
+          }
+        }
+      }
+    },
     "Needs your approval: %@": {
       "localizations": {
         "de": {
@@ -40,6 +70,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Noch kein Serverstatus"
+          }
+        }
+      }
+    },
+    "Open Sales in Deckhand once to see your downloads here.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne einmal Verkäufe in Deckhand, um hier deine Downloads zu sehen."
           }
         }
       }
