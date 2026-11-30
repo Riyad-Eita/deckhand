@@ -73,7 +73,7 @@ final class TaskNotifier: NSObject, UNUserNotificationCenterDelegate {
         BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: Self.refreshID)
         // App reviews are watched too while App Store Connect is connected (less often).
         let watchReviews = AppStoreAccount.shared.isConnected
-        guard hasActiveRuns || watchReviews || CostAlerts.anyBudget else { return }
+        guard hasActiveRuns || watchReviews || CostAlerts.anyBudget || FourEyesWatch.any else { return }
         let request = BGAppRefreshTaskRequest(identifier: Self.refreshID)
         request.earliestBeginDate = Date(timeIntervalSinceNow: (hasActiveRuns ? 10 : 30) * 60)
         try? BGTaskScheduler.shared.submit(request)
@@ -99,6 +99,7 @@ final class TaskNotifier: NSObject, UNUserNotificationCenterDelegate {
             }
         }
         await CostAlerts.checkAll()
+        await FourEyesWatch.checkAll()
         for (app, version) in await AppStoreAccount.shared.checkReviews() {
             reviewChanged(app: app.name, version: version.version, state: version.state)
         }

@@ -30,9 +30,12 @@ public enum ActionLog {
         public var failed: Bool?
         /// First lines of the result.
         public var output: String
+        /// Who approved it when it needed two people (four-eyes), e.g. "me · iPhone", "anna · Pixel 9".
+        public var approvals: [String] = []
     }
 
-    public static func entries(_ messages: [Message]) -> [Entry] {
+    /// `approvals`: tool call id → who approved it (four-eyes).
+    public static func entries(_ messages: [Message], approvals: [String: [String]] = [:]) -> [Entry] {
         var results: [String: ToolResult] = [:]
         for m in messages {
             for b in m.blocks { if case .toolResult(let r) = b { results[r.toolUseID] = r } }
@@ -42,7 +45,8 @@ public enum ActionLog {
                 let (kind, detail) = describe(call)
                 let r = results[call.id]
                 let out = r.map { String($0.content.split(separator: "\n", omittingEmptySubsequences: false).prefix(6).joined(separator: "\n").prefix(600)) } ?? ""
-                return Entry(id: call.id, date: m.date, kind: kind, detail: detail, failed: r.map(\.isError), output: out)
+                return Entry(id: call.id, date: m.date, kind: kind, detail: detail, failed: r.map(\.isError), output: out,
+                             approvals: approvals[call.id] ?? [])
             }
         }
     }
@@ -99,6 +103,7 @@ public enum ActionLog {
             let time = e.date.map { iso.string(from: $0) } ?? "—"
             let status = e.failed == true ? " ✗" : ""
             out += "\n### \(time) · \(e.kind.rawValue)\(status)\n\n```\n\(e.detail)\n```\n"
+            if !e.approvals.isEmpty { out += "\nApproved by: \(e.approvals.joined(separator: ", "))\n" }
             if !e.output.isEmpty { out += "\n<details><summary>Output</summary>\n\n```\n\(e.output)\n```\n</details>\n" }
         }
         return out

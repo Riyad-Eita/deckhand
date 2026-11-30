@@ -25,6 +25,7 @@ struct ServerDashboardView: View {
     @State private var seedHomeLab = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "homelab"
     @State private var seedSimulators = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "simulators"
     @State private var seedTwin = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "twin"
+    @State private var seedFourEyes = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "fourEyes"
     @State private var seedPreviews = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "previews"
     @State private var seedUptime = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "uptime"
     @State private var seedConflict = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "conflict"
@@ -450,6 +451,14 @@ struct ServerDashboardView: View {
                             }
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("dashboard.team")
+                            Divider().padding(.leading, 58)
+                            NavigationLink {
+                                FourEyesView(server: server)
+                            } label: {
+                                ManageRow(title: "Four-eyes approvals", subtitle: "Risky steps wait for a second person to approve them on their own device", symbol: "person.2.badge.key")
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("dashboard.fourEyes")
                         }
                         .background(Theme.card, in: RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))
                         .overlay(RoundedRectangle(cornerRadius: Theme.corner, style: .continuous).stroke(Theme.hairline))
@@ -522,6 +531,7 @@ struct ServerDashboardView: View {
         .navigationDestination(isPresented: $seedHomeLab) { HomeLabView(server: server) }
         .navigationDestination(isPresented: $seedSimulators) { SimulatorsView(server: server) }
         .navigationDestination(isPresented: $seedPreviews) { PRPreviewsView(server: server) }
+        .navigationDestination(isPresented: $seedFourEyes) { FourEyesView(server: server) }
         .navigationDestination(isPresented: $seedTwin) {
             TwinView(server: server, container: "shop-web-1", image: "nginx:1.29-alpine", port: "80")
         }

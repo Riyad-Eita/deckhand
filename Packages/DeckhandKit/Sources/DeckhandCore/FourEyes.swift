@@ -37,6 +37,11 @@ public enum FourEyes {
             return nil
         }
 
+        /// Why this tool call needs a second approval, or nil.
+        public func reason(for call: ToolCall) -> String? {
+            reason(command: FourEyes.describe(call), danger: DangerCheck.assess(call))
+        }
+
         public var problem: String? {
             if approvers.isEmpty { return String(localized: "Pick at least one person who can approve.") }
             if let bad = approvers.first(where: { !Team.isValidUser($0) }) { return String(localized: "“\(bad)” isn't a valid user name.") }
@@ -52,6 +57,23 @@ public enum FourEyes {
             let e = JSONEncoder(); e.outputFormatting = [.sortedKeys]
             return String(decoding: (try? e.encode(self)) ?? Data(), as: UTF8.self)
         }
+    }
+
+    /// The command, or the tool and its path, as the approver sees it.
+    public static func describe(_ call: ToolCall) -> String {
+        if let c = call.input["command"]?.stringValue { return c }
+        let path = call.input["path"]?.stringValue
+        return path.map { "\(call.name) \($0)" } ?? call.name.replacingOccurrences(of: "__", with: " · ")
+    }
+
+    /// Stored per task: tool call id → who approved it.
+    public static func decodeApprovals(_ s: String) -> [String: [String]] {
+        (try? JSONDecoder().decode([String: [String]].self, from: Data(s.utf8))) ?? [:]
+    }
+
+    public static func encodeApprovals(_ a: [String: [String]]) -> String {
+        let e = JSONEncoder(); e.outputFormatting = [.sortedKeys]
+        return String(decoding: (try? e.encode(a)) ?? Data(), as: UTF8.self)
     }
 
     /// What the app knows about the server: the policy (nil: off), whether this account can use the store, who it is.
@@ -166,14 +188,18 @@ public enum FourEyes {
         public var created: Date
     }
 
-    /// Open requests of other people (newest first) — for approvers.
+    /// Open requests of other people (newest first) — for approvers. Lines `@@req <id> <owner> <mtime> <json>` and
+    /// `@@answered <id> <file owner> <named user>`.
     public static func pendingCommand(store: String = store) -> String {
         """
         S=\(store); \(statFn)
         for f in $S/r-*.json; do [ -f "$f" ] || continue
           id=$(basename "$f" .json); id=${id#r-}
-          ls $S/a-$id-*.json >/dev/null 2>&1 && continue
           echo "@@req $id $(st "$f") $(tr -d '\\n' < "$f")"
+        done
+        for f in $S/a-*.json; do [ -f "$f" ] || continue
+          n=$(basename "$f" .json); n=${n#a-}
+          echo "@@answered ${n%%-*} $(st "$f" | cut -d' ' -f1) ${n#*-}"
         done
         echo "@@now $(date +%s)"; echo "@@me $(id -un)"
         """
@@ -182,9 +208,13 @@ public enum FourEyes {
     public static func parsePending(_ out: String, policy: Policy) -> [Request] {
         var me = "", now = 0
         var list: [Request] = []
+        var answered = Set<String>()
         for line in out.split(separator: "\n").map(String.init) {
             let p = line.split(separator: " ", maxSplits: 4).map(String.init)
             switch p.first {
+            case "@@answered" where p.count > 3:
+                // Only a decision file its named approver really owns closes a request (a forged one doesn't hide it).
+                if p[2] == p[3], policy.approvers.contains(p[2]) { answered.insert(p[1]) }
             case "@@me": me = p.count > 1 ? p[1] : ""
             case "@@now": now = p.count > 1 ? Int(p[1]) ?? 0 : 0
             case "@@req" where p.count > 4:
@@ -195,7 +225,7 @@ public enum FourEyes {
             }
         }
         let fresh = TimeInterval(now - policy.minutes * 60)
-        return list.filter { $0.user != me && $0.created.timeIntervalSince1970 >= fresh }.sorted { $0.created > $1.created }
+        return list.filter { $0.user != me && !answered.contains($0.id) && $0.created.timeIntervalSince1970 >= fresh }.sorted { $0.created > $1.created }
     }
 
     /// Approves or denies someone else's request from this account. Prints `@@ok`, `@@own`, `@@gone` or `@@decided`.

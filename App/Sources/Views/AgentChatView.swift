@@ -114,6 +114,8 @@ struct AgentChatView: View {
             VStack(spacing: 0) {
                 if let approval = model.pendingApproval {
                     ApprovalBar(approval: approval)
+                } else if let waiting = model.waitingSecond {
+                    SecondApprovalBar(waiting: waiting) { model.cancelSecondApproval() }
                 } else if let plan = model.planOffer {
                     PlanBar(total: plan.steps.count, skipped: model.planSkipped.count) {
                         let kept = plan.steps.enumerated().filter { !model.planSkipped.contains($0.offset) }.map(\.element)
@@ -1412,5 +1414,30 @@ private struct QueuedCard: View {
         .overlay(RoundedRectangle(cornerRadius: Theme.corner, style: .continuous).stroke(Color.orange.opacity(0.5)))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("chat.queued")
+    }
+}
+
+/// A step the user allowed waits for someone else on the approver list (four-eyes).
+private struct SecondApprovalBar: View {
+    let waiting: ChatModel.WaitingSecond
+    let cancel: () -> Void
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                ProgressView()
+                Text(waiting.approvers.isEmpty ? String(localized: "Waiting for a second approval")
+                     : String(localized: "Waiting for \(waiting.approvers.joined(separator: ", ")) to approve"))
+                    .font(.subheadline.weight(.semibold))
+                Spacer()
+                Button("Cancel", action: cancel).font(.subheadline)
+            }
+            Text(waiting.command).font(Theme.monoSmall).foregroundStyle(.secondary).lineLimit(3)
+            Text("This server needs two people for this step. They see it on their device under the server's Four-eyes approvals.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
+        .padding(14)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .padding(.horizontal, 12).padding(.bottom, 6)
+        .accessibilityIdentifier("chat.secondApproval")
     }
 }

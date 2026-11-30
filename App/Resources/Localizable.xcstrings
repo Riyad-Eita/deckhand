@@ -42,6 +42,16 @@
       "localizations": {},
       "shouldTranslate": false
     },
+    "%@ (you)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (du)"
+          }
+        }
+      }
+    },
     "%@ CPU · %@": {
       "localizations": {
         "de": {
@@ -102,12 +112,42 @@
         }
       }
     },
+    "%@ approved": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hat freigegeben"
+          }
+        }
+      }
+    },
+    "%@ asked for a second approval": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hat um eine zweite Freigabe gebeten"
+          }
+        }
+      }
+    },
     "%@ bills this server to your account until you delete it.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ berechnet diesen Server deinem Konto, bis du ihn löschst."
+          }
+        }
+      }
+    },
+    "%@ denied": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hat abgelehnt"
           }
         }
       }
@@ -382,6 +422,16 @@
         }
       }
     },
+    "%@ is told you didn't approve it. The step doesn't run.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ erfährt, dass du ihn nicht freigegeben hast. Der Schritt läuft nicht."
+          }
+        }
+      }
+    },
     "%@ isn't installed for this user on the server. Install it under Server Tools, then run again.": {
       "localizations": {
         "de": {
@@ -408,6 +458,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ braucht HTTPS: richte zuerst eine Domain auf diesen Server. Caddy holt das Zertifikat."
+          }
+        }
+      }
+    },
+    "%@ needs your approval on %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ braucht deine Freigabe auf %2$@"
           }
         }
       }
@@ -488,6 +548,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ zeigt ins Leere"
+          }
+        }
+      }
+    },
+    "%@ ran the approved step": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hat den freigegebenen Schritt ausgeführt"
           }
         }
       }
@@ -3129,6 +3199,16 @@
         }
       }
     },
+    "Also commands containing… (one per line)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auch Befehle mit … (einer pro Zeile)"
+          }
+        }
+      }
+    },
     "Also install ClamAV (about 300 MB)": {
       "localizations": {
         "de": {
@@ -3325,6 +3405,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ein anderer Server (SFTP)"
+          }
+        }
+      }
+    },
+    "Another user name": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiterer Benutzername"
           }
         }
       }
@@ -3590,6 +3680,16 @@
         }
       }
     },
+    "Applies to steps Deckhand asks you about: the agent with your own key and Claude Code's permission prompts. Someone with sudo on the server could get around it — it guards against single taps and mistakes.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gilt für Schritte, zu denen Deckhand dich fragt: der Agent mit deinem eigenen Schlüssel und die Rückfragen von Claude Code. Wer sudo auf dem Server hat, könnte es umgehen – es schützt vor einzelnen Fingertipps und Fehlern."
+          }
+        }
+      }
+    },
     "Apply": {
       "localizations": {
         "de": {
@@ -3750,12 +3850,32 @@
         }
       }
     },
+    "Approve a step on %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einen Schritt auf %@ freigeben"
+          }
+        }
+      }
+    },
     "Approve with a comment": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Mit Kommentar freigeben"
+          }
+        }
+      }
+    },
+    "Approved by %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freigegeben von %@"
           }
         }
       }
@@ -3776,6 +3896,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Freigegeben."
+          }
+        }
+      }
+    },
+    "Approvers sign in with their own account on this server (People → Invite someone).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freigebende melden sich mit ihrem eigenen Konto auf diesem Server an (Personen → Jemanden einladen)."
           }
         }
       }
@@ -4993,6 +5123,16 @@
         }
       }
     },
+    "Can approve": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Darf freigeben"
+          }
+        }
+      }
+    },
     "Can be cleaned up": {
       "localizations": {
         "de": {
@@ -5259,6 +5399,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ändere den Plan: "
+          }
+        }
+      }
+    },
+    "Change the rules": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regeln ändern"
           }
         }
       }
@@ -5839,6 +5989,16 @@
           "stringUnit": {
             "state": "translated",
             "value": ".p8-Datei auswählen"
+          }
+        }
+      }
+    },
+    "Choose what needs a second approval.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle, was eine zweite Freigabe braucht."
           }
         }
       }
@@ -7710,6 +7870,16 @@
         }
       }
     },
+    "Creates the group %@ with everyone who may ask or approve, a shared folder for requests, and the rules. People added to the group sign in again to use it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legt die Gruppe %@ mit allen an, die anfragen oder freigeben dürfen, dazu einen gemeinsamen Ordner für Anfragen und die Regeln. Neu aufgenommene Personen melden sich danach neu an."
+          }
+        }
+      }
+    },
     "Creating %@ at %@": {
       "localizations": {
         "de": {
@@ -7857,6 +8027,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tageslimit"
+          }
+        }
+      }
+    },
+    "Dangerous commands": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gefährliche Befehle"
+          }
+        }
+      }
+    },
+    "Dangerous commands (deleting files, stopping the server, dropping data …)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gefährliche Befehle (Dateien löschen, Server stoppen, Daten verwerfen …)"
+          }
+        }
+      }
+    },
+    "Dangerous means what Deckhand already warns about: deleting files, wiping disks, dropping databases, shutting down. Add your own, e.g. docker compose down or a deploy script.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gefährlich ist, wovor Deckhand ohnehin warnt: Dateien löschen, Festplatten leeren, Datenbanken verwerfen, herunterfahren. Ergänze eigene, z. B. docker compose down oder ein Deploy-Skript."
           }
         }
       }
@@ -8481,6 +8681,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ablehnen"
+          }
+        }
+      }
+    },
+    "Deny this step?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diesen Schritt ablehnen?"
           }
         }
       }
@@ -11140,6 +11350,16 @@
         }
       }
     },
+    "Four-eyes approvals": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vier-Augen-Freigaben"
+          }
+        }
+      }
+    },
     "French": {
       "localizations": {
         "de": {
@@ -13480,6 +13700,16 @@
         }
       }
     },
+    "Keep each command pattern to one short line.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jedes Befehlsmuster bitte als eine kurze Zeile."
+          }
+        }
+      }
+    },
     "Keep running on the server": {
       "localizations": {
         "de": {
@@ -13950,6 +14180,16 @@
         }
       }
     },
+    "Let risky steps wait for a second person. When the agent wants to run one and you allow it, someone else on the approver list must approve it on their own device before it runs.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lass riskante Schritte auf eine zweite Person warten. Will der Agent einen ausführen und du erlaubst es, muss jemand anderes von der Freigabeliste ihn auf dem eigenen Gerät freigeben, bevor er läuft."
+          }
+        }
+      }
+    },
     "Let the agent write the change": {
       "localizations": {
         "de": {
@@ -14046,6 +14286,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Grenzen"
+          }
+        }
+      }
+    },
+    "Linux accounts on this server. A request is never approved by the person who made it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Linux-Konten auf diesem Server. Eine Anfrage gibt nie die Person frei, die sie gestellt hat."
           }
         }
       }
@@ -14660,6 +14910,16 @@
         }
       }
     },
+    "Matches “%@”": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passt auf „%@“"
+          }
+        }
+      }
+    },
     "Max": {
       "localizations": {
         "de": {
@@ -15230,6 +15490,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anmeldung nötig"
+          }
+        }
+      }
+    },
+    "Needs two people": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Braucht zwei Personen"
           }
         }
       }
@@ -15840,6 +16110,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keine App mit diesem Namen auf dem Mac."
+          }
+        }
+      }
+    },
+    "No approvals yet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Freigaben."
           }
         }
       }
@@ -16900,6 +17180,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nichts gefunden"
+          }
+        }
+      }
+    },
+    "Nothing is waiting for you.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts wartet auf dich."
           }
         }
       }
@@ -18450,6 +18740,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zeitpunkt wählen …"
+          }
+        }
+      }
+    },
+    "Pick at least one person who can approve.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle mindestens eine Person, die freigeben kann."
           }
         }
       }
@@ -20541,6 +20841,26 @@
         }
       }
     },
+    "Requests expire after": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anfragen laufen ab nach"
+          }
+        }
+      }
+    },
+    "Requests expire after 5 to 1440 minutes.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anfragen laufen nach 5 bis 1440 Minuten ab."
+          }
+        }
+      }
+    },
     "Resets %@": {
       "localizations": {
         "de": {
@@ -20848,6 +21168,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Risiken"
+          }
+        }
+      }
+    },
+    "Risky steps wait for a second person to approve them on their own device": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Riskante Schritte warten, bis eine zweite Person sie auf ihrem eigenen Gerät freigibt"
           }
         }
       }
@@ -24353,6 +24683,16 @@
         }
       }
     },
+    "Steps no longer wait for a second person. The log stays on the server.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schritte warten nicht mehr auf eine zweite Person. Das Protokoll bleibt auf dem Server."
+          }
+        }
+      }
+    },
     "Steps that can do damage": {
       "localizations": {
         "de": {
@@ -25494,6 +25834,16 @@
         }
       }
     },
+    "That request is gone.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Anfrage gibt es nicht mehr."
+          }
+        }
+      }
+    },
     "That server isn't in Deckhand anymore.": {
       "localizations": {
         "de": {
@@ -25790,6 +26140,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die App hat in kurzer Zeit viele Daten gespeichert."
+          }
+        }
+      }
+    },
+    "The approved step failed for %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der freigegebene Schritt ist bei %@ fehlgeschlagen"
           }
         }
       }
@@ -27254,6 +27614,16 @@
         }
       }
     },
+    "This account (%@) isn't part of four-eyes yet, so its risky steps are refused. Change the rules to add it, then sign in again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Konto (%@) gehört noch nicht zu den Vier-Augen-Freigaben, daher werden seine riskanten Schritte abgelehnt. Nimm es über die Regeln auf und melde dich neu an."
+          }
+        }
+      }
+    },
     "This alert is for a server that isn't in Deckhand anymore.": {
       "localizations": {
         "de": {
@@ -27740,6 +28110,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dieser Server braucht eine von Hand registrierte App; nimm stattdessen ein Token aus seinen Einstellungen."
+          }
+        }
+      }
+    },
+    "This server needs two people for this step. They see it on their device under the server's Four-eyes approvals.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Server braucht für diesen Schritt zwei Personen. Sie sehen ihn auf ihrem Gerät unter den Vier-Augen-Freigaben des Servers."
           }
         }
       }
@@ -28324,6 +28704,16 @@
         }
       }
     },
+    "Turn off four-eyes approvals": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vier-Augen-Freigaben ausschalten"
+          }
+        }
+      }
+    },
     "Turn off plan first": {
       "localizations": {
         "de": {
@@ -28420,6 +28810,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Änderungsverlauf einschalten"
+          }
+        }
+      }
+    },
+    "Turn on four-eyes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vier-Augen einschalten"
+          }
+        }
+      }
+    },
+    "Turn on four-eyes approvals": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vier-Augen-Freigaben einschalten"
           }
         }
       }
@@ -29475,12 +29885,32 @@
         }
       }
     },
+    "Waiting for %@ to approve": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartet auf die Freigabe von %@"
+          }
+        }
+      }
+    },
     "Waiting for SSH on %@": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Warte auf SSH unter %@"
+          }
+        }
+      }
+    },
+    "Waiting for a second approval": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartet auf eine zweite Freigabe"
           }
         }
       }
@@ -29551,6 +29981,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wartet auf dich"
+          }
+        }
+      }
+    },
+    "Waiting for your approval": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartet auf deine Freigabe"
           }
         }
       }
@@ -30119,6 +30559,16 @@
       "localizations": {},
       "shouldTranslate": false
     },
+    "Who can approve": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wer darf freigeben"
+          }
+        }
+      }
+    },
     "Who's committing": {
       "localizations": {
         "de": {
@@ -30495,6 +30945,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Xcode"
+          }
+        }
+      }
+    },
+    "You already answered that request.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast diese Anfrage schon beantwortet."
           }
         }
       }
@@ -32075,6 +32535,16 @@
     "–": {
       "localizations": {},
       "shouldTranslate": false
+    },
+    "“%@” isn't a valid user name.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ ist kein gültiger Benutzername."
+          }
+        }
+      }
     },
     "“.” and “..” can't be used as names.": {
       "localizations": {

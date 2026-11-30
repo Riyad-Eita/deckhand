@@ -3,6 +3,7 @@ import DeckhandSSH
 import Foundation
 import Observation
 import SwiftData
+import UIKit
 
 /// Drives one agent conversation: streams model output, shows tool calls, asks for approvals.
 @MainActor
@@ -49,6 +50,14 @@ final class ChatModel {
     var startAfter: Date?
     private(set) var usage = Usage()
     var pendingApproval: PendingApproval?
+    /// Four-eyes on this server, read when a run starts (nil: off).
+    private var fourEyes: FourEyes.Setup?
+    /// A step the user allowed that now waits for a second person's approval.
+    struct WaitingSecond: Equatable { let id: String; let command: String; let approvers: [String]; let since: Date }
+    private(set) var waitingSecond: WaitingSecond?
+    private var cancelSecond = false
+    /// Tool call id → four-eyes request id, to note on the server when the approved step ran.
+    private var fourEyesRequests: [String: String] = [:]
     /// The plan in the last reply that is waiting to be run, adjusted or dropped, and the steps the user unticked.
     var planHandled: UUID?
     var planSkipped: Set<Int> = []
@@ -174,6 +183,7 @@ final class ChatModel {
     /// the server, where the run waits for it (or refuses the step after a while without one).
     private func watchPermissionRequests(_ directory: String) async {
         var answered = Set<String>()
+        if let conn = try? await Connections.shared.connection(for: server) { _ = await loadFourEyes(conn) }
         while !Task.isCancelled {
             try? await Task.sleep(for: .seconds(2))
             guard pendingApproval == nil, let conn = try? await Connections.shared.connection(for: server),
@@ -182,12 +192,13 @@ final class ChatModel {
             let call = PermissionPrompt.call(for: request)
             TaskNotifier.shared.approvalNeeded(thread, command: call.input["command"]?.stringValue ?? call.name)
             LiveTasks.shared.update(thread, phase: .approval, step: LiveTasks.step(for: call), force: true)
-            let decision: ApprovalDecision = await withCheckedContinuation { continuation in
-                pendingApproval = PendingApproval(call: call, danger: DangerCheck.assess(call)) { [weak self] d in
+            var decision: ApprovalDecision = await withCheckedContinuation { continuation in
+                pendingApproval = PendingApproval(call: call, danger: DangerCheck.assess(call) ?? fourEyes?.policy?.reason(for: call)) { [weak self] d in
                     self?.pendingApproval = nil
                     continuation.resume(returning: d)
                 }
             }
+            if case .allow = decision { decision = await secondApproval(call) }
             answered.insert(request.id)
             if Task.isCancelled { break }
             LiveTasks.shared.update(thread, phase: .running, step: String(localized: "Working…"), force: true)
@@ -331,6 +342,8 @@ final class ChatModel {
                 let rules = HouseRules.decode((try? await shell.run(HouseRules.readCommand, timeout: .seconds(10)).stdout) ?? "")
                 HouseRulesStore.set(rules, for: server)
                 let ruleCheck = rules == nil ? nil : Self.ruleChecker(shell: shell, workingDirectory: thread.workingDirectory)
+                let fourEyesPolicy = await loadFourEyes(shell)?.policy
+                let fourEyesCheck: (@Sendable (ToolCall) -> String?)? = fourEyesPolicy.map { p in { @Sendable call in p.reason(for: call) } }
                 let agent = Agent(
                     provider: AppProviders.make(config),
                     shell: shell,
@@ -346,6 +359,7 @@ final class ChatModel {
                             + "\n" + Skills.promptSection(Skills.parseList((try? await shell.run(Skills.listCommand, timeout: .seconds(10)).stdout) ?? ""))),
                     redactSecrets: hideSecrets,
                     ruleCheck: ruleCheck,
+                    fourEyesCheck: fourEyesCheck,
                     approve: { [weak self] request in
                         await self?.requestApproval(request) ?? .deny(reason: nil)
                     })
@@ -386,7 +400,7 @@ final class ChatModel {
         toolStatus[request.call.id] = .waiting
         TaskNotifier.shared.approvalNeeded(thread, command: request.call.input["command"]?.stringValue ?? request.call.name)
         LiveTasks.shared.update(thread, phase: .approval, step: LiveTasks.step(for: request.call), force: true)
-        return await withCheckedContinuation { continuation in
+        let decision: ApprovalDecision = await withCheckedContinuation { continuation in
             pendingApproval = PendingApproval(call: request.call, danger: request.danger,
                                               rule: request.rule.map { HouseRulesStore.rules(for: server)?.title(for: $0) ?? $0.title }) { [weak self] decision in
                 self?.pendingApproval = nil
@@ -405,6 +419,74 @@ final class ChatModel {
             }
             #endif
         }
+        if case .allow = decision { return await secondApproval(request.call) }
+        return decision
+    }
+
+    // MARK: Four-eyes
+
+    private func loadFourEyes(_ shell: any RemoteShell) async -> FourEyes.Setup? {
+        let s = FourEyes.parseSetup((try? await shell.run(FourEyes.readCommand, timeout: .seconds(10)).stdout) ?? "")
+        fourEyes = s.policy == nil ? nil : s
+        return fourEyes
+    }
+
+    /// Stops waiting for the second approval (the step is not run).
+    func cancelSecondApproval() { cancelSecond = true }
+
+    /// After the user allowed `call`: when four-eyes applies on this server, someone else on the approver list must
+    /// approve it on their own device before it runs. Both approvals go into the task's action log.
+    private func secondApproval(_ call: ToolCall) async -> ApprovalDecision {
+        guard let setup = fourEyes, let policy = setup.policy, let reason = policy.reason(for: call) else { return .allow }
+        guard setup.member else {
+            return .deny(reason: "This server needs a second person to approve this step, and this account can't ask for one. The server's owner can add it under the server's Four-eyes approvals.")
+        }
+        guard let shell = try? await Connections.shared.connection(for: server) else {
+            return .deny(reason: "Couldn't reach the server to ask for a second approval.")
+        }
+        let id = FourEyes.makeID(), command = FourEyes.describe(call), device = UIDevice.current.name
+        guard let ask = FourEyes.requestCommand(id: id, command: command, reason: reason, device: device, where: thread.workingDirectory),
+              (try? await shell.run(ask, timeout: .seconds(15)).stdout)?.contains("@@requested") == true else {
+            return .deny(reason: "Couldn't ask for a second approval on the server.")
+        }
+        cancelSecond = false
+        waitingSecond = WaitingSecond(id: id, command: command, approvers: policy.approvers.filter { $0 != setup.me }, since: Date())
+        toolStatus[call.id] = .waiting
+        LiveTasks.shared.update(thread, phase: .approval, step: String(localized: "Waiting for a second approval"), force: true)
+        defer {
+            waitingSecond = nil
+            LiveTasks.shared.update(thread, phase: .running, step: String(localized: "Working…"), force: true)
+        }
+        while !Task.isCancelled && !cancelSecond {
+            try? await Task.sleep(for: .seconds(3))
+            guard !cancelSecond, let check = FourEyes.checkCommand(id: id),
+                  let out = try? await shell.run(check, timeout: .seconds(10)).stdout else { continue }
+            switch FourEyes.decision(out, policy: policy) {
+            case .waiting: continue
+            case .approved(let by, let theirDevice):
+                var all = FourEyes.decodeApprovals(thread.fourEyesApprovals)
+                all[call.id] = ["\(setup.me) · \(device)", theirDevice.isEmpty ? by : "\(by) · \(theirDevice)"]
+                thread.fourEyesApprovals = FourEyes.encodeApprovals(all)
+                fourEyesRequests[call.id] = id
+                persist()
+                return .allow
+            case .denied(let by, let note):
+                return .deny(reason: "\(by) didn't approve this step." + (note.map { " \($0)" } ?? ""))
+            case .expired: return .deny(reason: "Nobody approved this step in time.")
+            case .invalid: return .deny(reason: "The approval request is gone from the server.")
+            }
+        }
+        return .deny(reason: "Stopped by the user.")
+    }
+
+    /// Notes on the server that an approved step ran.
+    private func noteRan(_ message: Message) {
+        for b in message.blocks {
+            guard case .toolResult(let r) = b, let id = fourEyesRequests.removeValue(forKey: r.toolUseID),
+                  let cmd = FourEyes.ranCommand(id: id, ok: !r.isError) else { continue }
+            let server = server
+            Task { _ = try? await Connections.shared.connection(for: server).run(cmd, timeout: .seconds(10)) }
+        }
     }
 
     private func handle(_ event: AgentEvent) {
@@ -418,6 +500,7 @@ final class ChatModel {
             if let i = liveTools.firstIndex(where: { $0.id == id }) { liveTools[i].input += fragment }
         case .message(let message):
             a2ui.take(message)   // views in a session's reply or an MCP tool's result
+            if !fourEyesRequests.isEmpty { noteRan(message) }
             messages.append(message)
             clearLive()
             persist()

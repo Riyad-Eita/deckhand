@@ -46,12 +46,16 @@ struct FourEyesTests {
         @@req aaaaaaaaaaaa me 2100 {"command":"rm -rf x","device":"iPhone","folder":"~","reason":"r"}
         @@req bbbbbbbbbbbb ben 100 {"command":"old","device":"","folder":"~","reason":"r"}
         @@req ../../etc/x ben 2100 {"command":"x"}
+        @@req cccccccccccc ben 2200 {"command":"answered","device":"","folder":"~","reason":"r"}
+        @@req dddddddddddd ben 2200 {"command":"forged answer","device":"","folder":"~","reason":"r"}
+        @@answered cccccccccccc anna anna
+        @@answered dddddddddddd ben anna
         @@now 2900
         @@me me
         """
         let list = FourEyes.parsePending(out, policy: policy)
-        #expect(list.map(\.id) == ["0123456789ab"], "own, expired and bad ids are left out")
-        #expect(list[0].user == "anna" && list[0].command == "systemctl stop nginx" && list[0].device == "Pixel 9")
+        #expect(list.map(\.id) == ["dddddddddddd", "0123456789ab"], "own, expired, answered and bad ids are left out; a forged answer doesn't hide one")
+        #expect(list[1].user == "anna" && list[1].command == "systemctl stop nginx" && list[1].device == "Pixel 9")
 
         let log = FourEyes.parseLog("""
         @@log me {"at":1000,"command":"systemctl stop nginx","device":"iPhone","event":"requested","id":"0123456789ab"}
@@ -90,5 +94,40 @@ struct FourEyesTests {
         #expect(log.first { $0.event == "requested" }?.command == "rm -rf '/srv/old'")
         #expect(FourEyes.requestCommand(id: "../x", command: "", reason: "", device: "", where: "") == nil)
         #expect(try await sh(FourEyes.requestCommand(id: FourEyes.makeID(), command: "x", reason: "", device: "", where: "~", store: store + "/missing")).contains("@@nostore"))
+    }
+}
+
+@Suite struct FourEyesAgentTests {
+    /// A command matching a four-eyes pattern asks even in full auto, with the reason shown as the warning.
+    @Test func patternAsksEvenInFullAuto() async throws {
+        let call = ToolCall(id: "t1", name: "run_command", input: ["command": "docker compose down"])
+        let provider = ScriptedProvider([
+            [.completed(Message(role: .assistant, blocks: [.toolUse(call)]), .toolUse, Usage())],
+            [.completed(Message(role: .assistant, blocks: [.text("ok")]), .endTurn, Usage())],
+        ])
+        let policy = FourEyes.Policy(dangerous: false, patterns: ["compose down"], approvers: ["anna"])
+        let asked = Locked<ApprovalRequest?>(nil)
+        let agent = Agent(
+            provider: provider, shell: LocalShell(), tools: ServerTools.all(workingDirectory: "/tmp"),
+            policy: .auto, system: "s", fourEyesCheck: { policy.reason(for: $0) },
+            approve: { req in asked.set(req); return .deny(reason: "anna didn't approve this step.") })
+        var results: [ToolResult] = []
+        for try await e in agent.run(history: [], userMessage: .user("x")) {
+            if case .toolFinished(_, let r) = e { results.append(r) }
+        }
+        #expect(asked.value?.danger?.contains("compose down") == true)
+        #expect(results.first?.isError == true && results.first?.content.contains("anna didn't approve") == true)
+    }
+
+    @Test func approvalsInTheActionLog() {
+        let call = ToolCall(id: "t1", name: "run_command", input: ["command": "rm -rf /srv/old"])
+        let messages = [Message(role: .assistant, blocks: [.toolUse(call)]),
+                        Message(role: .user, blocks: [.toolResult(ToolResult(toolUseID: "t1", content: "", isError: false))])]
+        let approvals = FourEyes.decodeApprovals(FourEyes.encodeApprovals(["t1": ["me · iPhone", "anna · Pixel 9"]]))
+        let entries = ActionLog.entries(messages, approvals: approvals)
+        #expect(entries.first?.approvals == ["me · iPhone", "anna · Pixel 9"])
+        #expect(ActionLog.markdown(title: "t", server: "s", folder: "~", engine: "e", entries: entries).contains("Approved by: me · iPhone, anna · Pixel 9"))
+        #expect(ActionLog.entries(messages).first?.approvals == [])
+        #expect(FourEyes.describe(ToolCall(id: "x", name: "write_file", input: ["path": "/etc/ssh/sshd_config"])) == "write_file /etc/ssh/sshd_config")
     }
 }
