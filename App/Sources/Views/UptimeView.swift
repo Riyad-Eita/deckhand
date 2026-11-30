@@ -49,6 +49,14 @@ struct UptimeView: View {
                     } footer: {
                         Text("Checked by your server via cron. Response times of the last 24 hours.")
                     }
+                    Section {
+                        NavigationLink { StatusPageView(server: server, checks: status.checks) } label: {
+                            Label("Status page", systemImage: "dot.radiowaves.left.and.right")
+                        }
+                        .accessibilityIdentifier("uptime.statusPage")
+                    } footer: {
+                        Text("A public page from these checks, hosted by your server, with updates you post.")
+                    }
                 }
             } else {
                 HStack { Spacer(); ProgressView(); Spacer() }.listRowBackground(Color.clear)
