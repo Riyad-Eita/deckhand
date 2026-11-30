@@ -368,6 +368,16 @@
         }
       }
     },
+    "%@ of binary data": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ Binärdaten"
+          }
+        }
+      }
+    },
     "%@ on %@": {
       "localizations": {
         "de": {
@@ -1673,6 +1683,16 @@
         }
       }
     },
+    "A temporary URL on this server: see requests live, replay them": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine vorübergehende URL auf diesem Server: Anfragen live sehen und wiederholen"
+          }
+        }
+      }
+    },
     "A tmux session that keeps running on the server.": {
       "localizations": {
         "de": {
@@ -2906,6 +2926,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Beantwortet"
+          }
+        }
+      }
+    },
+    "Answered with HTTP %lld.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antwort: HTTP %lld."
           }
         }
       }
@@ -6135,6 +6165,16 @@
         }
       }
     },
+    "Copy URL": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "URL kopieren"
+          }
+        }
+      }
+    },
     "Copy as curl": {
       "localizations": {
         "de": {
@@ -7208,6 +7248,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deckhand öffnet den neuen Port neben dem alten, meldet sich darüber an und schließt erst dann den alten. Geht etwas schief, stellt der Server nach 5 Minuten von selbst zurück."
+          }
+        }
+      }
+    },
+    "Deckhand starts a small receiver on this server (python3, no root). Point GitHub, Stripe or any service at the URL and watch what arrives.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deckhand startet einen kleinen Empfänger auf diesem Server (python3, ohne Root). Richte GitHub, Stripe oder einen anderen Dienst auf die URL und sieh, was ankommt."
           }
         }
       }
@@ -8504,6 +8554,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "E-Mail"
+          }
+        }
+      }
+    },
+    "Empty": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer"
           }
         }
       }
@@ -13994,6 +14054,16 @@
         }
       }
     },
+    "No answer: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Antwort: %@"
+          }
+        }
+      }
+    },
     "No app servers named: the database is then only reachable on the server itself and through SSH.": {
       "localizations": {
         "de": {
@@ -15454,6 +15524,16 @@
         }
       }
     },
+    "Only this secret path answers; everything else gets 404. It stops by itself after an hour. If a firewall is on, allow port %@ (Security → Firewall).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur dieser geheime Pfad antwortet, alles andere bekommt 404. Er stoppt nach einer Stunde von selbst. Ist eine Firewall an, erlaube Port %@ (Sicherheit → Firewall)."
+          }
+        }
+      }
+    },
     "Only this server itself.": {
       "localizations": {
         "de": {
@@ -16164,6 +16244,16 @@
         }
       }
     },
+    "Path": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pfad"
+          }
+        }
+      }
+    },
     "Pattern, e.g. session:*": {
       "localizations": {
         "de": {
@@ -16450,6 +16540,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Port"
+          }
+        }
+      }
+    },
+    "Port %@ is already in use on this server. Pick another one.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Port %@ ist auf diesem Server schon belegt. Wähle einen anderen."
           }
         }
       }
@@ -17320,6 +17420,16 @@
         }
       }
     },
+    "Received": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empfangen"
+          }
+        }
+      }
+    },
     "Recent": {
       "localizations": {
         "de": {
@@ -17916,6 +18026,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Passphrase wiederholen"
+          }
+        }
+      }
+    },
+    "Replay": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiederholen"
+          }
+        }
+      }
+    },
+    "Replay on this server": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf diesem Server wiederholen"
           }
         }
       }
@@ -19731,12 +19861,32 @@
         }
       }
     },
+    "Send webhooks to": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Webhooks senden an"
+          }
+        }
+      }
+    },
     "Send your key to %@?": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Deinen Schlüssel an %@ senden?"
+          }
+        }
+      }
+    },
+    "Sends the same method, headers and body to a service on this server, e.g. the app you are building.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schickt dieselbe Methode, Header und denselben Body an einen Dienst auf diesem Server, etwa die App, an der du baust."
           }
         }
       }
@@ -21108,6 +21258,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aufgabe starten mit"
+          }
+        }
+      }
+    },
+    "Start a webhook URL": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Webhook-URL starten"
           }
         }
       }
@@ -23141,6 +23301,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Der Pull Request konnte nicht geladen werden."
+          }
+        }
+      }
+    },
+    "The receiver didn't start (it needs python3).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Empfänger ist nicht gestartet (er braucht python3)."
           }
         }
       }
@@ -25776,6 +25946,16 @@
         }
       }
     },
+    "Waiting for the first request…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warte auf die erste Anfrage …"
+          }
+        }
+      }
+    },
     "Waiting for the sign-in…": {
       "localizations": {
         "de": {
@@ -25972,6 +26152,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vorlage für Webserver, Datenbank oder Homelab, vorher angezeigt"
+          }
+        }
+      }
+    },
+    "Webhook inspector": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Webhook-Inspektor"
           }
         }
       }

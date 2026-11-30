@@ -21,6 +21,7 @@ struct ServerDashboardView: View {
     @State private var seedDNS = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "dns"
     @State private var seedPrivateSSH = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "privateSSH"
     @State private var seedInbox = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "githubInbox"
+    @State private var seedWebhooks = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "webhooks"
     @State private var seedConflict = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "conflict"
     @State private var seedSessions = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "sessions"
     @State private var seedSkills = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "skills"
@@ -215,6 +216,14 @@ struct ServerDashboardView: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("dashboard.githubInbox")
+                        Divider().padding(.leading, 58)
+                        NavigationLink {
+                            WebhookInspectorView(server: server)
+                        } label: {
+                            ManageRow(title: "Webhook inspector", subtitle: "A temporary URL on this server: see requests live, replay them", symbol: "antenna.radiowaves.left.and.right")
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("dashboard.webhooks")
                         Divider().padding(.leading, 58)
                         NavigationLink {
                             ActionsView(server: server)
@@ -488,6 +497,7 @@ struct ServerDashboardView: View {
         .navigationDestination(isPresented: $seedDNS) { DNSView(server: server) }
         .navigationDestination(isPresented: $seedPrivateSSH) { PrivateSSHView(server: server) }
         .navigationDestination(isPresented: $seedInbox) { GitHubInboxView(server: server) }
+        .navigationDestination(isPresented: $seedWebhooks) { WebhookInspectorView(server: server) }
         .navigationDestination(isPresented: $seedConflict) { MergeConflictView(server: server, repo: "~/web", path: "src/config.swift") {} }
         .navigationDestination(isPresented: $seedSkills) { SkillsView(server: server) }
         .navigationDestination(isPresented: $seedPRs) { PullRequestsView(server: server) }
