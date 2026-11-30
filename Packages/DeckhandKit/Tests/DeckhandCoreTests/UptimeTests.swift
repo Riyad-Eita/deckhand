@@ -33,7 +33,7 @@ import Testing
         try FileManager.default.createDirectory(atPath: home + "/site", withIntermediateDirectories: true)
         try "hello world".write(toFile: home + "/site/index.html", atomically: true, encoding: .utf8)
         try Uptime.runner.write(toFile: d + "/run.sh", atomically: true, encoding: .utf8)
-        let web = Int.random(in: 42000...45000), hook = web + 1
+        let web = freePort(), hook = freePort()
         // A fake ntfy: records POST bodies.
         let fake = """
         import http.server, sys
@@ -68,7 +68,7 @@ import Testing
         try FileManager.default.createDirectory(atPath: home + "/site", withIntermediateDirectories: true)
         try "broken".write(toFile: home + "/site/index.html", atomically: true, encoding: .utf8)
         try Uptime.runner.write(toFile: d + "/run.sh", atomically: true, encoding: .utf8)
-        let web = Int.random(in: 45001...47000), hook = web + 1
+        let web = freePort(), hook = freePort()
         let fake = """
         import http.server, sys
         class H(http.server.BaseHTTPRequestHandler):
