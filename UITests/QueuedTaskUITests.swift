@@ -8,7 +8,7 @@ final class QueuedTaskUITests: XCTestCase {
         let base = [
             "DECKHAND_SEED_SKIPAUTH": "1", "DECKHAND_SEED_TRUST": "1", "DECKHAND_SEED_NOCARD": "1",
             "DECKHAND_SEED_HOST": "server.invalid", "DECKHAND_SEED_USER": "deploy", "DECKHAND_SEED_PASSWORD": "stand-in",
-            "DECKHAND_SEED_NAME": "web-1", "DECKHAND_SEED_APIKEY": "sk-test-placeholder",
+            "DECKHAND_SEED_NAME": "web-1", "DECKHAND_SEED_APIKEY": "test-placeholder-key",
         ]
         app.launchEnvironment = base.merging(["DECKHAND_RESET": "1", "DECKHAND_SEED_EMPTYTASK": "1", "DECKHAND_SEED_OFFLINE": "1"]) { $1 }
         app.launch()
