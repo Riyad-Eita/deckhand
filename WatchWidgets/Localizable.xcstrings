@@ -1,0 +1,59 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%lld running": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld laufen"
+          }
+        }
+      }
+    },
+    "%lld waiting for you": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld warten auf dich"
+          }
+        }
+      }
+    },
+    "%lld waiting · %lld running": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld warten · %2$lld laufen"
+          }
+        }
+      }
+    },
+    "Deckhand": {
+      "shouldTranslate": false
+    },
+    "No tasks running": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Aufgabe läuft"
+          }
+        }
+      }
+    },
+    "Running tasks and approvals waiting for you.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laufende Aufgaben und Freigaben, die auf dich warten."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

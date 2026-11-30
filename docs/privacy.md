@@ -10,6 +10,8 @@ Deckhand does not collect any data. There is no Deckhand account, no Deckhand se
 - If you show a server in the Files app, its login is also kept in a Keychain area shared only with Deckhand's own
   Files app extension, on this device only. Turning the server off there removes it.
 - Tasks and conversations are stored on your device.
+- If you install Deckhand on your Apple Watch, running tasks (title, server name and the current step or command
+  waiting for approval) are sent from your iPhone to your paired watch, nowhere else.
 - Voice input (optional) runs entirely on your device with an OpenAI Whisper model you choose to download.
   Audio never leaves your iPhone.
 
