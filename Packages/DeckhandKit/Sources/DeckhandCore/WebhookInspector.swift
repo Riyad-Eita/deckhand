@@ -60,11 +60,11 @@ public enum WebhookInspector {
         printf %s '\(b64)' | base64 -d > $D/inspector.py
         : > $D/\(token).jsonl; rm -f $D/\(token).jsonl.ready
         T=$(command -v timeout >/dev/null 2>&1 && echo "timeout 3600" || echo "")
-        nohup $T python3 $D/inspector.py \(port) \(token) $D/\(token).jsonl >/dev/null 2>&1 </dev/null &
+        nohup $T python3 $D/inspector.py \(port) \(token) $D/\(token).jsonl >/dev/null 2>$D/\(token).err </dev/null &
         P=$!; echo $P > $D/\(token).pid
         # The program writes .ready once it listens (a file check is cheap; starting python per probe is not).
-        for i in $(seq 1 100); do [ -e $D/\(token).jsonl.ready ] && { echo @@started; exit 0; }; kill -0 $P 2>/dev/null || break; sleep 0.2; done
-        echo @@failed
+        for i in $(seq 1 150); do [ -e $D/\(token).jsonl.ready ] && { echo @@started; exit 0; }; kill -0 $P 2>/dev/null || break; sleep 0.2; done
+        echo @@failed; tail -c 600 $D/\(token).err 2>/dev/null
         """
     }
 
@@ -80,7 +80,7 @@ public enum WebhookInspector {
 
     public static func stopCommand(token: String) -> String? {
         guard valid(token: token) else { return nil }
-        return "D=\(dir); P=$(cat $D/\(token).pid 2>/dev/null); [ -n \"$P\" ] && kill \"$P\" 2>/dev/null; pkill -f \"inspector.py [0-9]* \(token)\" 2>/dev/null; rm -f $D/\(token).pid $D/\(token).jsonl $D/\(token).jsonl.ready; echo @@stopped"
+        return "D=\(dir); P=$(cat $D/\(token).pid 2>/dev/null); [ -n \"$P\" ] && kill \"$P\" 2>/dev/null; pkill -f \"inspector.py [0-9]* \(token)\" 2>/dev/null; rm -f $D/\(token).pid $D/\(token).jsonl $D/\(token).jsonl.ready $D/\(token).err; echo @@stopped"
     }
 
     public struct Read: Sendable { public var running: Bool; public var requests: [Request] }
