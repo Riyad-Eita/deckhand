@@ -23,7 +23,15 @@ final class AgentStatus {
     }
 
     /// nil while the server hasn't been asked yet.
-    func isSignedIn(_ cli: ServerCLI, on server: Server) -> Bool? { signedIn[server.id].map { $0.contains(cli) } }
+    func isSignedIn(_ cli: ServerCLI, on server: Server) -> Bool? {
+        #if DEBUG
+        // DECKHAND_SEED_SIGNEDIN="claudeCode,gemini": these CLIs count as signed in on every server (screenshots, UI tests).
+        if let seeded = ProcessInfo.processInfo.environment["DECKHAND_SEED_SIGNEDIN"] {
+            return seeded.split(separator: ",").contains { $0 == cli.rawValue }
+        }
+        #endif
+        return signedIn[server.id].map { $0.contains(cli) }
+    }
 
     func clis(for server: Server) -> [ServerCLI] { ServerCLI.allCases.filter { signedIn[server.id]?.contains($0) == true } }
     /// Whether any of these servers has a signed-in CLI (servers deleted since don't count).

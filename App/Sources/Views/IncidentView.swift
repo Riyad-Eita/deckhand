@@ -52,7 +52,7 @@ struct IncidentView: View {
                     Text("On the server right now")
                 }
                 Section {
-                    ForEach([Engine.claudeCode, .codex, .ownKey]) { engine in
+                    ForEach(engines) { engine in
                         Button { start(engine) } label: { EngineRow(engine: engine, ready: isReady(engine)) }
                             .buttonStyle(.plain)
                             .disabled(evidence == nil)
@@ -74,6 +74,11 @@ struct IncidentView: View {
         .appSheet(isPresented: $showingSettings) { SettingsView() }
         .task { await load() }
         .task { await AgentStatus.shared.refresh(server) }
+    }
+
+    /// Gemini CLI shows once it is signed in on this server (set up in Server Tools).
+    private var engines: [Engine] {
+        [.claudeCode, .codex] + (AgentStatus.shared.isSignedIn(.gemini, on: server) == true ? [.gemini] : []) + [.ownKey]
     }
 
     private func isReady(_ engine: Engine) -> Bool {

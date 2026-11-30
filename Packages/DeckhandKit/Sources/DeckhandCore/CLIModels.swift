@@ -60,6 +60,14 @@ public enum CLIModels {
     ]
     public static let claudeEfforts = ["low", "medium", "high", "xhigh", "max"]
 
+    /// Gemini CLI's model aliases (`gemini --help`): auto picks per request.
+    public static let gemini: [CLIModel] = [
+        CLIModel(id: "auto", name: "Auto", efforts: []),
+        CLIModel(id: "pro", name: "Pro", efforts: []),
+        CLIModel(id: "flash", name: "Flash", efforts: []),
+        CLIModel(id: "flash-lite", name: "Flash-Lite", efforts: []),
+    ]
+
     /// The flags for one CLI.
     public static func flags(_ cli: ServerCLI, _ options: CLIOptions) -> String {
         var out = ""
@@ -73,6 +81,9 @@ public enum CLIModels {
             if let e = options.effort { out += " --effort \(ShellQuote.quote(e))" }
             if let b = options.maxBudgetUSD { out += " --max-budget-usd \(String(format: "%.2f", locale: Locale(identifier: "en_US_POSIX"), b))" }
             if let i = options.instructions { out += " --append-system-prompt \(ShellQuote.quote(i))" }
+        case .gemini:
+            // No effort setting; instructions go into the prompt (see ServerCLIRun).
+            if let m = options.model { out += " -m \(ShellQuote.quote(m))" }
         }
         return out
     }
