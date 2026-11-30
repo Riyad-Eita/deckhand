@@ -189,6 +189,12 @@ struct ServerEditorView: View {
     @ViewBuilder private var keySection: some View {
         if let publicKey {
             VStack(alignment: .leading, spacing: 8) {
+                if DeviceKeys.isSecureEnclave(privateKey) {
+                    Label("Made in the Secure Enclave: this key can't leave this \(Device.name), not even in a backup. Your other devices make their own.",
+                          systemImage: "lock.shield")
+                        .font(.caption).foregroundStyle(.secondary)
+                        .accessibilityIdentifier("editor.secureEnclave")
+                }
                 Text("Add this public key to the server once:").font(.subheadline)
                 Text(installCommand(publicKey))
                     .font(Theme.monoSmall)
@@ -257,7 +263,7 @@ struct ServerEditorView: View {
     }
 
     private func generateKey() {
-        let pair = SSHKeys.generateEd25519(comment: "deckhand@\(UIDevice.current.name.replacingOccurrences(of: " ", with: "-"))")
+        let pair = DeviceKeys.generate(comment: "deckhand@\(UIDevice.current.name.replacingOccurrences(of: " ", with: "-"))")
         privateKey = pair.privateKey
         publicKey = pair.publicKey
     }
@@ -292,7 +298,7 @@ struct ServerEditorView: View {
     /// Creates a key, adds it to authorized_keys, proves a key login works, then drops the password.
     private func installKey(on target: Server, using conn: SSHConnection) async throws {
         let device = UIDevice.current.name.replacingOccurrences(of: " ", with: "-")
-        let pair = SSHKeys.generateEd25519(comment: "deckhand@\(device)")
+        let pair = DeviceKeys.generate(comment: "deckhand@\(device)")
         let r = try await conn.run(KeyInstall.command(publicKey: pair.publicKey), timeout: .seconds(20))
         guard KeyInstall.succeeded(r) else {
             throw ToolError.failed("Could not add the key on the server: \(r.stderr.isEmpty ? "exit \(r.exitCode)" : r.stderr)")

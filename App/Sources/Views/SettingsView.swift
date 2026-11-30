@@ -157,6 +157,11 @@ struct SettingsView: View {
                             .disabled(KeyProtection.shared.enabled)
                             .accessibilityIdentifier("settings.syncKeys")
                     }
+                    if DeviceKeys.secureEnclaveAvailable {
+                        Toggle("New keys in the Secure Enclave", isOn: $settings.secureEnclaveKeys)
+                            .disabled(settings.syncServers && settings.syncKeys)
+                            .accessibilityIdentifier("settings.secureEnclave")
+                    }
                 } header: {
                     Text("Your devices")
                 } footer: {
@@ -165,7 +170,12 @@ struct SettingsView: View {
                     } else if settings.syncServers && settings.syncKeys {
                         Text("Passwords and keys travel end-to-end encrypted through iCloud Keychain; Apple can't read them. API keys for models stay on this device.")
                     } else {
-                        Text("Your server list on your iPhone, iPad and Mac — names, addresses and users only. Passwords and keys stay on each device; a server that arrives from another device asks you to sign in once.")
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text("Your server list on your iPhone, iPad and Mac — names, addresses and users only. Passwords and keys stay on each device; a server that arrives from another device asks you to sign in once.")
+                            if DeviceKeys.secureEnclaveAvailable && settings.secureEnclaveKeys {
+                                Text("New keys are made in the Secure Enclave: they can't be copied off this \(Device.name), not even from a backup.")
+                            }
+                        }
                     }
                 }
 

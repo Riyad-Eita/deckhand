@@ -201,7 +201,7 @@ struct ProvisionView: View {
         steps = plan
 
         // 1. Admin user — the password reaches the server over stdin only.
-        let pair = SSHKeys.generateEd25519(comment: "deckhand@\(UIDevice.current.name.replacingOccurrences(of: " ", with: "-"))")
+        let pair = DeviceKeys.generate(comment: "deckhand@\(UIDevice.current.name.replacingOccurrences(of: " ", with: "-"))")
         set("user", .running)
         guard await root.run(Provisioning.createAdminScript(username: user, publicKey: pair.publicKey), on: server, input: [sudoPassword]) else {
             set("user", .failed, note: root.lines.last); skipRest(); return

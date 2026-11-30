@@ -304,7 +304,7 @@ struct CloudCreateView: View {
     private func create() async {
         error = nil
         let device = UIDevice.current.name.replacingOccurrences(of: " ", with: "-")
-        let login = SSHKeys.generateEd25519(comment: "deckhand@\(device)")
+        let login = DeviceKeys.generate(comment: "deckhand@\(device)")
         let host = SSHKeys.generateEd25519(comment: "host")
         let spec = CloudNewServer(name: name, region: region, plan: plan, loginPublicKey: login.publicKey,
                                   hostPrivateKey: host.privateKey, hostPublicKey: host.publicKey)

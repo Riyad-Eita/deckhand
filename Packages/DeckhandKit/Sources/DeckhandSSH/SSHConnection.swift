@@ -7,7 +7,8 @@ import NIOSSH
 
 public enum SSHCredential: Sendable, Hashable {
     case password(String)
-    /// OpenSSH private key (`-----BEGIN OPENSSH PRIVATE KEY-----`), RSA or Ed25519.
+    /// OpenSSH private key (`-----BEGIN OPENSSH PRIVATE KEY-----`), RSA or Ed25519 — or a Secure Enclave handle
+    /// (`SecureEnclaveKeys.prefix`).
     case privateKey(String, passphrase: String?)
 }
 
@@ -108,6 +109,9 @@ public enum SSHKeys {
 
     /// Public key line for a stored private key, if it can be derived.
     public static func publicKeyLine(privateKey: String, comment: String) -> String? {
+        if SecureEnclaveKeys.isSecureEnclave(privateKey) {
+            return (try? SecureEnclaveKeys.key(privateKey)).map { SecureEnclaveKeys.publicKeyLine(for: $0, comment: comment) }
+        }
         if let key = try? Curve25519.Signing.PrivateKey(sshEd25519: privateKey) {
             return publicKeyLine(for: key, comment: comment)
         }
@@ -126,6 +130,8 @@ public enum SSHKeys {
         switch credential {
         case .password(let p):
             return .passwordBased(username: username, password: p)
+        case .privateKey(let text, _) where SecureEnclaveKeys.isSecureEnclave(text):
+            return try SecureEnclaveKeys.authenticationMethod(username: username, stored: text)
         case .privateKey(let text, let passphrase):
             let pass = passphrase.flatMap { $0.isEmpty ? nil : Data($0.utf8) }
             let type = try? SSHKeyDetection.detectPrivateKeyType(from: text)
