@@ -13864,6 +13864,16 @@
         }
       }
     },
+    "Made in the Secure Enclave: this key can't leave this %@, not even in a backup. Your other devices make their own.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Secure Enclave erzeugt: Dieser Schlüssel kann dieses %@ nicht verlassen, auch nicht in einem Backup. Deine anderen Geräte erzeugen ihre eigenen."
+          }
+        }
+      }
+    },
     "Make Today's Report Now": {
       "localizations": {
         "de": {
@@ -14764,6 +14774,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Neuer Schlüssel für %1$@. Sein Fingerabdruck ist\n%2$@\n\nVertrau ihm nur, wenn er mit dem des Servers übereinstimmt (auf dem Server: ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub)."
+          }
+        }
+      }
+    },
+    "New keys are made in the Secure Enclave: they can't be copied off this %@, not even from a backup.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Schlüssel entstehen im Secure Enclave: Sie lassen sich nicht von diesem %@ kopieren, auch nicht aus einem Backup."
+          }
+        }
+      }
+    },
+    "New keys in the Secure Enclave": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Schlüssel im Secure Enclave"
           }
         }
       }
@@ -29559,6 +29589,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zonen"
+          }
+        }
+      }
+    },
+    "a Secure Enclave key from another device — make a new key here": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ein Secure-Enclave-Schlüssel von einem anderen Gerät – erzeuge hier einen neuen Schlüssel"
           }
         }
       }

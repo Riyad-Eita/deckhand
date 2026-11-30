@@ -26,6 +26,8 @@ final class AppSettings {
     var syncServers: Bool { didSet { defaults.set(syncServers, forKey: "sync.servers"); ServerSyncService.shared.settingChanged() } }
     /// Also server passwords and keys, through iCloud Keychain (end-to-end encrypted); not with Face ID protection.
     var syncKeys: Bool { didSet { defaults.set(syncKeys, forKey: "sync.keys"); ServerSyncService.shared.keySettingChanged() } }
+    /// New login keys are made in the Secure Enclave (when the device has one and keys don't sync).
+    var secureEnclaveKeys: Bool { didSet { defaults.set(secureEnclaveKeys, forKey: "keys.secureEnclave") } }
     /// Terminal color scheme (`TerminalTheme.id`) and font size, changed by pinching.
     var terminalTheme: String { didSet { defaults.set(terminalTheme, forKey: "terminal.theme") } }
     var terminalFontSize: Double { didSet { defaults.set(terminalFontSize, forKey: "terminal.fontSize") } }
@@ -120,6 +122,7 @@ final class AppSettings {
         keepTerminalSessions = defaults.object(forKey: "terminal.keep") as? Bool ?? true
         syncServers = defaults.bool(forKey: "sync.servers")
         syncKeys = defaults.bool(forKey: "sync.keys")
+        secureEnclaveKeys = defaults.object(forKey: "keys.secureEnclave") as? Bool ?? true
         terminalTheme = defaults.string(forKey: "terminal.theme") ?? TerminalTheme.default.id
         terminalFontSize = defaults.object(forKey: "terminal.fontSize") as? Double ?? TerminalFont.default
         ntfyTopicURL = defaults.string(forKey: "notify.ntfy") ?? ""

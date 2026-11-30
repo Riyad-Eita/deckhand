@@ -154,7 +154,7 @@ struct KeysView: View {
     private func rotate(_ server: Server) async -> Outcome {
         let old = currentBlob(server)
         let device = UIDevice.current.name.replacingOccurrences(of: " ", with: "-")
-        let pair = SSHKeys.generateEd25519(comment: "deckhand@\(device)")
+        let pair = DeviceKeys.generate(comment: "deckhand@\(device)")
         guard let newBlob = AuthorizedKeys.blob(ofPublicKey: pair.publicKey) else { return .failed("Couldn't make a key") }
         do {
             let conn = try await connections.connection(for: server)

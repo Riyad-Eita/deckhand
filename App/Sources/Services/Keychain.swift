@@ -1,4 +1,5 @@
 import DeckhandCore
+import DeckhandSSH
 import Foundation
 import LocalAuthentication
 import Security
@@ -17,9 +18,11 @@ enum Keychain {
         ]
         var any = base
         any[kSecAttrSynchronizable as String] = kSecAttrSynchronizableAny   // the local and the iCloud copy
-        let syncs = KeychainSyncPolicy.syncs(account: account, serversSynced: UserDefaults.standard.bool(forKey: "sync.servers"),
-                                             keysSynced: UserDefaults.standard.bool(forKey: "sync.keys"),
-                                             faceIDProtection: KeyProtection.shared.enabled)
+        // A Secure Enclave key works only on the device that made it: it never goes to iCloud.
+        let syncs = !(value?.hasPrefix(SecureEnclaveKeys.prefix) ?? false)
+            && KeychainSyncPolicy.syncs(account: account, serversSynced: UserDefaults.standard.bool(forKey: "sync.servers"),
+                                        keysSynced: UserDefaults.standard.bool(forKey: "sync.keys"),
+                                        faceIDProtection: KeyProtection.shared.enabled)
         // Removing a secret, or writing the shared copy, replaces both. A device that keeps its secret locally only
         // replaces its own copy: the iCloud one stays for the user's other devices.
         SecItemDelete((value?.isEmpty ?? true) || syncs ? any as CFDictionary : base as CFDictionary)
