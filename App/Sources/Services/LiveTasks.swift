@@ -12,8 +12,12 @@ final class LiveTasks {
 #if !targetEnvironment(macCatalyst)
     private var activities: [UUID: Activity<TaskActivityAttributes>] = [:]
     private var lastUpdate: [UUID: Date] = [:]
+    /// Tasks shown on the Apple Watch (whether or not Live Activities are on).
+    private var watchServers: [UUID: String] = [:]
 
     func start(_ thread: ChatThread, server: Server) {
+        watchServers[thread.id] = server.displayName
+        WatchBridge.shared.set(thread.id, title: thread.title, server: server.displayName, phase: .running, step: String(localized: "Starting…"))
         guard ActivityAuthorizationInfo().areActivitiesEnabled, activities[thread.id] == nil else { return }
         let attributes = TaskActivityAttributes(
             title: thread.title, engine: thread.engine.shortTitle, server: server.displayName,
@@ -23,6 +27,9 @@ final class LiveTasks {
     }
 
     func update(_ thread: ChatThread, phase: TaskActivityAttributes.Phase, step: String, waitingUntil: Date? = nil, force: Bool = false) {
+        if let server = watchServers[thread.id], let p = WatchTask.Phase(rawValue: phase.rawValue) {
+            WatchBridge.shared.set(thread.id, title: thread.title, server: server, phase: p, step: step)
+        }
         guard let activity = activities[thread.id] else { return }
         if !force, let last = lastUpdate[thread.id], Date().timeIntervalSince(last) < 3 { return }
         lastUpdate[thread.id] = Date()
@@ -32,6 +39,8 @@ final class LiveTasks {
     }
 
     func end(_ thread: ChatThread, ok: Bool, stopped: Bool = false) {
+        watchServers[thread.id] = nil
+        WatchBridge.shared.remove(thread.id)
         guard let activity = activities.removeValue(forKey: thread.id) else { return }
         lastUpdate[thread.id] = nil
         let step = stopped ? String(localized: "Stopped") : ok ? String(localized: "Done") : String(localized: "Didn't finish")
