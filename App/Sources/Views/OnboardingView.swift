@@ -113,19 +113,27 @@ private struct StepPage<Content: View, Action: View>: View {
     @ViewBuilder var action: () -> Action
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 28) {
-            Spacer(minLength: 12)
-            VStack(alignment: .leading, spacing: 10) {
-                Text(title).font(.largeTitle.weight(.bold))
-                Text(subtitle).font(.body).foregroundStyle(.secondary)
+        // Fills the page at normal text sizes; scrolls when large text doesn't fit.
+        GeometryReader { geo in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 28) {
+                    Spacer(minLength: 12)
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text(title).font(.largeTitle.weight(.bold))
+                        Text(subtitle).font(.body).foregroundStyle(.secondary)
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
+                    content()
+                    Spacer()
+                    action()
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.large)
+                }
+                .padding(24)
+                .frame(minHeight: geo.size.height)
             }
-            content()
-            Spacer()
-            action()
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
+            .scrollBounceBehavior(.basedOnSize)
         }
-        .padding(24)
     }
 }
 
@@ -142,6 +150,7 @@ private struct Feature: View {
                 Text(title).font(.headline)
                 Text(text).font(.subheadline).foregroundStyle(.secondary)
             }
+            .fixedSize(horizontal: false, vertical: true)
         }
     }
 }
