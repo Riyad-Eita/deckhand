@@ -24,6 +24,7 @@ struct ServerDashboardView: View {
     @State private var seedWebhooks = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "webhooks"
     @State private var seedHomeLab = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "homelab"
     @State private var seedSimulators = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "simulators"
+    @State private var seedTwin = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "twin"
     @State private var seedUptime = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "uptime"
     @State private var seedConflict = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "conflict"
     @State private var seedSessions = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "sessions"
@@ -511,6 +512,9 @@ struct ServerDashboardView: View {
         .navigationDestination(isPresented: $seedWebhooks) { WebhookInspectorView(server: server) }
         .navigationDestination(isPresented: $seedHomeLab) { HomeLabView(server: server) }
         .navigationDestination(isPresented: $seedSimulators) { SimulatorsView(server: server) }
+        .navigationDestination(isPresented: $seedTwin) {
+            TwinView(server: server, container: "shop-web-1", image: "nginx:1.29-alpine", port: "80")
+        }
         .navigationDestination(isPresented: $seedUptime) { UptimeView(server: server) }
         .navigationDestination(isPresented: $seedConflict) { MergeConflictView(server: server, repo: "~/web", path: "src/config.swift") {} }
         .navigationDestination(isPresented: $seedSkills) { SkillsView(server: server) }
