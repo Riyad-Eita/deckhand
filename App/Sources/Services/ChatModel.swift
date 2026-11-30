@@ -49,7 +49,19 @@ final class ChatModel {
     /// "Start after the reset": the next server run waits on the server until then.
     var startAfter: Date?
     private(set) var usage = Usage()
-    var pendingApproval: PendingApproval?
+    var pendingApproval: PendingApproval? {
+        didSet {
+            #if os(iOS) && !targetEnvironment(macCatalyst)
+            // Allow / Deny on the Apple Watch, for every kind of approval this chat waits for.
+            guard let p = pendingApproval else { WatchBridge.shared.approvalDone(thread.id); return }
+            guard p.id != oldValue?.id else { return }
+            WatchBridge.shared.waitForApproval(thread.id, risky: p.danger != nil || p.rule != nil) { [weak self] allow in
+                guard let current = self?.pendingApproval, current.id == p.id else { return }
+                current.respond(allow ? .allow : .deny(reason: "Denied on the Apple Watch."))
+            }
+            #endif
+        }
+    }
     /// Four-eyes on this server, read when a run starts (nil: off).
     private var fourEyes: FourEyes.Setup?
     /// A step the user allowed that now waits for a second person's approval.

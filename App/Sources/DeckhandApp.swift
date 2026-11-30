@@ -21,6 +21,8 @@ struct DeckhandApp: App {
         #if targetEnvironment(macCatalyst)
         MacWatcher.shared.start()
         MenuBarBridge.shared.start()
+        #else
+        WatchBridge.shared.start()
         #endif
     }
 
