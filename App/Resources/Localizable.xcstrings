@@ -3301,6 +3301,26 @@
         }
       }
     },
+    "Approval needed: %@. Say allow, deny or stop.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freigabe nötig: %@. Sag erlauben, ablehnen oder stopp."
+          }
+        }
+      }
+    },
+    "Approval needed: %@. This one can do damage, so it needs a tap on the screen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freigabe nötig: %@. Das kann Schaden anrichten, deshalb braucht es einen Tipp auf den Bildschirm."
+          }
+        }
+      }
+    },
     "Approvals": {
       "localizations": {
         "de": {
@@ -10715,6 +10735,16 @@
         }
       }
     },
+    "Hands-free": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freihändig"
+          }
+        }
+      }
+    },
     "Hang": {
       "localizations": {
         "de": {
@@ -17789,6 +17819,16 @@
         }
       }
     },
+    "Read Aloud": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorlesen"
+          }
+        }
+      }
+    },
     "Read and open issues and pull requests, search code, look at Actions runs. Give the token only the repositories it needs.": {
       "localizations": {
         "de": {
@@ -24673,6 +24713,16 @@
         }
       }
     },
+    "There is code on the screen.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf dem Bildschirm steht Code."
+          }
+        }
+      }
+    },
     "There's already an account called %@ on this server. Pick another user name.": {
       "localizations": {
         "de": {
@@ -28157,6 +28207,16 @@
         }
       }
     },
+    "change %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ändern"
+          }
+        }
+      }
+    },
     "chkrootkit's Suckit check often misfires on modern systemd. Usually a false positive.": {
       "localizations": {
         "de": {
@@ -28761,6 +28821,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "von dir zurückgerollt"
+          }
+        }
+      }
+    },
+    "run %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ausführen"
           }
         }
       }

@@ -64,7 +64,7 @@ final class LiveDictation {
         }
 
         let session = AVAudioSession.sharedInstance()
-        try session.setCategory(.record, mode: .measurement, options: .duckOthers)
+        try session.setCategory(.record, mode: .measurement, options: [.duckOthers, .allowBluetoothHFP])   // AirPods' microphone too
         try session.setActive(true, options: .notifyOthersOnDeactivation)
         let engine = AVAudioEngine()
         let node = engine.inputNode
