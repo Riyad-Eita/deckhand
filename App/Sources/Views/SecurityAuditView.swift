@@ -11,6 +11,13 @@ struct SecurityAuditView: View {
     @State private var fixing: FixRun?
     @State private var installing: SecurityAudit.Check?
     @State private var investigatePrompt: String?
+    @State private var report: ReportFiles?
+    @State private var makingReport = false
+
+    struct ReportFiles: Identifiable {
+        let id = UUID()
+        let urls: [URL]
+    }
 
     struct FixRun: Identifiable {
         let id = UUID()
@@ -52,11 +59,20 @@ struct SecurityAuditView: View {
                 Button { Task { await run() } } label: { Image(systemName: "arrow.clockwise") }
                     .disabled(root.isRunning).accessibilityLabel("Check again")
             }
+            ToolbarItem(placement: .primaryAction) {
+                Button { Task { await makeReport() } } label: {
+                    if makingReport { ProgressView() } else { Image(systemName: "square.and.arrow.up") }
+                }
+                .disabled(checks == nil || makingReport)
+                .accessibilityLabel("Share a report")
+                .accessibilityIdentifier("security.report")
+            }
         }
         .task { if checks == nil { await run() } }
         .refreshable { await run() }
         .sudoPassword(root, server: server)
         .investigate(on: server, prompt: $investigatePrompt)
+        .appSheet(item: $report) { r in ShareSheet(items: r.urls) }
         .appSheet(item: $fixing, onDismiss: { Task { await run() } }) { f in
             RootTaskSheet(
                 server: server, title: LocalizedStringKey(f.change.title), summary: LocalizedStringKey(f.check.explanation),
@@ -80,6 +96,29 @@ struct SecurityAuditView: View {
         let facts = SecurityAudit.parse(root.lines.joined(separator: "\n"))
         let context = SecurityAudit.Context(loginUser: server.username, usesKey: server.authKind == .key)
         withAnimation(.snappy) { checks = SecurityAudit.checks(facts, context: context) }
+    }
+
+    /// A report for the client: score, checks and the measures from the change history, as PDF and Markdown.
+    private func makeReport() async {
+        guard let checks else { return }
+        makingReport = true
+        defer { makingReport = false }
+        var changes: [ConfigChange.Record] = []
+        if let conn = try? await Connections.shared.connection(for: server),
+           let r = try? await conn.run(ConfigChange.listCommand(), timeout: .seconds(20)) {
+            changes = ConfigChange.parseList(r.stdout)
+        }
+        let input = SecurityReport.Input(serverName: server.displayName, date: Date(), checks: checks, changes: changes)
+        let md = SecurityReport.markdown(input)
+        let dir = FileManager.default.temporaryDirectory.appending(path: "report-\(UUID().uuidString.prefix(6))")
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let name = SecurityReport.fileName(input)
+        let pdf = dir.appending(path: name + ".pdf"), text = dir.appending(path: name + ".md")
+        do {
+            try SecurityReportPDF.pdf(md).write(to: pdf)
+            try Data(md.utf8).write(to: text)
+            report = ReportFiles(urls: [pdf, text])
+        } catch {}
     }
 
     private func act(on check: SecurityAudit.Check) {
