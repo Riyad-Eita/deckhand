@@ -18254,6 +18254,46 @@
         }
       }
     },
+    "OpenCode failed.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenCode ist fehlgeschlagen."
+          }
+        }
+      }
+    },
+    "OpenCode on the server": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenCode auf dem Server"
+          }
+        }
+      }
+    },
+    "OpenCode on the server has no provider signed in. Sign in from the server's CLI settings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenCode auf dem Server hat keinen Anbieter angemeldet. Melde dich in den CLI-Einstellungen des Servers an."
+          }
+        }
+      }
+    },
+    "OpenCode stopped without an answer. Is it installed and signed in to a provider on the server?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenCode hat ohne Antwort aufgehört. Ist es auf dem Server installiert und bei einem Anbieter angemeldet?"
+          }
+        }
+      }
+    },
     "Opened on the Mac.": {
       "localizations": {
         "de": {
@@ -21802,6 +21842,16 @@
         }
       }
     },
+    "Runs on this server with the providers you signed in to OpenCode": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läuft auf diesem Server mit den Anbietern, die du in OpenCode angemeldet hast"
+          }
+        }
+      }
+    },
     "Runs on this server with your ChatGPT plan": {
       "localizations": {
         "de": {
@@ -23228,6 +23278,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sitzungen laufen weiter, wenn die Verbindung abbricht."
+          }
+        }
+      }
+    },
+    "Sessions of this CLI are not listed yet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sitzungen dieser CLI werden noch nicht aufgelistet."
           }
         }
       }
@@ -27754,6 +27814,16 @@
         }
       }
     },
+    "They run on the server with your own Claude or ChatGPT subscription, Gemini CLI with a Gemini API key or Google account, or OpenCode with your provider keys. Updates install into your home folder, no root needed.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie laufen auf dem Server mit deinem eigenen Claude- oder ChatGPT-Abo, Gemini CLI mit einem Gemini-API-Schlüssel oder Google-Konto, OpenCode mit deinen Anbieter-Schlüsseln. Updates landen in deinem Home-Ordner, ohne Root."
+          }
+        }
+      }
+    },
     "They run on the server with your own Claude or ChatGPT subscription, or Gemini CLI with a Gemini API key or Google account. Updates install into your home folder, no root needed.": {
       "localizations": {
         "de": {
@@ -31509,6 +31579,16 @@
         }
       }
     },
+    "Your provider keys": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Anbieter-Schlüssel"
+          }
+        }
+      }
+    },
     "Your server checks your sites every minute — also while this %@ is off — and sends a push when one goes down or comes back.": {
       "localizations": {
         "de": {
@@ -32764,6 +32844,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "deinen Agenten mit eigenem Key"
+          }
+        }
+      }
+    },
+    "your provider": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "deinem Anbieter"
           }
         }
       }

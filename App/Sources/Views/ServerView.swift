@@ -119,7 +119,7 @@ struct ThreadListView: View {
 
     /// Gemini CLI shows once it is signed in on this server (set up in Server Tools).
     private var engines: [Engine] {
-        [.claudeCode, .codex] + (AgentStatus.shared.isSignedIn(.gemini, on: server) == true ? [.gemini] : []) + [.ownKey]
+        [.claudeCode, .codex] + [Engine.gemini, .opencode].filter { $0.serverCLI.map { AgentStatus.shared.isSignedIn($0, on: server) == true } ?? false } + [.ownKey]
     }
 
     private func isReady(_ engine: Engine) -> Bool {
@@ -351,6 +351,7 @@ struct EngineTile: View {
         case .codex: String(localized: "ChatGPT plan")
         case .claudeCode: String(localized: "Claude plan")
         case .gemini: String(localized: "Gemini API key or Google account")
+        case .opencode: String(localized: "Your provider keys")
         }
     }
 }
@@ -389,6 +390,7 @@ struct EngineRow: View {
         case .claudeCode: String(localized: "Runs on this server with your Claude plan")
         case .codex: String(localized: "Runs on this server with your ChatGPT plan")
         case .gemini: String(localized: "Runs on this server with your Gemini API key or Google account")
+        case .opencode: String(localized: "Runs on this server with the providers you signed in to OpenCode")
         case .ownKey:
             AppSettings.shared.isConfigured
                 ? String(localized: "\(AppSettings.shared.providerKind.displayName.components(separatedBy: " (").first ?? "") · runs in the app")
