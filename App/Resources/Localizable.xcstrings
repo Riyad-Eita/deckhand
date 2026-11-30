@@ -1014,6 +1014,16 @@
         }
       }
     },
+    "%lld steps": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Schritte"
+          }
+        }
+      }
+    },
     "%lld stopped containers": {
       "localizations": {
         "de": {
@@ -1399,6 +1409,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eine Prüfung im Code der App ist fehlgeschlagen — etwa ein leerer Wert, der da sein sollte."
+          }
+        }
+      }
+    },
+    "A check runs after its command; exit code 0 means the step worked. {{name}} or {{name:default}} in a command is asked for before each run.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Check läuft nach seinem Befehl; Exit-Code 0 heißt, der Schritt hat geklappt. {{name}} oder {{name:default}} in einem Befehl wird vor jedem Lauf abgefragt."
           }
         }
       }
@@ -2123,6 +2143,16 @@
         }
       }
     },
+    "Add a step": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schritt hinzufügen"
+          }
+        }
+      }
+    },
     "Add an API key in Settings first.": {
       "localizations": {
         "de": {
@@ -2636,6 +2666,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alle Server"
+          }
+        }
+      }
+    },
+    "All servers at once": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Server gleichzeitig"
           }
         }
       }
@@ -3422,6 +3462,16 @@
         }
       }
     },
+    "Ask before this step": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vor diesem Schritt fragen"
+          }
+        }
+      }
+    },
     "Ask both models…": {
       "localizations": {
         "de": {
@@ -3479,6 +3529,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Den Agenten fragen"
+          }
+        }
+      }
+    },
+    "Asks first": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fragt vorher"
           }
         }
       }
@@ -4760,6 +4820,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prüfen"
+          }
+        }
+      }
+    },
+    "Check (optional), e.g. curl -fsS localhost": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check (optional), z. B. curl -fsS localhost"
           }
         }
       }
@@ -7565,6 +7635,16 @@
         }
       }
     },
+    "Delete step": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schritt löschen"
+          }
+        }
+      }
+    },
     "Delete the notes?": {
       "localizations": {
         "de": {
@@ -8617,6 +8697,16 @@
         }
       }
     },
+    "Edit Runbook": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runbook bearbeiten"
+          }
+        }
+      }
+    },
     "Edit Server": {
       "localizations": {
         "de": {
@@ -9190,6 +9280,16 @@
         }
       }
     },
+    "Every server runs the steps at the same time; a failure stops only that server.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Server führen die Schritte gleichzeitig aus; ein Fehler stoppt nur diesen Server."
+          }
+        }
+      }
+    },
     "Every week": {
       "localizations": {
         "de": {
@@ -9246,6 +9346,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Beweise: wer angemeldet ist, letzte Logins, Prozesse, Netzwerkverbindungen, heute geänderte Dateien, SSH-Schlüssel, Cron-Jobs und das SSH-Log, in einem Ordner, den nur root lesen kann."
+          }
+        }
+      }
+    },
+    "Exit code %d.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exit-Code %d."
           }
         }
       }
@@ -9596,6 +9706,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dateien bis 500 MB."
+          }
+        }
+      }
+    },
+    "Fill in %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fülle %@ aus."
           }
         }
       }
@@ -13521,6 +13641,16 @@
         }
       }
     },
+    "Move down": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach unten"
+          }
+        }
+      }
+    },
     "Move to a new %@": {
       "localizations": {
         "de": {
@@ -13537,6 +13667,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Auf ein neues iPhone umziehen"
+          }
+        }
+      }
+    },
+    "Move up": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach oben"
           }
         }
       }
@@ -13794,6 +13934,16 @@
         }
       }
     },
+    "New Runbook": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Runbook"
+          }
+        }
+      }
+    },
     "New Scheduled Task": {
       "localizations": {
         "de": {
@@ -13970,6 +14120,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Neue Anfrage"
+          }
+        }
+      }
+    },
+    "New runbook": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Runbook"
           }
         }
       }
@@ -14634,6 +14794,16 @@
         }
       }
     },
+    "No runbooks yet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Runbooks"
+          }
+        }
+      }
+    },
     "No runs yet.": {
       "localizations": {
         "de": {
@@ -15070,6 +15240,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Notiz (optional)"
+          }
+        }
+      }
+    },
+    "Notes (optional)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notizen (optional)"
           }
         }
       }
@@ -15595,6 +15775,16 @@
       }
     },
     "One server after another; the rest are skipped after a failure.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Server nach dem anderen; nach einem Fehler werden die übrigen übersprungen."
+          }
+        }
+      }
+    },
+    "One server after another; the rest are skipped after a server fails.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -16580,6 +16770,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aus Tailscale wählen"
+          }
+        }
+      }
+    },
+    "Pick one or more servers. Each server runs the steps in order and stops at its first failed step or check.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle einen oder mehrere Server. Jeder Server führt die Schritte der Reihe nach aus und stoppt beim ersten fehlgeschlagenen Schritt oder Check."
           }
         }
       }
@@ -18911,6 +19111,16 @@
         }
       }
     },
+    "Run again": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut ausführen"
+          }
+        }
+      }
+    },
     "Run in Terminal": {
       "localizations": {
         "de": {
@@ -19001,6 +19211,36 @@
         }
       }
     },
+    "Run this step": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schritt ausführen"
+          }
+        }
+      }
+    },
+    "Runbook deleted": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runbook gelöscht"
+          }
+        }
+      }
+    },
+    "Runbooks": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runbooks"
+          }
+        }
+      }
+    },
     "Running": {
       "localizations": {
         "de": {
@@ -19047,6 +19287,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Läuft nach jedem Deploy mit dem Browser auf diesem Server. Eine Änderung der Optik über %lld %, eine Fehlerseite oder ein JavaScript-Fehler gilt als Problem und schickt eine Push-Nachricht."
+          }
+        }
+      }
+    },
+    "Runs as the server's login user. Steps that ask first wait for your tap.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läuft als Login-Benutzer des Servers. Schritte mit Rückfrage warten auf deinen Tipp."
           }
         }
       }
@@ -19127,6 +19377,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die Läufe starten aus der Crontab dieses Servers, auch wenn dein iPhone aus ist. Jeder Lauf hält sich an deine Hausregeln und den gewählten Zugriff, wartet Nutzungslimits ab und erscheint unter Hintergrundaufgaben."
+          }
+        }
+      }
+    },
+    "Run…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausführen …"
           }
         }
       }
@@ -19361,6 +19621,16 @@
         }
       }
     },
+    "Save a procedure you repeat — a deploy, a restore, rotating keys — as steps with commands and checks. Or open a task's action log and save what the agent ran.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichere einen Ablauf, den du wiederholst – ein Deploy, eine Wiederherstellung, Schlüssel tauschen – als Schritte mit Befehlen und Checks. Oder öffne das Aktionsprotokoll einer Aufgabe und speichere, was der Agent ausgeführt hat."
+          }
+        }
+      }
+    },
     "Save and mark resolved": {
       "localizations": {
         "de": {
@@ -19427,6 +19697,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Regeln sichern"
+          }
+        }
+      }
+    },
+    "Save the commands as a runbook": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Befehle als Runbook speichern"
           }
         }
       }
@@ -21752,12 +22032,52 @@
         }
       }
     },
+    "Step %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schritt %lld"
+          }
+        }
+      }
+    },
+    "Step title (optional)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel des Schritts (optional)"
+          }
+        }
+      }
+    },
     "Step: %@…": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Schritt: %@ …"
+          }
+        }
+      }
+    },
+    "Steps": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schritte"
+          }
+        }
+      }
+    },
+    "Steps that can do damage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schritte, die Schaden anrichten können"
           }
         }
       }
@@ -23069,6 +23389,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die Kamera ist hier nicht verfügbar. Scanne den Code stattdessen mit der Kamera-App – sie öffnet Deckhand."
+          }
+        }
+      }
+    },
+    "The check failed (exit %d).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Check ist fehlgeschlagen (Exit %d)."
           }
         }
       }
@@ -24913,6 +25243,16 @@
         }
       }
     },
+    "Title, e.g. Deploy the shop": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel, z. B. Shop deployen"
+          }
+        }
+      }
+    },
     "To": {
       "localizations": {
         "de": {
@@ -26170,6 +26510,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wert"
+          }
+        }
+      }
+    },
+    "Values": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Werte"
           }
         }
       }
@@ -28191,6 +28541,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "öffentlich"
+          }
+        }
+      }
+    },
+    "ran %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ausgeführt %@"
           }
         }
       }
