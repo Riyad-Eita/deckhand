@@ -2432,6 +2432,16 @@
         }
       }
     },
+    "Add a server first.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge zuerst einen Server hinzu."
+          }
+        }
+      }
+    },
     "Add a skill": {
       "localizations": {
         "de": {
@@ -10830,6 +10840,16 @@
         }
       }
     },
+    "Files app": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien-App"
+          }
+        }
+      }
+    },
     "Files changed": {
       "localizations": {
         "de": {
@@ -16520,6 +16540,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keine Ausgabe"
+          }
+        }
+      }
+    },
+    "No password or key saved for this server.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für diesen Server ist kein Passwort oder Schlüssel gespeichert."
           }
         }
       }
@@ -23072,6 +23102,16 @@
         }
       }
     },
+    "Servers behind a jump host can't be shown in the Files app yet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server hinter einem Jump-Host können noch nicht in der Dateien-App erscheinen."
+          }
+        }
+      }
+    },
     "Servers, tasks, or an action": {
       "localizations": {
         "de": {
@@ -29004,6 +29044,16 @@
         }
       }
     },
+    "Turned-on servers appear under Locations in the Files app, starting in your home folder. Open files in any app, save from any app, and drag files in to upload them. To do that without asking, the server's login is kept for the Files app on this %@ only and is removed when you turn the server off.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eingeschaltete Server erscheinen in der Dateien-App unter „Orte“ und beginnen in deinem Home-Ordner. Öffne Dateien in jeder App, sichere aus jeder App und zieh Dateien hinein, um sie hochzuladen. Damit das ohne Nachfrage geht, wird die Anmeldung des Servers für die Dateien-App nur auf diesem %@ aufbewahrt und beim Ausschalten wieder entfernt."
+          }
+        }
+      }
+    },
     "Turns a URL into Markdown for the agent. Runs on your server and needs uv (Python).": {
       "localizations": {
         "de": {
@@ -31425,6 +31475,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deine Server und Schlüssel bleiben verborgen, bis du entsperrst."
+          }
+        }
+      }
+    },
+    "Your servers next to iCloud Drive": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Server neben iCloud Drive"
           }
         }
       }

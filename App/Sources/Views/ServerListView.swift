@@ -21,6 +21,7 @@ struct ServerListView: View {
     @State private var showingSettings = false
     @State private var autoOpen: Server?
     @State private var showingConnections = false
+    @State private var showingFilesApp = false
     @State private var agentSetupServer: Server?
     @State private var showingMacSetup = false
     @State private var showingBriefing = false
@@ -245,6 +246,7 @@ struct ServerListView: View {
             }
             if DebugSeed.pendingRun != nil, let s = seeded() { autoOpen = s }
             if ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "connections" { showingConnections = true }
+            if ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "filesApp" { showingFilesApp = true }
             if ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "briefing" { showingBriefing = true }
             if let link = ProcessInfo.processInfo.environment["DECKHAND_SEED_PAIRLINK"], let url = URL(string: link) { AppRouter.shared.handle(url) }
             if let id = DebugSeed.planChatID, let chat = try? context.fetch(FetchDescriptor<ChatThread>(predicate: #Predicate { $0.id == id })).first {
@@ -260,6 +262,7 @@ struct ServerListView: View {
                let s = servers.first(where: { $0.createdAt >= DebugSeed.seededAt }) { autoOpen = s }
         }
         .appSheet(isPresented: $showingConnections) { NavigationStack { ConnectionsView() } }
+        .appSheet(isPresented: $showingFilesApp) { NavigationStack { FilesAppView() } }
         #if targetEnvironment(macCatalyst)
         .navigationDestination(isPresented: $showingMacSetup) { MacSetupView().sidebarPage("macSetup") }
         #endif

@@ -45,6 +45,9 @@ targets:
       - target: DeckhandShare
         embed: true
         platformFilter: iOS
+      - target: DeckhandFiles
+        embed: true
+        platformFilter: iOS
       # Mac only: the AppKit bundle behind the menu bar item, loaded at runtime from PlugIns.
       - target: DeckhandMenuBar
         embed: true
@@ -145,6 +148,30 @@ targets:
         SKIP_INSTALL: YES
         SWIFT_EMIT_LOC_STRINGS: YES
         LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+  DeckhandFiles:
+    type: app-extension
+    platform: iOS
+    sources:
+      - FilesExtension
+      - App/Shared/SharedKeychain.swift
+    dependencies:
+      - package: DeckhandKit
+        product: DeckhandCore
+      - package: DeckhandKit
+        product: DeckhandSSH
+    entitlements:
+      path: FilesExtension/DeckhandFiles.entitlements
+      properties:
+        com.apple.security.application-groups: [group.de.fs223.deckhand]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.fs223.deckhand.files
+        PRODUCT_NAME: DeckhandFiles
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: FilesExtension/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: Deckhand
+        SKIP_INSTALL: YES
   DeckhandUITests:
     type: bundle.ui-testing
     platform: iOS
