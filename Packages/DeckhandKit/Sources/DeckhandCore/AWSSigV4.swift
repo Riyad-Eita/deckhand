@@ -53,7 +53,7 @@ public enum AWSSigV4 {
         let pairs: [(String, String)] = items.map { (encode($0.name), encode($0.value ?? "")) }
         let sorted = pairs.sorted { (a: (String, String), b: (String, String)) -> Bool in a.0 == b.0 ? a.1 < b.1 : a.0 < b.0 }
         let query = sorted.map { "\($0.0)=\($0.1)" }.joined(separator: "&")
-        let payloadHash = hex(SHA256.hash(data: request.httpBody ?? Data()))
+        let payloadHash = request.value(forHTTPHeaderField: "x-amz-content-sha256") ?? hex(SHA256.hash(data: request.httpBody ?? Data()))
         let canonical = [request.httpMethod ?? "GET", path, query, canonicalHeaders, signedHeaders, payloadHash].joined(separator: "\n")
 
         let scope = "\(day)/\(credentials.region)/\(service)/aws4_request"
@@ -63,5 +63,36 @@ public enum AWSSigV4 {
         let signature = hex(hmac(key, toSign))
         request.setValue("AWS4-HMAC-SHA256 Credential=\(credentials.accessKeyID)/\(scope), SignedHeaders=\(signedHeaders), Signature=\(signature)",
                          forHTTPHeaderField: "Authorization")
+    }
+
+    /// A presigned URL (query-string authentication): anyone with it can make this one request until it expires.
+    /// Only `host` is signed, and the payload is unsigned (S3).
+    public static func presign(_ url: URL, method: String = "GET", credentials: Credentials, service: String,
+                               expires: Int, date: Date = Date()) -> URL? {
+        guard let host = url.host, var comps = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return nil }
+        let stamp = amzDate(date)
+        let day = String(stamp.prefix(8))
+        let scope = "\(day)/\(credentials.region)/\(service)/aws4_request"
+        var items = comps.queryItems ?? []
+        items += [
+            URLQueryItem(name: "X-Amz-Algorithm", value: "AWS4-HMAC-SHA256"),
+            URLQueryItem(name: "X-Amz-Credential", value: "\(credentials.accessKeyID)/\(scope)"),
+            URLQueryItem(name: "X-Amz-Date", value: stamp),
+            URLQueryItem(name: "X-Amz-Expires", value: String(max(1, min(expires, 604_800)))),
+            URLQueryItem(name: "X-Amz-SignedHeaders", value: "host"),
+        ]
+        let pairs: [(String, String)] = items.map { (encode($0.name), encode($0.value ?? "")) }
+        let sorted = pairs.sorted { (a: (String, String), b: (String, String)) -> Bool in a.0 == b.0 ? a.1 < b.1 : a.0 < b.0 }
+        let query = sorted.map { "\($0.0)=\($0.1)" }.joined(separator: "&")
+        let hostHeader = url.port.map { "\(host):\($0)" } ?? host
+        let path = url.path.isEmpty ? "/" : url.path.split(separator: "/", omittingEmptySubsequences: false).map { encode(String($0)) }.joined(separator: "/")
+        let canonical = [method, path, query, "host:\(hostHeader)\n", "host", "UNSIGNED-PAYLOAD"].joined(separator: "\n")
+        let toSign = ["AWS4-HMAC-SHA256", stamp, scope, hex(SHA256.hash(data: Data(canonical.utf8)))].joined(separator: "\n")
+        var key = hmac(Data("AWS4\(credentials.secretAccessKey)".utf8), day)
+        for part in [credentials.region, service, "aws4_request"] { key = hmac(key, part) }
+        let signature = hex(hmac(key, toSign))
+        comps.percentEncodedPath = path
+        comps.percentEncodedQuery = query + "&X-Amz-Signature=" + signature
+        return comps.url
     }
 }

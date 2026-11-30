@@ -1953,6 +1953,16 @@
         }
       }
     },
+    "Account ID": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account-ID"
+          }
+        }
+      }
+    },
     "Account Settings → Tokens. For a team's projects, scope the token to the team and enter its ID (Team Settings → General).": {
       "localizations": {
         "de": {
@@ -2279,6 +2289,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Header hinzufügen"
+          }
+        }
+      }
+    },
+    "Add storage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicher hinzufügen"
           }
         }
       }
@@ -2960,6 +2980,16 @@
         }
       }
     },
+    "Amazon S3, Cloudflare R2, Backblaze B2 or any S3-compatible service. Keys stay in this device's Keychain and only go to the storage.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amazon S3, Cloudflare R2, Backblaze B2 oder jeder S3-kompatible Dienst. Schlüssel bleiben im Schlüsselbund dieses Geräts und gehen nur an den Speicher."
+          }
+        }
+      }
+    },
     "An A record points to an IPv4 address, like 203.0.113.10.": {
       "localizations": {
         "de": {
@@ -2986,6 +3016,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Der Zugriffsschlüssel eines IAM-Benutzers mit Lightsail-Rechten. Server werden in dieser Region erstellt."
+          }
+        }
+      }
+    },
+    "An IAM user's access key with S3 permissions for the buckets you want to see.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Access Key eines IAM-Benutzers mit S3-Rechten für die Buckets, die du sehen willst."
           }
         }
       }
@@ -3171,12 +3211,32 @@
         }
       }
     },
+    "Any service that speaks the S3 API, such as MinIO or Wasabi.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeder Dienst mit S3-API, etwa MinIO oder Wasabi."
+          }
+        }
+      }
+    },
     "Anyone who gets into such an account is root at once. Fine for automation accounts, risky for people.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Wer in so ein Konto kommt, ist sofort root. Okay für Automatisierungskonten, riskant für Menschen."
+          }
+        }
+      }
+    },
+    "Anyone with the link can download this file until it expires. The link is made on this device.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeder mit dem Link kann die Datei bis zum Ablauf herunterladen. Der Link entsteht auf diesem Gerät."
           }
         }
       }
@@ -3277,6 +3337,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "App-Server, die die Datenbank erreichen dürfen (IPs)"
+          }
+        }
+      }
+    },
+    "Application keys → Add a new application key. The region is in the bucket's S3 endpoint (s3.<region>.backblazeb2.com).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Application keys → Add a new application key. Die Region steht im S3-Endpunkt des Buckets (s3.<region>.backblazeb2.com)."
           }
         }
       }
@@ -4309,6 +4379,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bucket"
+          }
+        }
+      }
+    },
+    "Bucket name": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bucket-Name"
+          }
+        }
+      }
+    },
+    "Buckets": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buckets"
           }
         }
       }
@@ -8677,6 +8767,16 @@
         }
       }
     },
+    "Downloading %@…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lade %@ herunter …"
+          }
+        }
+      }
+    },
     "Downloading Whisper…": {
       "localizations": {
         "de": {
@@ -9185,6 +9285,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Endpunkt (https://…)"
+          }
+        }
+      }
+    },
+    "Endpoint, e.g. https://minio.example.com": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Endpunkt, z. B. https://minio.example.com"
           }
         }
       }
@@ -9920,6 +10030,16 @@
         }
       }
     },
+    "Files up to 200 MB can be uploaded from here.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von hier lassen sich Dateien bis 200 MB hochladen."
+          }
+        }
+      }
+    },
     "Files up to 500 MB.": {
       "localizations": {
         "de": {
@@ -10306,6 +10426,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Für ein privates Repository füge den Schlüssel dieses Servers als Nur-Lesen-Deploy-Key hinzu (GitHub: Repository → Settings → Deploy keys):"
+          }
+        }
+      }
+    },
+    "For keys that may only see one bucket.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für Schlüssel, die nur einen Bucket sehen dürfen."
           }
         }
       }
@@ -12351,6 +12481,16 @@
         }
       }
     },
+    "It is removed from the bucket for good, unless the bucket keeps versions.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie wird endgültig aus dem Bucket entfernt, außer der Bucket hebt Versionen auf."
+          }
+        }
+      }
+    },
     "It listens on %@:%lld. Bind it to 127.0.0.1 or close the port in the firewall.": {
       "localizations": {
         "de": {
@@ -13207,6 +13347,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Last ist hoch für %lld Kerne"
+          }
+        }
+      }
+    },
+    "Load more": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehr laden"
           }
         }
       }
@@ -14874,6 +15024,16 @@
         }
       }
     },
+    "No buckets.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Buckets."
+          }
+        }
+      }
+    },
     "No builds uploaded yet.": {
       "localizations": {
         "de": {
@@ -15330,6 +15490,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Noch keine Snapshots."
+          }
+        }
+      }
+    },
+    "No storage connected yet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch kein Speicher verbunden."
           }
         }
       }
@@ -15974,6 +16144,16 @@
         }
       }
     },
+    "Object storage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Object Storage"
+          }
+        }
+      }
+    },
     "Off": {
       "localizations": {
         "de": {
@@ -16470,6 +16650,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Teilen-Einstellungen öffnen"
+          }
+        }
+      }
+    },
+    "Open a bucket by name": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bucket per Name öffnen"
           }
         }
       }
@@ -18166,6 +18356,16 @@
         }
       }
     },
+    "R2 → Manage API tokens → Create API token. The account ID is on the R2 overview page.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "R2 → Manage API tokens → Create API token. Die Account-ID steht auf der R2-Übersicht."
+          }
+        }
+      }
+    },
     "RAM": {
       "shouldTranslate": false
     },
@@ -18610,12 +18810,32 @@
         }
       }
     },
+    "Region (optional)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Region (optional)"
+          }
+        }
+      }
+    },
     "Region, e.g. eu-central-1": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Region, z. B. eu-central-1"
+          }
+        }
+      }
+    },
+    "Region, e.g. us-west-004": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Region, z. B. us-west-004"
           }
         }
       }
@@ -21651,6 +21871,26 @@
         }
       }
     },
+    "Share link for %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link für %@"
+          }
+        }
+      }
+    },
+    "Share link…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link teilen …"
+          }
+        }
+      }
+    },
     "Share or save the file": {
       "localizations": {
         "de": {
@@ -24383,6 +24623,16 @@
         }
       }
     },
+    "The file isn't there any more.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Datei ist nicht mehr da."
+          }
+        }
+      }
+    },
     "The files are the same as before this change.": {
       "localizations": {
         "de": {
@@ -24499,6 +24749,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Der Schlüssel darf keine Geräte lesen. Gib ihm den Scope devices:core:read."
+          }
+        }
+      }
+    },
+    "The key isn't allowed to do this.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Schlüssel darf das nicht."
           }
         }
       }
@@ -25253,6 +25513,26 @@
         }
       }
     },
+    "The storage answered with status %lld.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Speicher hat mit Status %lld geantwortet."
+          }
+        }
+      }
+    },
+    "The storage didn't accept the key.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Speicher hat den Schlüssel nicht akzeptiert."
+          }
+        }
+      }
+    },
     "The system journal uses %lld MB; shrinking it needs sudo without a password": {
       "localizations": {
         "de": {
@@ -25349,6 +25629,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Auf diesem Server gibt es schon ein Konto namens %@. Wähle einen anderen Benutzernamen."
+          }
+        }
+      }
+    },
+    "There's no bucket with this name.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es gibt keinen Bucket mit diesem Namen."
           }
         }
       }
@@ -26964,6 +27254,16 @@
         }
       }
     },
+    "Upload a file": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datei hochladen"
+          }
+        }
+      }
+    },
     "Upload to App Store Connect": {
       "localizations": {
         "de": {
@@ -26990,6 +27290,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lade %@ hoch"
+          }
+        }
+      }
+    },
+    "Uploading %@…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lade %@ hoch …"
           }
         }
       }
@@ -27370,6 +27680,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gültig"
+          }
+        }
+      }
+    },
+    "Valid for 1 day": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Tag gültig"
+          }
+        }
+      }
+    },
+    "Valid for 1 hour": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Stunde gültig"
+          }
+        }
+      }
+    },
+    "Valid for 7 days": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 Tage gültig"
           }
         }
       }
