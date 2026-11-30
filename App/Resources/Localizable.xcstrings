@@ -1,7 +1,9 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "": {},
+    "": {
+      "localizations": {}
+    },
     " (from an incident)": {
       "localizations": {
         "de": {
@@ -33,9 +35,11 @@
       }
     },
     "%@ %@?": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "%@ (%@)": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "%@ MB": {
@@ -488,6 +492,16 @@
         }
       }
     },
+    "%@ screenshot": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshot %@"
+          }
+        }
+      }
+    },
     "%@ so far this month; your budget is %@.": {
       "localizations": {
         "de": {
@@ -579,6 +593,7 @@
       }
     },
     "%@ · %@": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "%@ · %@ free": {
@@ -612,6 +627,7 @@
       }
     },
     "%@ — %@%@": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "%@ — done": {
@@ -1255,6 +1271,7 @@
       }
     },
     "%lld.": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "(nothing)": {
@@ -1278,6 +1295,7 @@
       }
     },
     "..": {
+      "localizations": {},
       "shouldTranslate": false
     },
     ".env secrets kept on your %@, with history": {
@@ -1391,6 +1409,7 @@
       }
     },
     "12681 Berlin": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "15 minutes": {
@@ -3754,6 +3773,16 @@
       }
     },
     "Ask the Agent": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den Agenten fragen"
+          }
+        }
+      }
+    },
+    "Ask the agent about it": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -7813,6 +7842,7 @@
       }
     },
     "Deckhand uses the camera to scan pairing codes and server links.": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "Decoy files that tell you when someone snoops": {
@@ -11113,6 +11143,7 @@
       }
     },
     "HTTP %lld": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "HTTP requests": {
@@ -11636,9 +11667,11 @@
       }
     },
     "IPv4": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "IPv6": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "Ideas": {
@@ -14322,6 +14355,7 @@
       }
     },
     "Murtzaner Ring 55": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "Mute": {
@@ -15610,6 +15644,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keine geteilten Schemes gefunden."
+          }
+        }
+      }
+    },
+    "No simulator is running. Start one below.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Simulator läuft. Starte unten einen."
           }
         }
       }
@@ -18527,6 +18571,7 @@
       }
     },
     "RAM": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "Ran “%@”.": {
@@ -21061,6 +21106,16 @@
         }
       }
     },
+    "Screenshot all running": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle laufenden aufnehmen"
+          }
+        }
+      }
+    },
     "Screenshot from the tool": {
       "localizations": {
         "de": {
@@ -21077,6 +21132,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Screenshot von %@"
+          }
+        }
+      }
+    },
+    "Screenshots": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshots"
+          }
+        }
+      }
+    },
+    "Screenshots of the running simulators, to look at, share or show the agent.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshots der laufenden Simulatoren – zum Ansehen, Teilen oder für den Agenten."
           }
         }
       }
@@ -22321,6 +22396,26 @@
         }
       }
     },
+    "Shut Down": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beenden"
+          }
+        }
+      }
+    },
+    "Shutting down…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird beendet …"
+          }
+        }
+      }
+    },
     "Sign in": {
       "localizations": {
         "de": {
@@ -22487,6 +22582,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Meldet die GitHub CLI auf dem Server ab, entfernt dort die GitHub-Zugangsdaten von git und die GitHub-Verbindung der Agenten."
+          }
+        }
+      }
+    },
+    "Simulators": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simulatoren"
           }
         }
       }
@@ -22882,6 +22987,16 @@
         }
       }
     },
+    "Start a simulator": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simulator starten"
+          }
+        }
+      }
+    },
     "Start a task": {
       "localizations": {
         "de": {
@@ -23018,6 +23133,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wird gestartet"
+          }
+        }
+      }
+    },
+    "Starting %@…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starte %@ …"
           }
         }
       }
@@ -23843,6 +23968,16 @@
         }
       }
     },
+    "Taking screenshots…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nehme Screenshots auf …"
+          }
+        }
+      }
+    },
     "Taking the snapshot…": {
       "localizations": {
         "de": {
@@ -23899,6 +24034,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tippe auf eine Sitzung, um sie in einem neuen Tab zu öffnen. Sitzungen laufen auf dem Server weiter, wenn du gehst."
+          }
+        }
+      }
+    },
+    "Tap a simulator to take a screenshot.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf einen Simulator für einen Screenshot."
           }
         }
       }
@@ -24339,6 +24484,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dem HTTPS-Zertifikat wird nicht vertraut. Prüfe das Ablaufdatum und die Adresse."
+          }
+        }
+      }
+    },
+    "The Mac couldn't take a screenshot of %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Mac konnte keinen Screenshot von %@ machen."
           }
         }
       }
@@ -26069,6 +26224,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Schlüssel dieses iPhones"
+          }
+        }
+      }
+    },
+    "This is my app in the %@ simulator (%@). ": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das ist meine App im Simulator %1$@ (%2$@). "
           }
         }
       }
@@ -28655,6 +28820,7 @@
       }
     },
     "Whisper large-v3": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "Who's committing": {
@@ -29754,6 +29920,7 @@
       }
     },
     "git": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "hour": {
@@ -29767,9 +29934,11 @@
       }
     },
     "https://example.com/health": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "https://example.com/mcp": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "iOS": {
@@ -29963,6 +30132,7 @@
       }
     },
     "npx -y @modelcontextprotocol/server-filesystem ~": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "on the server": {
@@ -30266,6 +30436,7 @@
       }
     },
     "tmux": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "tmux couldn't be built.": {
@@ -30449,6 +30620,7 @@
       }
     },
     "·": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "· Draft": {
@@ -30492,6 +30664,7 @@
       }
     },
     "–": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "“.” and “..” can't be used as names.": {
@@ -30535,6 +30708,7 @@
       }
     },
     "•": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "…or paste an OpenSSH private key": {

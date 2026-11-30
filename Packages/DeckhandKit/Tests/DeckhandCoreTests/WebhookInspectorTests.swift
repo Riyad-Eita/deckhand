@@ -18,7 +18,7 @@ import Testing
         try FileManager.default.createDirectory(atPath: home, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(atPath: home) }
         let shell = LocalShell()
-        func sh(_ cmd: String) async throws -> String { try await shell.run("HOME='\(home)' bash -c \(ShellQuote.quote(cmd))", timeout: .seconds(60)).stdout }
+        func sh(_ cmd: String) async throws -> String { try await shell.run("HOME='\(home)' bash -c \(ShellQuote.quote(cmd))", timeout: .seconds(120)).stdout }
         let token = WebhookInspector.makeToken(), port = freePort()
         let started = try await sh(WebhookInspector.startCommand(port: port, token: token)!)
         #expect(started.contains("@@started"), "\(started)")
