@@ -22,6 +22,7 @@ struct ServerDashboardView: View {
     @State private var seedPrivateSSH = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "privateSSH"
     @State private var seedInbox = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "githubInbox"
     @State private var seedWebhooks = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "webhooks"
+    @State private var seedHomeLab = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "homelab"
     @State private var seedSimulators = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "simulators"
     @State private var seedUptime = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "uptime"
     @State private var seedConflict = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "conflict"
@@ -268,6 +269,14 @@ struct ServerDashboardView: View {
                         .accessibilityIdentifier("dashboard.databases")
                         Divider().padding(.leading, 58)
                         NavigationLink {
+                            HomeLabView(server: server)
+                        } label: {
+                            ManageRow(title: "Home lab", subtitle: "Proxmox VMs, Home Assistant, Synology — over this login", symbol: "house.lodge")
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("dashboard.homelab")
+                        Divider().padding(.leading, 58)
+                        NavigationLink {
                             UptimeView(server: server)
                         } label: {
                             ManageRow(title: "Uptime", subtitle: "Check sites and APIs every minute; push when one goes down", symbol: "waveform.path.ecg")
@@ -500,6 +509,7 @@ struct ServerDashboardView: View {
         .navigationDestination(isPresented: $seedPrivateSSH) { PrivateSSHView(server: server) }
         .navigationDestination(isPresented: $seedInbox) { GitHubInboxView(server: server) }
         .navigationDestination(isPresented: $seedWebhooks) { WebhookInspectorView(server: server) }
+        .navigationDestination(isPresented: $seedHomeLab) { HomeLabView(server: server) }
         .navigationDestination(isPresented: $seedSimulators) { SimulatorsView(server: server) }
         .navigationDestination(isPresented: $seedUptime) { UptimeView(server: server) }
         .navigationDestination(isPresented: $seedConflict) { MergeConflictView(server: server, repo: "~/web", path: "src/config.swift") {} }
