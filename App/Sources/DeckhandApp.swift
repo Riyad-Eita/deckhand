@@ -16,6 +16,7 @@ struct DeckhandApp: App {
     init() {
         _ = Self.launchedAt
         TaskNotifier.shared.start()
+        QueuedTasks.shared.start()
         ServerSyncService.shared.start()
         #if targetEnvironment(macCatalyst)
         MacWatcher.shared.start()
@@ -161,13 +162,14 @@ struct RootView: View {
             if phase == .background { KeyProtection.shared.didEnterBackground() }
             if phase == .active { KeyProtection.shared.didBecomeActive() }
             guard phase == .background else { return }
-            let active = ((try? context.fetch(FetchDescriptor<ChatThread>())) ?? []).contains { $0.cliRunActive }
+            let active = ((try? context.fetch(FetchDescriptor<ChatThread>())) ?? []).contains { $0.cliRunActive || $0.queuedPrompt != nil }
             TaskNotifier.shared.scheduleCheck(hasActiveRuns: active)
         }
         .task(id: scenePhase) {
             guard scenePhase == .active else { return }
             ShareIntake.process(context)   // things shared to Deckhand while it was closed
             await connections.checkConnections()
+            await QueuedTasks.shared.drain()
             await connections.heartbeat()
         }
         #if DEBUG

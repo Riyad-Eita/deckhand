@@ -448,6 +448,11 @@ private struct TaskRow: View {
                 Text("Running").font(.caption2.weight(.semibold)).foregroundStyle(Theme.accent)
                     .padding(.horizontal, 7).padding(.vertical, 3)
                     .background(Theme.accent.opacity(0.13), in: Capsule())
+            } else if thread.queuedPrompt != nil {
+                HStack(spacing: 3) { Image(systemName: "clock.arrow.circlepath"); Text("Queued") }
+                    .font(.caption2.weight(.semibold)).foregroundStyle(.orange)
+                    .padding(.horizontal, 7).padding(.vertical, 3)
+                    .background(Color.orange.opacity(0.13), in: Capsule())
             }
             Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
         }
