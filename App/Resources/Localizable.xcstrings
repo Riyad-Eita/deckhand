@@ -98,6 +98,16 @@
         }
       }
     },
+    "%@ didn't accept the token.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hat das Token nicht akzeptiert."
+          }
+        }
+      }
+    },
     "%@ didn't accept the token. %@": {
       "localizations": {
         "de": {
@@ -114,6 +124,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ hat sich nicht rechtzeitig beendet und wurde beendet."
+          }
+        }
+      }
+    },
+    "%@ doesn't offer build logs over its API; open the deployment in %@ to read it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ bietet keine Build-Logs über seine API an; öffne das Deployment in %2$@, um es zu lesen."
           }
         }
       }
@@ -1929,6 +1949,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Access Token (optional)"
+          }
+        }
+      }
+    },
+    "Account Settings → Tokens. For a team's projects, scope the token to the team and enter its ID (Team Settings → General).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account Settings → Tokens. Für die Projekte eines Teams gib dem Token das Team als Scope und trage seine ID ein (Team Settings → General)."
           }
         }
       }
@@ -4313,12 +4343,32 @@
         }
       }
     },
+    "Build log": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build-Log"
+          }
+        }
+      }
+    },
     "Build, test, archive and upload your apps": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Apps bauen, testen, archivieren und hochladen"
+          }
+        }
+      }
+    },
+    "Building": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird gebaut"
           }
         }
       }
@@ -4339,6 +4389,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Builds"
+          }
+        }
+      }
+    },
+    "Builds the current production deployment again, with its settings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baut das aktuelle Produktions-Deployment mit seinen Einstellungen neu."
+          }
+        }
+      }
+    },
+    "Builds the production branch (%@) again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baut den Produktions-Branch (%@) neu."
           }
         }
       }
@@ -4530,6 +4600,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abbrechen"
+          }
+        }
+      }
+    },
+    "Canceled": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abgebrochen"
           }
         }
       }
@@ -7845,6 +7925,16 @@
         }
       }
     },
+    "Deploy %@?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ deployen?"
+          }
+        }
+      }
+    },
     "Deploy an app from a Git repository: Deckhand fetches it, builds it, starts it, checks it answers, and keeps the last releases so you can roll back.": {
       "localizations": {
         "de": {
@@ -7861,6 +7951,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jetzt deployen"
+          }
+        }
+      }
+    },
+    "Deploy once from Git or the CLI first; then it can be redeployed from here.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deploye zuerst einmal aus Git oder mit der CLI; danach geht ein erneutes Deployment von hier."
           }
         }
       }
@@ -7891,6 +7991,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deploye …"
+          }
+        }
+      }
+    },
+    "Deployments": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deployments"
           }
         }
       }
@@ -9165,6 +9275,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Name der Umgebung"
+          }
+        }
+      }
+    },
+    "Error": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehler"
           }
         }
       }
@@ -11171,6 +11291,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Host, Benutzer und Passwort reichen – Deckhand ersetzt das Passwort durch einen sicheren Schlüssel, den es auf diesem iPhone erzeugt."
+          }
+        }
+      }
+    },
+    "Hosted deploys": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hosting-Deploys"
           }
         }
       }
@@ -13944,6 +14074,16 @@
         }
       }
     },
+    "My Profile → API Tokens → Create Token, with Account → Cloudflare Pages → Edit.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My Profile → API Tokens → Create Token, mit Account → Cloudflare Pages → Edit."
+          }
+        }
+      }
+    },
     "My web server": {
       "localizations": {
         "de": {
@@ -14824,6 +14964,16 @@
         }
       }
     },
+    "No deployments yet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Deployments."
+          }
+        }
+      }
+    },
     "No dumps yet.": {
       "localizations": {
         "de": {
@@ -14914,6 +15064,16 @@
         }
       }
     },
+    "No lines yet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Zeilen."
+          }
+        }
+      }
+    },
     "No logins found in the logs.": {
       "localizations": {
         "de": {
@@ -14960,6 +15120,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keine Ausgabe"
+          }
+        }
+      }
+    },
+    "No projects in this account yet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Projekte in diesem Konto."
           }
         }
       }
@@ -16344,6 +16514,16 @@
         }
       }
     },
+    "Open in %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In %@ öffnen"
+          }
+        }
+      }
+    },
     "Open in Deckhand": {
       "localizations": {
         "de": {
@@ -16440,6 +16620,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seite öffnen"
+          }
+        }
+      }
+    },
+    "Open the preview": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorschau öffnen"
           }
         }
       }
@@ -17404,6 +17594,16 @@
         }
       }
     },
+    "Preview": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorschau"
+          }
+        }
+      }
+    },
     "Preview the changes": {
       "localizations": {
         "de": {
@@ -17581,6 +17781,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Prozessor"
+          }
+        }
+      }
+    },
+    "Production": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Produktion"
           }
         }
       }
@@ -18216,6 +18426,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Liest Webseiten als sauberen Text."
+          }
+        }
+      }
+    },
+    "Ready": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fertig"
           }
         }
       }
@@ -22302,6 +22522,16 @@
         }
       }
     },
+    "Start deploys and follow them on hosted platforms with your own token: state, preview addresses and build logs. Tokens stay in this device's Keychain and only go to the platform.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starte Deploys auf Hosting-Plattformen und verfolge sie mit deinem eigenen Token: Status, Vorschau-Adressen und Build-Logs. Tokens bleiben im Schlüsselbund dieses Geräts und gehen nur an die Plattform."
+          }
+        }
+      }
+    },
     "Start nightly dumps": {
       "localizations": {
         "de": {
@@ -22328,6 +22558,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Workflows starten, Läufe verfolgen, sehen, was scheiterte, und eine Push-Nachricht bekommen"
+          }
+        }
+      }
+    },
+    "Started": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestartet"
           }
         }
       }
@@ -22388,6 +22628,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Startet %@ · Doch jetzt starten"
+          }
+        }
+      }
+    },
+    "Starts a new build of the production branch.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Startet einen neuen Build des Produktions-Branches."
           }
         }
       }
@@ -23279,6 +23529,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aufgaben für Claude Code oder Codex laufen hier weiter, wenn du die App schließt oder die Verbindung abbricht."
+          }
+        }
+      }
+    },
+    "Team ID (optional)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team-ID (optional)"
           }
         }
       }
@@ -25023,6 +25283,16 @@
         }
       }
     },
+    "The token can't see any Cloudflare account. Give it Account → Cloudflare Pages access.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Token sieht kein Cloudflare-Konto. Gib ihm Zugriff auf Account → Cloudflare Pages."
+          }
+        }
+      }
+    },
     "Their account %@ and its home folder are deleted and running sessions end. This can't be undone.": {
       "localizations": {
         "de": {
@@ -25849,6 +26119,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die heutigen Ausgaben liegen bei %1$@ von %2$@."
+          }
+        }
+      }
+    },
+    "Token": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token"
           }
         }
       }
@@ -27020,6 +27300,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Benutzername auf dem Server"
+          }
+        }
+      }
+    },
+    "User settings → Applications → Personal access tokens.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "User settings → Applications → Personal access tokens."
           }
         }
       }

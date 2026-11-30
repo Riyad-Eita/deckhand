@@ -100,6 +100,11 @@ struct ServerListView: View {
                     }
                     .sidebarRow("cloud")
                     .accessibilityIdentifier("home.cloud")
+                    NavigationLink { HostedDeploysView().sidebarPage("hosted") } label: {
+                        Label("Hosted deploys", systemImage: "shippingbox")
+                    }
+                    .sidebarRow("hosted")
+                    .accessibilityIdentifier("home.hosted")
                     NavigationLink { AppStoreView().sidebarPage("appstore") } label: {
                         Label("App Store Connect", systemImage: "app.badge.checkmark")
                     }
