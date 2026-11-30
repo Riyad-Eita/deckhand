@@ -93,6 +93,30 @@ struct ConnectionPreset: Identifiable, Hashable {
             notes: String(localized: "Read and open issues and pull requests, search code, look at Actions runs. Give the token only the repositories it needs."),
             tokenURL: "https://github.com/settings/personal-access-tokens/new"),
         ConnectionPreset(
+            id: "gitlab", name: "GitLab", blurb: String(localized: "Issues, merge requests and pipelines for the agents."),
+            symbol: "chevron.left.forwardslash.chevron.right", kind: "http", url: "https://gitlab.com/api/v4/mcp", command: "",
+            needsToken: false, tokenHint: "", group: .code,
+            notes: String(localized: "Sign in below with your GitLab account; Deckhand only asks for the “mcp” right. For your own GitLab, put its address in front of /api/v4/mcp.")),
+        ConnectionPreset(
+            id: "vercel", name: "Vercel", blurb: String(localized: "Projects, deployments and their logs."),
+            symbol: "triangle", kind: "http", url: "https://mcp.vercel.com", command: "", needsToken: false, tokenHint: "", group: .web,
+            notes: String(localized: "Sign in below with your Vercel account. The agents see what your account and team allow.")),
+        ConnectionPreset(
+            id: "cfobservability", name: "Cloudflare Observability", blurb: String(localized: "Logs and analytics of your Workers."),
+            symbol: "waveform.path.ecg", kind: "http", url: "https://observability.mcp.cloudflare.com/mcp", command: "",
+            needsToken: false, tokenHint: "", group: .web,
+            notes: String(localized: "Sign in below with your Cloudflare account. Good for “why does my Worker fail?”.")),
+        ConnectionPreset(
+            id: "cfbuilds", name: "Cloudflare Builds", blurb: String(localized: "Workers builds: status, logs, retries."),
+            symbol: "hammer", kind: "http", url: "https://builds.mcp.cloudflare.com/mcp", command: "",
+            needsToken: false, tokenHint: "", group: .web,
+            notes: String(localized: "Sign in below with your Cloudflare account.")),
+        ConnectionPreset(
+            id: "cfbindings", name: "Cloudflare Bindings", blurb: String(localized: "KV, R2, D1, Hyperdrive and Workers AI."),
+            symbol: "square.stack.3d.up", kind: "http", url: "https://bindings.mcp.cloudflare.com/mcp", command: "",
+            needsToken: false, tokenHint: "", group: .web,
+            notes: String(localized: "Sign in below with your Cloudflare account. The agents can create and change storage — check what they plan.")),
+        ConnectionPreset(
             id: "hf", name: "Hugging Face", blurb: String(localized: "Models, datasets, Spaces and papers."),
             symbol: "face.smiling", kind: "http", url: "https://huggingface.co/mcp", command: "", needsToken: false,
             tokenHint: String(localized: "Access token (optional)"), group: .code,

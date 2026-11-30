@@ -13460,6 +13460,16 @@
         }
       }
     },
+    "Issues, merge requests and pipelines for the agents.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Issues, Merge Requests und Pipelines für die Agenten."
+          }
+        }
+      }
+    },
     "Issues, pull requests and code search for the agents.": {
       "localizations": {
         "de": {
@@ -13676,6 +13686,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jump-Host"
+          }
+        }
+      }
+    },
+    "KV, R2, D1, Hyperdrive and Workers AI.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KV, R2, D1, Hyperdrive und Workers AI."
           }
         }
       }
@@ -14676,6 +14696,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Logs"
+          }
+        }
+      }
+    },
+    "Logs and analytics of your Workers.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Logs und Auswertungen deiner Workers."
           }
         }
       }
@@ -19435,6 +19465,16 @@
         }
       }
     },
+    "Projects, deployments and their logs.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Projekte, Deployments und ihre Logs."
+          }
+        }
+      }
+    },
     "Promotional text": {
       "localizations": {
         "de": {
@@ -23858,6 +23898,56 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anmelden"
+          }
+        }
+      }
+    },
+    "Sign in below with your Cloudflare account.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melde dich unten mit deinem Cloudflare-Konto an."
+          }
+        }
+      }
+    },
+    "Sign in below with your Cloudflare account. Good for “why does my Worker fail?”.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melde dich unten mit deinem Cloudflare-Konto an. Gut für „Warum schlägt mein Worker fehl?“."
+          }
+        }
+      }
+    },
+    "Sign in below with your Cloudflare account. The agents can create and change storage — check what they plan.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melde dich unten mit deinem Cloudflare-Konto an. Die Agenten können Speicher anlegen und ändern – prüf, was sie vorhaben."
+          }
+        }
+      }
+    },
+    "Sign in below with your GitLab account; Deckhand only asks for the “mcp” right. For your own GitLab, put its address in front of /api/v4/mcp.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melde dich unten mit deinem GitLab-Konto an; Deckhand fragt nur nach dem Recht „mcp“. Für dein eigenes GitLab setz dessen Adresse vor /api/v4/mcp."
+          }
+        }
+      }
+    },
+    "Sign in below with your Vercel account. The agents see what your account and team allow.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melde dich unten mit deinem Vercel-Konto an. Die Agenten sehen, was dein Konto und dein Team erlauben."
           }
         }
       }
@@ -30865,6 +30955,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arbeiten in …"
+          }
+        }
+      }
+    },
+    "Workers builds: status, logs, retries.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workers-Builds: Status, Logs, neue Versuche."
           }
         }
       }

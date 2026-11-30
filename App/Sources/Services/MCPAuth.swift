@@ -60,9 +60,11 @@ enum MCPAuth {
         guard let header = await challenge(url) else { throw Failure(message: String(localized: "This server doesn't ask for a sign-in.")) }
         // Where the server's authorization lives (protected resource metadata, else its own origin, as older servers do).
         var issuer: URL?
+        var resourceMetadata: Data?
         if let metaURL = MCPOAuth.resourceMetadataURL(fromWWWAuthenticate: header) ?? MCPOAuth.defaultResourceMetadataURL(for: url),
            let (data, resp) = try? await URLSession.shared.data(from: metaURL), (resp as? HTTPURLResponse)?.statusCode == 200 {
             issuer = MCPOAuth.authorizationServer(fromResourceMetadata: data)
+            resourceMetadata = data
         }
         if issuer == nil, var c = URLComponents(url: url, resolvingAgainstBaseURL: false) { c.path = ""; c.query = nil; issuer = c.url }
         guard let issuer else { throw Failure(message: String(localized: "The server didn't say where to sign in.")) }
@@ -83,7 +85,8 @@ enum MCPAuth {
             throw Failure(message: String(localized: "The server didn't register Deckhand as a client."))
         }
         let pkce = MCPOAuth.PKCE()
-        guard let authorize = MCPOAuth.authorizeURL(meta, clientID: clientID, pkce: pkce, resource: url.absoluteString) else {
+        let scopes = MCPOAuth.requestedScopes(challenge: header, resourceMetadata: resourceMetadata)
+        guard let authorize = MCPOAuth.authorizeURL(meta, clientID: clientID, pkce: pkce, resource: url.absoluteString, scopes: scopes) else {
             throw Failure(message: String(localized: "The sign-in address is invalid."))
         }
         let callback = try await AuthSheet().run(authorize)

@@ -25,13 +25,30 @@ import Testing
         #expect(p.challenge == "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM")
         #expect(MCPOAuth.PKCE().verifier.count >= 43)
         let meta = MCPOAuth.ServerMetadata(issuer: "", authorizationEndpoint: "https://auth.example.com/authorize?x=1", tokenEndpoint: "t", registrationEndpoint: nil, scopes: ["mcp"])
-        let url = try #require(MCPOAuth.authorizeURL(meta, clientID: "c1", pkce: p, resource: "https://mcp.example.com/mcp"))
+        let url = try #require(MCPOAuth.authorizeURL(meta, clientID: "c1", pkce: p, resource: "https://mcp.example.com/mcp", scopes: ["mcp"]))
         let q = Dictionary(uniqueKeysWithValues: (URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []).map { ($0.name, $0.value ?? "") })
         #expect(q["x"] == "1" && q["code_challenge_method"] == "S256" && q["state"] == "s1" && q["redirect_uri"] == MCPOAuth.redirectURI)
         #expect(q["resource"] == "https://mcp.example.com/mcp" && q["scope"] == "mcp")
         #expect(try MCPOAuth.code(fromCallback: URL(string: "deckhand://oauth/callback?code=abc&state=s1")!, pkce: p) == "abc")
         #expect(throws: MCPOAuth.CallbackError.stateMismatch) { try MCPOAuth.code(fromCallback: URL(string: "deckhand://oauth/callback?code=abc&state=evil")!, pkce: p) }
         #expect(throws: MCPOAuth.CallbackError.self) { try MCPOAuth.code(fromCallback: URL(string: "deckhand://oauth/callback?error=access_denied&state=s1")!, pkce: p) }
+    }
+
+    /// The scopes asked for come from the resource, never from the sign-in server's full list.
+    @Test func requestedScopes() throws {
+        let gitlab = #"Bearer realm="GitLab", scope="mcp", resource_metadata="https://gitlab.com/.well-known/oauth-protected-resource/api/v4/mcp""#
+        #expect(MCPOAuth.scopes(fromWWWAuthenticate: gitlab) == ["mcp"])
+        #expect(MCPOAuth.scopes(fromWWWAuthenticate: #"Bearer scope="read write", realm="x""#) == ["read", "write"])
+        #expect(MCPOAuth.scopes(fromWWWAuthenticate: #"Bearer realm="OAuth", resource_metadata="https://x/.well-known/a""#).isEmpty)
+        #expect(MCPOAuth.scopes(fromWWWAuthenticate: #"Bearer error_description="no scope=here""#).isEmpty, "only a scope parameter counts")
+        let prm = Data(#"{"resource":"https://mcp.vercel.com","authorization_servers":["https://vercel.com"],"scopes_supported":["openid"]}"#.utf8)
+        #expect(MCPOAuth.requestedScopes(challenge: gitlab, resourceMetadata: prm) == ["mcp"], "the challenge wins")
+        #expect(MCPOAuth.requestedScopes(challenge: #"Bearer realm="x""#, resourceMetadata: prm) == ["openid"])
+        #expect(MCPOAuth.requestedScopes(challenge: nil, resourceMetadata: nil).isEmpty)
+        let meta = MCPOAuth.ServerMetadata(issuer: "", authorizationEndpoint: "https://gitlab.com/oauth/authorize", tokenEndpoint: "t",
+                                           registrationEndpoint: nil, scopes: ["api", "sudo", "admin_mode", "mcp"])
+        let url = try #require(MCPOAuth.authorizeURL(meta, clientID: "c", pkce: MCPOAuth.PKCE(), resource: "r", scopes: []))
+        #expect(!(url.query ?? "").contains("scope="), "no scope asked when the resource names none")
     }
 
     @Test func tokensAndRefresh() throws {
@@ -50,11 +67,20 @@ import Testing
     }
 }
 
-/// Opt-in: DECKHAND_NET_TEST=1. Discovery against a real OAuth MCP server, up to its metadata (nothing is registered).
+/// Opt-in: DECKHAND_NET_TEST=1. Discovery against real OAuth MCP servers, up to their metadata (nothing is
+/// registered), and the scopes Deckhand would ask for.
 @Suite(.enabled(if: ProcessInfo.processInfo.environment["DECKHAND_NET_TEST"] != nil))
 struct MCPOAuthLiveTests {
-    @Test func discoversARealServer() async throws {
-        let server = URL(string: "https://mcp.linear.app/mcp")!
+    @Test(arguments: [
+        ("https://mcp.linear.app/mcp", nil),
+        ("https://gitlab.com/api/v4/mcp", ["mcp"]),
+        ("https://mcp.vercel.com", ["openid"]),
+        ("https://observability.mcp.cloudflare.com/mcp", []),
+        ("https://builds.mcp.cloudflare.com/mcp", []),
+        ("https://bindings.mcp.cloudflare.com/mcp", []),
+    ] as [(String, [String]?)])
+    func discoversARealServer(_ address: String, _ expectedScopes: [String]?) async throws {
+        let server = URL(string: address)!
         var r = URLRequest(url: server)
         r.httpMethod = "POST"
         r.setValue("application/json", forHTTPHeaderField: "Content-Type")
@@ -65,17 +91,22 @@ struct MCPOAuthLiveTests {
         #expect(http.statusCode == 401)
         let header = http.value(forHTTPHeaderField: "WWW-Authenticate")
         var issuer: URL?
+        var resourceMetadata: Data?
         if let meta = MCPOAuth.resourceMetadataURL(fromWWWAuthenticate: header) ?? MCPOAuth.defaultResourceMetadataURL(for: server),
            let (data, mr) = try? await URLSession.shared.data(from: meta), (mr as? HTTPURLResponse)?.statusCode == 200 {
             issuer = MCPOAuth.authorizationServer(fromResourceMetadata: data)
+            resourceMetadata = data
         }
-        if issuer == nil { issuer = URL(string: "https://mcp.linear.app") }
+        if issuer == nil, var c = URLComponents(url: server, resolvingAgainstBaseURL: false) { c.path = ""; issuer = c.url }
         var found: MCPOAuth.ServerMetadata?
         for u in MCPOAuth.metadataURLs(issuer: try #require(issuer)) {
             if let (d, mr) = try? await URLSession.shared.data(from: u), (mr as? HTTPURLResponse)?.statusCode == 200, let m = MCPOAuth.parseServerMetadata(d) { found = m; break }
         }
         let meta = try #require(found)
-        #expect(meta.registrationEndpoint != nil)
-        #expect(MCPOAuth.authorizeURL(meta, clientID: "probe", pkce: MCPOAuth.PKCE(), resource: server.absoluteString) != nil)
+        #expect(meta.registrationEndpoint != nil, "dynamic client registration")
+        let scopes = MCPOAuth.requestedScopes(challenge: header, resourceMetadata: resourceMetadata)
+        if let expectedScopes { #expect(scopes == expectedScopes) }
+        #expect(!scopes.contains("sudo") && !scopes.contains("api"))
+        #expect(MCPOAuth.authorizeURL(meta, clientID: "probe", pkce: MCPOAuth.PKCE(), resource: server.absoluteString, scopes: scopes) != nil)
     }
 }

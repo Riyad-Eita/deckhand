@@ -24,6 +24,7 @@ public enum MCPOAuth {
         public var authorizationEndpoint: String
         public var tokenEndpoint: String
         public var registrationEndpoint: String?
+        /// Everything the server can grant; not what Deckhand asks for (see `requestedScopes`).
         public var scopes: [String]
     }
 
@@ -43,6 +44,27 @@ public enum MCPOAuth {
         c.path = "/.well-known/oauth-protected-resource" + path
         c.query = nil
         return c.url
+    }
+
+    /// `scope="…"` from a 401's WWW-Authenticate header: what this resource needs.
+    public static func scopes(fromWWWAuthenticate header: String?) -> [String] {
+        guard let header, let r = header.range(of: #"(^|[ ,])scope="([^"]*)""#, options: .regularExpression) else { return [] }
+        let part = header[r]
+        guard let open = part.range(of: "scope=\"") else { return [] }
+        return part[open.upperBound...].dropLast().split(separator: " ").map(String.init)
+    }
+
+    /// `scopes_supported` of the protected resource metadata.
+    public static func scopes(fromResourceMetadata data: Data?) -> [String] {
+        guard let data, let json = try? JSONValue.parse(data) else { return [] }
+        return (json["scopes_supported"]?.arrayValue ?? []).compactMap(\.stringValue)
+    }
+
+    /// The scopes to ask for (MCP authorization spec): the challenge's, else the resource's, else none. Never the
+    /// authorization server's whole list — that would ask for every right the account has (GitLab: api, sudo, …).
+    public static func requestedScopes(challenge: String?, resourceMetadata: Data?) -> [String] {
+        let fromChallenge = scopes(fromWWWAuthenticate: challenge)
+        return fromChallenge.isEmpty ? scopes(fromResourceMetadata: resourceMetadata) : fromChallenge
     }
 
     /// The authorization server named by the resource metadata.
@@ -115,7 +137,7 @@ public enum MCPOAuth {
         }
     }
 
-    public static func authorizeURL(_ meta: ServerMetadata, clientID: String, pkce: PKCE, resource: String) -> URL? {
+    public static func authorizeURL(_ meta: ServerMetadata, clientID: String, pkce: PKCE, resource: String, scopes: [String]) -> URL? {
         guard var c = URLComponents(string: meta.authorizationEndpoint) else { return nil }
         var items = c.queryItems ?? []
         items += [
@@ -127,7 +149,7 @@ public enum MCPOAuth {
             URLQueryItem(name: "state", value: pkce.state),
             URLQueryItem(name: "resource", value: resource),
         ]
-        if !meta.scopes.isEmpty { items.append(URLQueryItem(name: "scope", value: meta.scopes.joined(separator: " "))) }
+        if !scopes.isEmpty { items.append(URLQueryItem(name: "scope", value: scopes.joined(separator: " "))) }
         c.queryItems = items
         return c.url
     }
