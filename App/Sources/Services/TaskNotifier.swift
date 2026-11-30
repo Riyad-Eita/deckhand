@@ -81,9 +81,11 @@ final class TaskNotifier: NSObject, UNUserNotificationCenterDelegate {
 
     /// Looks at every running task on its server; notifies about the ones that ended.
     func checkServers() async -> Bool {
+        // Tasks written offline start first (server runs only: the app isn't open).
+        let queued = await QueuedTasks.shared.drain(inBackground: true)
         let context = ModelContext(DeckhandApp.container)
         let threads = ((try? context.fetch(FetchDescriptor<ChatThread>())) ?? []).filter { $0.cliRunActive && $0.cliRunID != nil }
-        var stillRunning = false
+        var stillRunning = queued || QueuedTasks.shared.lastStarted > 0
         for thread in threads {
             guard let server = thread.server, let id = thread.cliRunID,
                   let conn = try? await Connections.shared.connection(for: server),

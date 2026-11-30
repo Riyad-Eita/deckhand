@@ -44,7 +44,9 @@ public enum WebhookInspector {
             self.send_response(200); self.send_header("Content-Type", "text/plain"); self.end_headers(); self.wfile.write(b"ok\n")
         do_GET = do_POST = do_PUT = do_PATCH = do_DELETE = do_HEAD = do_OPTIONS = handle_any
         def log_message(self, *a): pass
-    http.server.ThreadingHTTPServer(("0.0.0.0", port), H).serve_forever()
+    server = http.server.ThreadingHTTPServer(("0.0.0.0", port), H)
+    open(log + ".ready", "w").close()   # listening: the start command waits for this file
+    server.serve_forever()
     """#
 
     /// Starts the endpoint (no root). Prints `@@started` or `@@busy` when the port is taken.
@@ -56,12 +58,13 @@ public enum WebhookInspector {
         open() { python3 -c "import socket,sys; s=socket.socket(); s.settimeout(0.5); sys.exit(0 if s.connect_ex(('127.0.0.1',\(port)))==0 else 1)"; }
         if open; then echo @@busy; exit 0; fi
         printf %s '\(b64)' | base64 -d > $D/inspector.py
-        : > $D/\(token).jsonl
+        : > $D/\(token).jsonl; rm -f $D/\(token).jsonl.ready
         T=$(command -v timeout >/dev/null 2>&1 && echo "timeout 3600" || echo "")
-        nohup $T python3 $D/inspector.py \(port) \(token) $D/\(token).jsonl >/dev/null 2>&1 </dev/null &
-        echo $! > $D/\(token).pid
-        for i in $(seq 1 30); do open && { echo @@started; exit 0; }; sleep 0.2; done
-        echo @@failed
+        nohup $T python3 $D/inspector.py \(port) \(token) $D/\(token).jsonl >/dev/null 2>$D/\(token).err </dev/null &
+        P=$!; echo $P > $D/\(token).pid
+        # The program writes .ready once it listens (a file check is cheap; starting python per probe is not).
+        for i in $(seq 1 150); do [ -e $D/\(token).jsonl.ready ] && { echo @@started; exit 0; }; kill -0 $P 2>/dev/null || break; sleep 0.2; done
+        echo @@failed; tail -c 600 $D/\(token).err 2>/dev/null
         """
     }
 
@@ -77,7 +80,7 @@ public enum WebhookInspector {
 
     public static func stopCommand(token: String) -> String? {
         guard valid(token: token) else { return nil }
-        return "D=\(dir); P=$(cat $D/\(token).pid 2>/dev/null); [ -n \"$P\" ] && kill \"$P\" 2>/dev/null; pkill -f \"inspector.py [0-9]* \(token)\" 2>/dev/null; rm -f $D/\(token).pid $D/\(token).jsonl; echo @@stopped"
+        return "D=\(dir); P=$(cat $D/\(token).pid 2>/dev/null); [ -n \"$P\" ] && kill \"$P\" 2>/dev/null; pkill -f \"inspector.py [0-9]* \(token)\" 2>/dev/null; rm -f $D/\(token).pid $D/\(token).jsonl $D/\(token).jsonl.ready $D/\(token).err; echo @@stopped"
     }
 
     public struct Read: Sendable { public var running: Bool; public var requests: [Request] }

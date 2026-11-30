@@ -17606,6 +17606,56 @@
         }
       }
     },
+    "Queue": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einreihen"
+          }
+        }
+      }
+    },
+    "Queued": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartet"
+          }
+        }
+      }
+    },
+    "Queued task started": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartende Aufgabe gestartet"
+          }
+        }
+      }
+    },
+    "Queued — starts as soon as %@ can be reached.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartet – startet, sobald %@ erreichbar ist."
+          }
+        }
+      }
+    },
+    "Queued — starts when you're back online and %@ answers.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartet – startet, sobald du wieder online bist und %@ antwortet."
+          }
+        }
+      }
+    },
     "Quick commands": {
       "localizations": {
         "de": {
@@ -20467,6 +20517,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Webhooks senden an"
+          }
+        }
+      }
+    },
+    "Send when the server is reachable": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senden, sobald der Server erreichbar ist"
           }
         }
       }
@@ -25649,6 +25709,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ausprobieren"
+          }
+        }
+      }
+    },
+    "Try now": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt versuchen"
           }
         }
       }

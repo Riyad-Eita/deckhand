@@ -305,6 +305,16 @@ struct AgentChatView: View {
             .padding(.horizontal, 16).padding(.top, 6)
             .accessibilityIdentifier("chat.planFirst")
         }
+        if let queued = model.thread.queuedPrompt {
+            QueuedCard(text: queued, server: model.server.displayName, offline: !QueuedTasks.shared.isOnline,
+                       busy: QueuedTasks.shared.draining) {
+                Task { await QueuedTasks.shared.drain() }
+            } edit: {
+                draft = QueuedTasks.shared.cancel(model.thread) ?? draft
+                composerFocused = true
+            }
+            .padding(.horizontal, 12).padding(.top, 6)
+        }
         if !images.isEmpty {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
@@ -336,6 +346,9 @@ struct AgentChatView: View {
                 Toggle(isOn: Binding(get: { model.thread.planFirst }, set: { model.thread.planFirst = $0 })) {
                     Label("Plan first", systemImage: "list.bullet.clipboard")
                 }
+                Button { queueDraft() } label: { Label("Send when the server is reachable", systemImage: "clock.arrow.circlepath") }
+                    .disabled(draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || model.isRunning)
+                    .accessibilityIdentifier("chat.queue")
             } label: {
                 Image(systemName: "paperclip").font(.system(size: 20, weight: .medium)).frame(width: 32, height: 36)
             }
@@ -373,16 +386,21 @@ struct AgentChatView: View {
                 }
                 .accessibilityLabel("Stop")
             } else {
+                let offline = !QueuedTasks.shared.isOnline
                 Button {
+                    // No network: the task waits on the phone and starts once the server answers.
+                    if offline && images.isEmpty { queueDraft(); return }
                     model.send(draft, images: images)
                     draft = ""
                     images = []
                     composerFocused = false   // the keyboard makes room for the agent's work
                 } label: {
-                    Image(systemName: "arrow.up.circle.fill").font(.system(size: 32))
+                    Image(systemName: offline && images.isEmpty ? "clock.arrow.circlepath" : "arrow.up.circle.fill").font(.system(size: offline && images.isEmpty ? 26 : 32))
+                        .frame(width: 32, height: 32)
                 }
-                .disabled(draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && images.isEmpty)
-                .accessibilityLabel("Send")
+                .disabled(draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && images.isEmpty || model.thread.queuedPrompt != nil)
+                .accessibilityLabel(offline && images.isEmpty ? "Queue" : "Send")
+                .accessibilityIdentifier("chat.send")
             }
         }
         .padding(.horizontal, 12)
@@ -391,6 +409,12 @@ struct AgentChatView: View {
     }
 
     // MARK: Uploads
+
+    private func queueDraft() {
+        QueuedTasks.shared.queue(model.thread, draft)
+        draft = ""
+        composerFocused = false
+    }
 
     private func uploadPhoto(_ item: PhotosPickerItem) async {
         guard let data = try? await item.loadTransferable(type: Data.self) else { uploadError = String(localized: "Couldn't read the photo."); return }
@@ -1329,5 +1353,42 @@ private struct UsageWarningBar: View {
         .padding(.horizontal, 16).padding(.top, 8)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("usage.warning")
+    }
+}
+
+/// A task written while the server couldn't be reached: starts by itself once it can.
+private struct QueuedCard: View {
+    let text: String
+    let server: String
+    let offline: Bool
+    let busy: Bool
+    let tryNow: () -> Void
+    let edit: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label {
+                Text(offline ? "Queued — starts when you're back online and \(server) answers."
+                             : "Queued — starts as soon as \(server) can be reached.")
+            } icon: { Image(systemName: "clock.arrow.circlepath") }
+            .font(.caption.weight(.semibold)).foregroundStyle(.orange)
+            Text(text).font(.subheadline).lineLimit(4)
+            HStack(spacing: 10) {
+                Button(action: tryNow) {
+                    if busy { ProgressView().controlSize(.small) } else { Text("Try now") }
+                }
+                .buttonStyle(.bordered).disabled(offline || busy)
+                .accessibilityIdentifier("chat.queue.try")
+                Button("Edit", action: edit).buttonStyle(.bordered)
+                    .accessibilityIdentifier("chat.queue.edit")
+            }
+            .controlSize(.small)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.card, in: RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: Theme.corner, style: .continuous).stroke(Color.orange.opacity(0.5)))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("chat.queued")
     }
 }

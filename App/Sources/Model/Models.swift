@@ -131,6 +131,9 @@ final class ChatThread {
     var chatHostRaw: String?
     /// Pinned tasks stay at the top of the server's list.
     var pinned: Bool = false
+    /// Written while offline: starts once the server can be reached (see QueuedTasks).
+    var queuedPrompt: String?
+    var queuedAt: Date?
     /// Own-key task that runs on the server (keeps going while the phone is locked): the CLI doing it with the key.
     var ownKeyOnServerRaw: String?
     var server: Server?
