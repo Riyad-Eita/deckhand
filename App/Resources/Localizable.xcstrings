@@ -228,6 +228,16 @@
         }
       }
     },
+    "%@ has no billing API: estimated from the list prices of what's in the account. A notification comes when the month passes the budget, or is about to.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hat keine Abrechnungs-API: geschätzt aus den Listenpreisen dessen, was im Konto ist. Eine Mitteilung kommt, wenn der Monat das Budget überschreitet oder kurz davor ist."
+          }
+        }
+      }
+    },
     "%@ hit its usage limit; it resets %@.": {
       "localizations": {
         "de": {
@@ -254,6 +264,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ ist auf dem Stand von %2$@."
+          }
+        }
+      }
+    },
+    "%@ is heading over budget": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ läuft über das Budget"
+          }
+        }
+      }
+    },
+    "%@ is over budget": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ist über dem Budget"
           }
         }
       }
@@ -458,6 +488,16 @@
         }
       }
     },
+    "%@ so far this month; your budget is %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ bisher diesen Monat; dein Budget ist %2$@."
+          }
+        }
+      }
+    },
     "%@ status": {
       "localizations": {
         "de": {
@@ -610,6 +650,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@, Anschrift wie oben"
+          }
+        }
+      }
+    },
+    "%@/mo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/Monat"
           }
         }
       }
@@ -3813,6 +3863,16 @@
         }
       }
     },
+    "At this rate the month costs %@; your budget is %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei diesem Stand kostet der Monat %1$@; dein Budget ist %2$@."
+          }
+        }
+      }
+    },
     "Attach": {
       "localizations": {
         "de": {
@@ -4209,6 +4269,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Große Aufgaben können auf den Reset warten: Tippe in einer Aufgabe auf Nach dem Reset starten, wenn das Limit nah ist."
+          }
+        }
+      }
+    },
+    "Billed usage from %@. A notification comes when the month passes the budget, or is about to.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abgerechnete Nutzung von %@. Eine Mitteilung kommt, wenn der Monat das Budget überschreitet oder kurz davor ist."
           }
         }
       }
@@ -6691,6 +6761,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wird kopiert …"
+          }
+        }
+      }
+    },
+    "Costs this month": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kosten diesen Monat"
           }
         }
       }
@@ -11205,6 +11285,16 @@
         }
       }
     },
+    "Heading over budget at this rate": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf dem Weg über das Budget"
+          }
+        }
+      }
+    },
     "Health URL, e.g. http://127.0.0.1:3000/": {
       "localizations": {
         "de": {
@@ -11531,6 +11621,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ich hab's gesichert"
+          }
+        }
+      }
+    },
+    "IP address not assigned": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IP-Adresse nicht zugewiesen"
           }
         }
       }
@@ -14087,6 +14187,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Überwachung"
+          }
+        }
+      }
+    },
+    "Monthly budget": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monatsbudget"
           }
         }
       }
@@ -17084,6 +17194,16 @@
         }
       }
     },
+    "Over budget": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Über dem Budget"
+          }
+        }
+      }
+    },
     "Overwrite": {
       "localizations": {
         "de": {
@@ -17140,6 +17260,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zu prüfende Seiten, z. B. https://example.com/ https://example.com/login"
+          }
+        }
+      }
+    },
+    "Paid for, not used · %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezahlt, nicht genutzt · %@"
           }
         }
       }
@@ -19246,6 +19376,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Das Konto ließ sich nicht entfernen."
+          }
+        }
+      }
+    },
+    "Removing these would save about %@ a month.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne diese sparst du etwa %@ im Monat."
           }
         }
       }
@@ -22521,6 +22661,26 @@
         }
       }
     },
+    "So far this month": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bisher diesen Monat"
+          }
+        }
+      }
+    },
+    "So far this month (estimate)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bisher diesen Monat (geschätzt)"
+          }
+        }
+      }
+    },
     "Solid all-rounder; can use tools for simple agent tasks.": {
       "localizations": {
         "de": {
@@ -23228,6 +23388,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gestoppte Container, ungenutzte Netzwerke, verwaiste Images und Build-Cache. Laufende Container und Volumes bleiben."
+          }
+        }
+      }
+    },
+    "Stopped server — still billed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestoppter Server – wird weiter berechnet"
           }
         }
       }
@@ -27794,6 +27964,16 @@
         }
       }
     },
+    "Volume not attached to a server": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volume an keinem Server"
+          }
+        }
+      }
+    },
     "WORKS WITH": {
       "localizations": {
         "de": {
@@ -28320,6 +28500,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Was CPU und Speicher braucht; hängende Prozesse beenden"
+          }
+        }
+      }
+    },
+    "What your accounts cost, a budget with an alert, and what you pay for without using it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was deine Konten kosten, ein Budget mit Alarm, und wofür du zahlst, ohne es zu nutzen."
           }
         }
       }
@@ -29771,6 +29961,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Passwort"
+          }
+        }
+      }
+    },
+    "per month at this rate": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pro Monat bei diesem Stand"
           }
         }
       }
