@@ -32,7 +32,14 @@ import Testing
         try FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
         FileManager.default.createFile(atPath: dir + "/hk", contents: Data(host.privateKey.utf8), attributes: [.posixPermissions: 0o600])
         FileManager.default.createFile(atPath: dir + "/ak", contents: Data((login.publicKey + "\n").utf8), attributes: [.posixPermissions: 0o600])
-        let port = Int.random(in: 42000...46000)
+        let port: Int = {   // a free port from the system (random ranges collide with other suites)
+            let fd = socket(AF_INET, SOCK_STREAM, 0); defer { close(fd) }
+            var a = sockaddr_in(); a.sin_family = sa_family_t(AF_INET); a.sin_addr.s_addr = inet_addr("127.0.0.1")
+            var len = socklen_t(MemoryLayout<sockaddr_in>.size)
+            _ = withUnsafePointer(to: &a) { $0.withMemoryRebound(to: sockaddr.self, capacity: 1) { bind(fd, $0, len) } }
+            _ = withUnsafeMutablePointer(to: &a) { $0.withMemoryRebound(to: sockaddr.self, capacity: 1) { getsockname(fd, $0, &len) } }
+            return Int(UInt16(bigEndian: a.sin_port))
+        }()
         let config = "Port \(port)\nListenAddress 127.0.0.1\nHostKey \(dir)/hk\nAuthorizedKeysFile \(dir)/ak\nPidFile \(dir)/pid\nUsePAM no\nStrictModes no\nPasswordAuthentication no\n"
         try config.write(toFile: dir + "/cfg", atomically: true, encoding: .utf8)
         let shell = LocalShell()

@@ -834,6 +834,16 @@
         }
       }
     },
+    "%lld of %lld checks passed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld von %2$lld Prüfungen bestanden"
+          }
+        }
+      }
+    },
     "%lld of %lld running": {
       "localizations": {
         "de": {
@@ -2480,6 +2490,16 @@
         }
       }
     },
+    "All checks": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Prüfungen"
+          }
+        }
+      }
+    },
     "All clear: undo the lockdown": {
       "localizations": {
         "de": {
@@ -3429,6 +3449,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Datei anhängen"
+          }
+        }
+      }
+    },
+    "Attention": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achtung"
           }
         }
       }
@@ -4750,6 +4780,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dein Server prüft per cron. Antwortzeiten der letzten 24 Stunden."
+          }
+        }
+      }
+    },
+    "Checked on %@ with Deckhand.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geprüft am %@ mit Deckhand."
           }
         }
       }
@@ -6832,6 +6872,16 @@
         }
       }
     },
+    "Date": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datum"
+          }
+        }
+      }
+    },
     "Date Modified": {
       "localizations": {
         "de": {
@@ -8730,6 +8780,16 @@
         }
       }
     },
+    "Every measure was made with a backup of the changed files and can be rolled back.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jede Maßnahme wurde mit einer Sicherung der geänderten Dateien umgesetzt und lässt sich zurücknehmen."
+          }
+        }
+      }
+    },
     "Every minute": {
       "localizations": {
         "de": {
@@ -9380,6 +9440,16 @@
         }
       }
     },
+    "Fix needed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu beheben"
+          }
+        }
+      }
+    },
     "Fix ready": {
       "localizations": {
         "de": {
@@ -9616,6 +9686,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gespeicherten Schlüssel vergessen …"
+          }
+        }
+      }
+    },
+    "Found": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Befund"
           }
         }
       }
@@ -12741,6 +12821,16 @@
         }
       }
     },
+    "Measures taken": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durchgeführte Maßnahmen"
+          }
+        }
+      }
+    },
     "Measuring…": {
       "localizations": {
         "de": {
@@ -15340,6 +15430,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Auf dem Mac öffnen"
+          }
+        }
+      }
+    },
+    "Open points": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offene Punkte"
           }
         }
       }
@@ -19011,6 +19111,16 @@
         }
       }
     },
+    "Score: %lld of 100": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Punktzahl: %lld von 100"
+          }
+        }
+      }
+    },
     "Screen": {
       "localizations": {
         "de": {
@@ -19257,6 +19367,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sicherheits-Check"
+          }
+        }
+      }
+    },
+    "Security report: %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherheitsbericht: %@"
           }
         }
       }
@@ -19907,6 +20027,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stattdessen meinen eigenen Zugang teilen …"
+          }
+        }
+      }
+    },
+    "Share a report": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bericht teilen"
           }
         }
       }
@@ -23585,6 +23715,16 @@
         }
       }
     },
+    "This report lists settings only; it contains no passwords, keys or tokens.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Bericht listet nur Einstellungen auf; er enthält keine Passwörter, Schlüssel oder Tokens."
+          }
+        }
+      }
+    },
     "This run is no longer on the server.": {
       "localizations": {
         "de": {
@@ -26589,6 +26729,16 @@
         }
       }
     },
+    "applied": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "umgesetzt"
+          }
+        }
+      }
+    },
     "banned now": {
       "localizations": {
         "de": {
@@ -26781,6 +26931,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Health-Check fehlgeschlagen, zurückgerollt"
+          }
+        }
+      }
+    },
+    "failed, undone": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fehlgeschlagen, rückgängig gemacht"
           }
         }
       }
@@ -27163,6 +27323,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "rkhunter und chkrootkit suchen nach Rootkits und manipulierten Systemdateien; ClamAV sucht bekannte Malware in Home- und Web-Ordnern."
+          }
+        }
+      }
+    },
+    "rolled back": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zurückgenommen"
           }
         }
       }
