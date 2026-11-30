@@ -50,6 +50,17 @@ struct TeamView: View {
             } else if error == nil {
                 HStack { Spacer(); ProgressView(); Spacer() }.listRowBackground(Color.clear)
             }
+            Section {
+                NavigationLink { AuditLogView(server: server) } label: {
+                    Label("Audit log", systemImage: "list.bullet.clipboard")
+                }
+                .accessibilityIdentifier("team.audit")
+                NavigationLink { FourEyesView(server: server) } label: {
+                    Label("Four-eyes approvals", systemImage: "person.2.badge.key")
+                }
+            } footer: {
+                Text("Who let which agent do what, per person — and steps that need a second person's approval.")
+            }
         }
         .navigationTitle("People")
         .toolbar {
