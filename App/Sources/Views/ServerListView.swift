@@ -85,6 +85,11 @@ struct ServerListView: View {
                     }
                     .sidebarRow("briefing")
                     .accessibilityIdentifier("home.briefing")
+                    NavigationLink { WakeOnLANView().sidebarPage("wake") } label: {
+                        Label("Wake on LAN", systemImage: "power")
+                    }
+                    .sidebarRow("wake")
+                    .accessibilityIdentifier("home.wake")
                     NavigationLink { CloudServersView().sidebarPage("cloud") } label: {
                         Label("Cloud servers", systemImage: "cloud")
                     }

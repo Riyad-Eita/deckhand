@@ -1303,6 +1303,16 @@
         }
       }
     },
+    "22 for SSH, 3389 for Remote Desktop, 445 for file sharing; 0 uses ping.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "22 für SSH, 3389 für Remote Desktop, 445 für Dateifreigabe; 0 nutzt Ping."
+          }
+        }
+      }
+    },
     "24 hours": {
       "localizations": {
         "de": {
@@ -1599,6 +1609,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ein Score und eine Liste von Fixes, das Wichtigste zuerst"
+          }
+        }
+      }
+    },
+    "A server on the same network as the machine, like a Raspberry Pi. 255.255.255.255 works on most networks; use your LAN's broadcast address (e.g. 192.168.1.255) if not.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Server im selben Netz wie das Gerät, etwa ein Raspberry Pi. 255.255.255.255 funktioniert in den meisten Netzen; sonst die Broadcast-Adresse deines LANs (z. B. 192.168.1.255)."
           }
         }
       }
@@ -1999,6 +2019,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Key für %@ hinzufügen"
+          }
+        }
+      }
+    },
+    "Add a machine": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerät hinzufügen"
+          }
+        }
+      }
+    },
+    "Add a machine to wake it from here: a server on the same network sends the magic packet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge ein Gerät hinzu, um es von hier aufzuwecken: Ein Server im selben Netz schickt das Magic Packet."
           }
         }
       }
@@ -3393,6 +3433,16 @@
         }
       }
     },
+    "Asleep or off": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schläft oder aus"
+          }
+        }
+      }
+    },
     "At every boot": {
       "localizations": {
         "de": {
@@ -3579,6 +3629,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Durchschnitt"
+          }
+        }
+      }
+    },
+    "Awake": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wach"
+          }
+        }
+      }
+    },
+    "Awake when it answers": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wach, wenn es antwortet"
           }
         }
       }
@@ -3919,6 +3989,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bring einen Agenten mit"
+          }
+        }
+      }
+    },
+    "Broadcast address": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Broadcast-Adresse"
           }
         }
       }
@@ -8318,6 +8398,16 @@
         }
       }
     },
+    "Edit machine": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerät bearbeiten"
+          }
+        }
+      }
+    },
     "Edit record": {
       "localizations": {
         "de": {
@@ -12671,6 +12761,16 @@
         }
       }
     },
+    "MAC address": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MAC-Adresse"
+          }
+        }
+      }
+    },
     "MCP servers like GitHub, documentation or your own tools — for every agent.": {
       "localizations": {
         "de": {
@@ -13780,6 +13880,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keine Antwort"
+          }
+        }
+      }
+    },
+    "No answer after 3 minutes. Is Wake-on-LAN on, and is the server on the same network?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach 3 Minuten keine Antwort. Ist Wake-on-LAN eingeschaltet und steht der Server im selben Netz?"
           }
         }
       }
@@ -19491,6 +19601,16 @@
         }
       }
     },
+    "Send through": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senden über"
+          }
+        }
+      }
+    },
     "Send your key to %@?": {
       "localizations": {
         "de": {
@@ -20517,6 +20637,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Site-Prüfung"
+          }
+        }
+      }
+    },
+    "Six pairs of hex digits, like 3c:22:fb:01:9a:4e.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sechs Hex-Paare, etwa 3c:22:fb:01:9a:4e."
           }
         }
       }
@@ -22725,6 +22855,16 @@
         }
       }
     },
+    "The machine needs Wake-on-LAN turned on in its BIOS or network settings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wake-on-LAN muss im BIOS oder in den Netzwerk-Einstellungen des Geräts eingeschaltet sein."
+          }
+        }
+      }
+    },
     "The microphone couldn't be used for dictation.": {
       "localizations": {
         "de": {
@@ -22985,6 +23125,16 @@
         }
       }
     },
+    "The server couldn't send the packet (it needs python3).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Server konnte das Paket nicht senden (er braucht python3)."
+          }
+        }
+      }
+    },
     "The server didn't accept the change.": {
       "localizations": {
         "de": {
@@ -23061,6 +23211,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Der Server dieses Chats wurde entfernt. Wähle im Titel einen anderen."
+          }
+        }
+      }
+    },
+    "The server for this machine was removed.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Server für dieses Gerät wurde entfernt."
           }
         }
       }
@@ -25546,6 +25706,36 @@
         }
       }
     },
+    "Wake": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufwecken"
+          }
+        }
+      }
+    },
+    "Wake on LAN": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wake on LAN"
+          }
+        }
+      }
+    },
+    "Waking… %lld s": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird geweckt … %lld s"
+          }
+        }
+      }
+    },
     "Watch": {
       "localizations": {
         "de": {
@@ -27343,6 +27533,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "von dir zurückgerollt"
+          }
+        }
+      }
+    },
+    "server removed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server entfernt"
           }
         }
       }
