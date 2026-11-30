@@ -105,6 +105,11 @@ struct ServerListView: View {
                     }
                     .sidebarRow("hosted")
                     .accessibilityIdentifier("home.hosted")
+                    NavigationLink { ObjectStorageView().sidebarPage("storage") } label: {
+                        Label("Object storage", systemImage: "archivebox")
+                    }
+                    .sidebarRow("storage")
+                    .accessibilityIdentifier("home.storage")
                     NavigationLink { AppStoreView().sidebarPage("appstore") } label: {
                         Label("App Store Connect", systemImage: "app.badge.checkmark")
                     }
