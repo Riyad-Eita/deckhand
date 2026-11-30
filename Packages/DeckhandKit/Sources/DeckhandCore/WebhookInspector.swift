@@ -63,7 +63,7 @@ public enum WebhookInspector {
         nohup $T python3 $D/inspector.py \(port) \(token) $D/\(token).jsonl >/dev/null 2>$D/\(token).err </dev/null &
         P=$!; echo $P > $D/\(token).pid
         # The program writes .ready once it listens (a file check is cheap; starting python per probe is not).
-        for i in $(seq 1 150); do [ -e $D/\(token).jsonl.ready ] && { echo @@started; exit 0; }; kill -0 $P 2>/dev/null || break; sleep 0.2; done
+        for i in $(seq 1 300); do [ -e $D/\(token).jsonl.ready ] && { echo @@started; exit 0; }; kill -0 $P 2>/dev/null || break; sleep 0.2; done
         echo @@failed; tail -c 600 $D/\(token).err 2>/dev/null
         """
     }
