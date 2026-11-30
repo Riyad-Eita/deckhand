@@ -8,6 +8,7 @@ struct DeckhandWidgets: WidgetBundle {
     var body: some Widget {
         TaskLiveActivity()
         ServerStatusWidget()
+        SalesWidget()
     }
 }
 #else
@@ -16,6 +17,7 @@ struct DeckhandWidgets: WidgetBundle {
 struct DeckhandWidgets: WidgetBundle {
     var body: some Widget {
         ServerStatusWidget()
+        SalesWidget()
     }
 }
 #endif

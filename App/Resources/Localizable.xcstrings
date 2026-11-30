@@ -4544,6 +4544,16 @@
         }
       }
     },
+    "Change vendor number": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vendor-Nummer ändern"
+          }
+        }
+      }
+    },
     "Changed and deleted files come back as they were; new files are removed.": {
       "localizations": {
         "de": {
@@ -4640,6 +4650,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die Rolle ließ sich nicht ändern."
+          }
+        }
+      }
+    },
+    "Chart": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagramm"
           }
         }
       }
@@ -5864,6 +5884,16 @@
         }
       }
     },
+    "Connect App Store Connect first.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinde zuerst App Store Connect."
+          }
+        }
+      }
+    },
     "Connect GitHub": {
       "localizations": {
         "de": {
@@ -6525,6 +6555,16 @@
         }
       }
     },
+    "Countries": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Länder"
+          }
+        }
+      }
+    },
     "Countries looked up at ipwho.is — only the banned addresses are sent.": {
       "localizations": {
         "de": {
@@ -6918,6 +6958,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "DNS"
+          }
+        }
+      }
+    },
+    "Daily": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Täglich"
           }
         }
       }
@@ -8267,12 +8317,42 @@
         }
       }
     },
+    "Downloads are first-time downloads (no updates). Proceeds are in %@; sales in other currencies are left out of the total. Apple publishes each day's report the next morning.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads sind Erst-Downloads (ohne Updates). Erlöse in %@; Verkäufe in anderen Währungen sind in der Summe nicht enthalten. Apple veröffentlicht den Bericht eines Tages am nächsten Morgen."
+          }
+        }
+      }
+    },
+    "Downloads per %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads pro %@"
+          }
+        }
+      }
+    },
     "Downloads the latest package lists. Nothing is installed.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Lädt die neuesten Paketlisten. Es wird nichts installiert."
+          }
+        }
+      }
+    },
+    "Downloads · 30 days": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads · 30 Tage"
           }
         }
       }
@@ -16775,6 +16855,16 @@
         }
       }
     },
+    "Proceeds": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlöse"
+          }
+        }
+      }
+    },
     "Process Options": {
       "localizations": {
         "de": {
@@ -17326,6 +17416,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lese %@"
+          }
+        }
+      }
+    },
+    "Reading 30 daily reports…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lese 30 Tagesberichte …"
           }
         }
       }
@@ -19101,6 +19201,16 @@
         }
       }
     },
+    "Sales and downloads": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verkäufe und Downloads"
+          }
+        }
+      }
+    },
     "Sampled by cron every 5 minutes; nothing leaves the server except when you open this screen.": {
       "localizations": {
         "de": {
@@ -20587,6 +20697,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zeig mir, was sich im letzten Git-Commit hier geändert hat"
+          }
+        }
+      }
+    },
+    "Show sales": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verkäufe anzeigen"
           }
         }
       }
@@ -25846,6 +25966,16 @@
         }
       }
     },
+    "Vendor number": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vendor-Nummer"
+          }
+        }
+      }
+    },
     "View": {
       "localizations": {
         "de": {
@@ -27189,6 +27319,16 @@
         }
       }
     },
+    "Your vendor number is in App Store Connect under Payments and Financial Reports (top left). The API key needs access to Sales and Trends (Admin, Finance or Sales role).": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Vendor-Nummer steht in App Store Connect unter Zahlungen und Finanzberichte (oben links). Der API-Schlüssel braucht Zugriff auf Umsätze und Trends (Rolle Admin, Finanzen oder Vertrieb)."
+          }
+        }
+      }
+    },
     "Your ~/.ssh/config, a CSV export (Termius and others) and the private key files it names — pick them together. Keys stay on this %@, in its Keychain.": {
       "localizations": {
         "de": {
@@ -27315,6 +27455,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "curl wurde mit Exit-Code %lld beendet."
+          }
+        }
+      }
+    },
+    "day": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tag"
           }
         }
       }
@@ -28116,6 +28266,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "über %@"
+          }
+        }
+      }
+    },
+    "week": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Woche"
           }
         }
       }

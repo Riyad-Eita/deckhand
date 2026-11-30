@@ -16,6 +16,10 @@ struct AppStoreView: View {
             if account.isConnected {
                 List {
                     if let error { ProblemView(message: error, compact: true) }
+                    Section {
+                        NavigationLink { AppStoreSalesView() } label: { Label("Sales and downloads", systemImage: "chart.bar.xaxis") }
+                            .accessibilityIdentifier("asc.sales")
+                    }
                     if let apps {
                         Section {
                             if apps.isEmpty { Text("No apps in this team yet.").foregroundStyle(.secondary) }
