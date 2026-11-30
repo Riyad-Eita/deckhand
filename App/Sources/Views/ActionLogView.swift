@@ -12,7 +12,7 @@ struct ActionLogView: View {
     /// Secrets masked as in the chat (export: always redacted — it leaves the device).
     private func shown(_ text: String) -> String { settings.hideSecrets ? Secrets.mask(text) : text }
 
-    private var entries: [ActionLog.Entry] { ActionLog.entries(thread.messages) }
+    private var entries: [ActionLog.Entry] { ActionLog.entries(thread.messages, approvals: FourEyes.decodeApprovals(thread.fourEyesApprovals)) }
 
     var body: some View {
         let entries = entries
@@ -56,6 +56,11 @@ struct ActionLogView: View {
                                     if e.failed == true { Text("failed").foregroundStyle(.red) }
                                 }
                                 .font(.caption2).foregroundStyle(.secondary)
+                                if !e.approvals.isEmpty {
+                                    Label("Approved by \(e.approvals.joined(separator: " and "))", systemImage: "person.2.badge.key")
+                                        .font(.caption2).foregroundStyle(.green)
+                                        .accessibilityIdentifier("log.approvals")
+                                }
                                 if open.contains(e.id), !e.output.isEmpty {
                                     Text(shown(e.output)).font(Theme.monoSmall).foregroundStyle(.secondary).textSelection(.enabled)
                                 }

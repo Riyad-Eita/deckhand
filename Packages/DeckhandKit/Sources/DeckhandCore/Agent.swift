@@ -77,6 +77,8 @@ public struct Agent: Sendable {
     public var redactSecrets: Bool
     /// Asks the server's house rules about a call before it runs (nil: no rules).
     public var ruleCheck: (@Sendable (ToolCall) async -> HouseRules.Block?)?
+    /// Why a call needs a second person's approval on this server (four-eyes), or nil. Such a call always asks.
+    public var fourEyesCheck: (@Sendable (ToolCall) -> String?)?
     public var approve: @Sendable (ApprovalRequest) async -> ApprovalDecision
 
     public init(
@@ -88,10 +90,12 @@ public struct Agent: Sendable {
         maxTurns: Int = 60,
         redactSecrets: Bool = true,
         ruleCheck: (@Sendable (ToolCall) async -> HouseRules.Block?)? = nil,
+        fourEyesCheck: (@Sendable (ToolCall) -> String?)? = nil,
         approve: @escaping @Sendable (ApprovalRequest) async -> ApprovalDecision
     ) {
         self.redactSecrets = redactSecrets
         self.ruleCheck = ruleCheck
+        self.fourEyesCheck = fourEyesCheck
         self.provider = provider
         self.shell = shell
         self.tools = tools
@@ -234,7 +238,8 @@ public struct Agent: Sendable {
         if let raw = call.input["INVALID_JSON"]?.stringValue {
             return ToolResult(toolUseID: call.id, content: "{\"INVALID_JSON\": \(JSONValue.string(raw).jsonString())}", isError: true)
         }
-        let danger = DangerCheck.assess(call)
+        let fourEyes = fourEyesCheck?(call)
+        let danger = DangerCheck.assess(call) ?? fourEyes
         // House rules can't be switched off by the approval policy: a call that breaks one always waits for the user.
         let rule = await ruleCheck?(call)
         let needsApproval = danger != nil || rule != nil || {

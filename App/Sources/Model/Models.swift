@@ -103,6 +103,8 @@ enum Engine: String, Codable, CaseIterable, Identifiable {
 @Model
 final class ChatThread {
     var id: UUID = UUID()
+    /// Four-eyes approvals given in this task (JSON: tool call id → who approved), for the action log.
+    var fourEyesApprovals: String = ""
     var title: String = "New task"
     var createdAt: Date = Date()
     var updatedAt: Date = Date()
