@@ -25,6 +25,7 @@ struct ServerDashboardView: View {
     @State private var seedHomeLab = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "homelab"
     @State private var seedSimulators = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "simulators"
     @State private var seedTwin = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "twin"
+    @State private var seedPreviews = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "previews"
     @State private var seedUptime = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "uptime"
     @State private var seedConflict = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "conflict"
     @State private var seedSessions = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "sessions"
@@ -212,6 +213,14 @@ struct ServerDashboardView: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("dashboard.pullRequests")
+                        Divider().padding(.leading, 58)
+                        NavigationLink {
+                            PRPreviewsView(server: server)
+                        } label: {
+                            ManageRow(title: "Pull request previews", subtitle: "Every open pull request running on this server, rebuilt on push, removed when it closes", symbol: "eye.square")
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("dashboard.previews")
                         Divider().padding(.leading, 58)
                         NavigationLink {
                             GitHubInboxView(server: server)
@@ -512,6 +521,7 @@ struct ServerDashboardView: View {
         .navigationDestination(isPresented: $seedWebhooks) { WebhookInspectorView(server: server) }
         .navigationDestination(isPresented: $seedHomeLab) { HomeLabView(server: server) }
         .navigationDestination(isPresented: $seedSimulators) { SimulatorsView(server: server) }
+        .navigationDestination(isPresented: $seedPreviews) { PRPreviewsView(server: server) }
         .navigationDestination(isPresented: $seedTwin) {
             TwinView(server: server, container: "shop-web-1", image: "nginx:1.29-alpine", port: "80")
         }

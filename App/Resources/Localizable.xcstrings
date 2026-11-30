@@ -1294,6 +1294,16 @@
         }
       }
     },
+    "*.%@ doesn't point at this server yet. Add a wildcard DNS record (A or CNAME) for it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "*.%@ zeigt noch nicht auf diesen Server. Lege dafür einen Wildcard-DNS-Eintrag (A oder CNAME) an."
+          }
+        }
+      }
+    },
     "+%lld −%lld in %lld files": {
       "localizations": {
         "de": {
@@ -2332,6 +2342,16 @@
         }
       }
     },
+    "Add a repository": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repository hinzufügen"
+          }
+        }
+      }
+    },
     "Add a rule": {
       "localizations": {
         "de": {
@@ -2905,6 +2925,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alles gut"
+          }
+        }
+      }
+    },
+    "All its previews stop. Their containers, images, volumes and checkouts are removed.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Vorschauen stoppen. Ihre Container, Images, Volumes und Checkouts werden entfernt."
           }
         }
       }
@@ -4032,6 +4062,16 @@
         }
       }
     },
+    "At most %lld previews": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Höchstens %lld Vorschauen"
+          }
+        }
+      }
+    },
     "At most %lld× an hour": {
       "localizations": {
         "de": {
@@ -4452,6 +4492,16 @@
         }
       }
     },
+    "Between 1 and 10 previews at once.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwischen 1 und 10 Vorschauen gleichzeitig."
+          }
+        }
+      }
+    },
     "Big tasks can wait for the reset: in a task, tap Start after the reset when the limit is close.": {
       "localizations": {
         "de": {
@@ -4772,6 +4822,26 @@
         }
       }
     },
+    "Built from the pull request's Dockerfile, or with its compose file when you name the service that serves the app.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebaut aus dem Dockerfile des Pull Requests oder mit seiner Compose-Datei, wenn du den Dienst nennst, der die App ausliefert."
+          }
+        }
+      }
+    },
+    "Built with": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebaut mit"
+          }
+        }
+      }
+    },
     "Business": {
       "localizations": {
         "de": {
@@ -4879,6 +4949,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "CPU, Speicher, Platte und Laufzeit eines deiner Server."
+          }
+        }
+      }
+    },
+    "CPUs looks like 0.5, 1 or 2.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPUs sieht aus wie 0.5, 1 oder 2."
+          }
+        }
+      }
+    },
+    "CPUs per container": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPUs pro Container"
           }
         }
       }
@@ -5573,6 +5663,16 @@
         }
       }
     },
+    "Checked %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geprüft %@"
+          }
+        }
+      }
+    },
     "Checked %@. Pushes at 30, 7 and 1 days left.": {
       "localizations": {
         "de": {
@@ -5599,6 +5699,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geprüft am %@ mit Deckhand."
+          }
+        }
+      }
+    },
+    "Checking for pull requests…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suche nach Pull Requests …"
           }
         }
       }
@@ -6443,6 +6553,16 @@
         }
       }
     },
+    "Comment the link on the pull request": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link im Pull Request kommentieren"
+          }
+        }
+      }
+    },
     "Commit": {
       "localizations": {
         "de": {
@@ -6519,6 +6639,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Compose"
+          }
+        }
+      }
+    },
+    "Compose service": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compose-Dienst"
           }
         }
       }
@@ -8896,6 +9026,26 @@
         }
       }
     },
+    "Docker isn't available to %@ on this server. Install Docker or add the user to the docker group.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker steht %@ auf diesem Server nicht zur Verfügung. Installiere Docker oder nimm den Benutzer in die Gruppe docker auf."
+          }
+        }
+      }
+    },
+    "Docker isn't available to this user.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Docker steht diesem Benutzer nicht zur Verfügung."
+          }
+        }
+      }
+    },
     "Docker isn't installed": {
       "localizations": {
         "de": {
@@ -9357,6 +9507,16 @@
         }
       }
     },
+    "Each open pull request gets its own copy of the app on this server, built from its Dockerfile or compose file. It's rebuilt on every push and removed when the pull request closes.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeder offene Pull Request bekommt eine eigene Kopie der App auf diesem Server, gebaut aus seinem Dockerfile oder seiner Compose-Datei. Sie wird bei jedem Push neu gebaut und entfernt, wenn der Pull Request geschlossen wird."
+          }
+        }
+      }
+    },
     "Each run of this task gets your %@ key over the encrypted connection. The server keeps it in a file only your user can read and deletes it before %@ starts; it lives in that run's memory until the run ends. Anyone with root on this server could still read it while a task runs. Usage is billed to your key.": {
       "localizations": {
         "de": {
@@ -9749,6 +9909,16 @@
         }
       }
     },
+    "Enter the repository as owner/name.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib das Repository als owner/name ein."
+          }
+        }
+      }
+    },
     "Enter this code on the page": {
       "localizations": {
         "de": {
@@ -10016,6 +10186,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jede Nacht um %@"
+          }
+        }
+      }
+    },
+    "Every open pull request running on this server, rebuilt on push, removed when it closes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeder offene Pull Request läuft auf diesem Server, neu gebaut bei jedem Push, entfernt beim Schließen"
           }
         }
       }
@@ -11499,6 +11679,9 @@
         }
       }
     },
+    "HTTPS: %@": {
+      "shouldTranslate": false
+    },
     "Hand to an agent": {
       "localizations": {
         "de": {
@@ -12707,6 +12890,16 @@
         }
       }
     },
+    "Installs Caddy if needed and lets the previews add their own sites, so each one is served at pr-<number>.%@ with HTTPS.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installiert Caddy bei Bedarf und lässt die Vorschauen eigene Sites anlegen, sodass jede unter pr-<Nummer>.%@ mit HTTPS erreichbar ist."
+          }
+        }
+      }
+    },
     "Installs Caddy if needed and serves %@ from %@ with HTTPS.": {
       "localizations": {
         "de": {
@@ -13847,6 +14040,16 @@
         }
       }
     },
+    "Limits": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grenzen"
+          }
+        }
+      }
+    },
     "Listening but not reachable from here: %@ — the firewall keeps them private.": {
       "localizations": {
         "de": {
@@ -14563,6 +14766,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arbeitsspeicher ist fast voll"
+          }
+        }
+      }
+    },
+    "Memory looks like 512m or 2g.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicher sieht aus wie 512m oder 2g."
+          }
+        }
+      }
+    },
+    "Memory per container": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicher pro Container"
           }
         }
       }
@@ -15941,6 +16164,16 @@
         }
       }
     },
+    "No open pull requests.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine offenen Pull Requests."
+          }
+        }
+      }
+    },
     "No output": {
       "localizations": {
         "de": {
@@ -17251,6 +17484,16 @@
         }
       }
     },
+    "Only the newest %lld pull requests get a preview. This one starts when another closes.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur die neuesten %lld Pull Requests bekommen eine Vorschau. Diese startet, wenn ein anderer geschlossen wird."
+          }
+        }
+      }
+    },
     "Only this secret path answers; everything else gets 404. It stops by itself after an hour. If a firewall is on, allow port %@ (Security → Firewall).": {
       "localizations": {
         "de": {
@@ -17557,6 +17800,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Über Deckhand öffnen"
+          }
+        }
+      }
+    },
+    "Open through SSH": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Über SSH öffnen"
           }
         }
       }
@@ -18903,6 +19156,26 @@
         }
       }
     },
+    "Pull request on GitHub": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pull Request auf GitHub"
+          }
+        }
+      }
+    },
+    "Pull request previews": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pull-Request-Vorschauen"
+          }
+        }
+      }
+    },
     "Pull requests": {
       "localizations": {
         "de": {
@@ -19458,6 +19731,16 @@
         }
       }
     },
+    "Rebuild now": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jetzt neu bauen"
+          }
+        }
+      }
+    },
     "Received": {
       "localizations": {
         "de": {
@@ -19864,6 +20147,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bild entfernen"
+          }
+        }
+      }
+    },
+    "Remove previews": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorschauen entfernen"
           }
         }
       }
@@ -22219,6 +22512,16 @@
         }
       }
     },
+    "Serve pull request previews": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pull-Request-Vorschauen ausliefern"
+          }
+        }
+      }
+    },
     "Serve with HTTPS on %@": {
       "localizations": {
         "de": {
@@ -22555,6 +22858,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ einrichten?"
+          }
+        }
+      }
+    },
+    "Set up HTTPS for pr-<number>.%@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HTTPS für pr-<Nummer>.%@ einrichten"
           }
         }
       }
@@ -25031,6 +25344,16 @@
         }
       }
     },
+    "That address can't be used.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Adresse kann nicht verwendet werden."
+          }
+        }
+      }
+    },
     "That address didn't give a SKILL.md.": {
       "localizations": {
         "de": {
@@ -25057,6 +25380,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Das hat auf dem Mac nicht geklappt."
+          }
+        }
+      }
+    },
+    "That domain can't be used.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Domain kann nicht verwendet werden."
           }
         }
       }
@@ -25167,6 +25500,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Diesen Server gibt es in Deckhand nicht mehr."
+          }
+        }
+      }
+    },
+    "That service name can't be used.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Dienstname kann nicht verwendet werden."
           }
         }
       }
@@ -26107,6 +26450,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Der Tarif ist jetzt %@."
+          }
+        }
+      }
+    },
+    "The port must be between 1 and 65535.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Port muss zwischen 1 und 65535 liegen."
           }
         }
       }
@@ -27181,6 +27534,16 @@
         }
       }
     },
+    "This server checks GitHub every 2 minutes with gh, so gh must be signed in here.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Server fragt GitHub alle 2 Minuten mit gh ab, daher muss gh hier angemeldet sein."
+          }
+        }
+      }
+    },
     "This server doesn't allow SSH port forwarding (AllowTcpForwarding no in sshd_config).": {
       "localizations": {
         "de": {
@@ -27477,6 +27840,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Über Cloudflares Proxy"
+          }
+        }
+      }
+    },
+    "Through SSH it works without a domain: the app forwards port %@ on the server, which only listens on localhost.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Über SSH geht es ohne Domain: Die App leitet Port %@ des Servers weiter, der nur auf localhost lauscht."
           }
         }
       }
@@ -27961,6 +28334,26 @@
         }
       }
     },
+    "Turn off previews": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorschauen ausschalten"
+          }
+        }
+      }
+    },
+    "Turn off previews for %@?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorschauen für %@ ausschalten?"
+          }
+        }
+      }
+    },
     "Turn off root and password logins": {
       "localizations": {
         "de": {
@@ -28338,6 +28731,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vorher %lld"
+          }
+        }
+      }
+    },
+    "Up to %lld at once · %@ memory and %@ CPU per container": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bis zu %1$lld gleichzeitig · %2$@ Speicher und %3$@ CPU pro Container"
           }
         }
       }
@@ -29062,6 +29465,16 @@
         }
       }
     },
+    "Waiting": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wartet"
+          }
+        }
+      }
+    },
     "Waiting for SSH on %@": {
       "localizations": {
         "de": {
@@ -29732,6 +30145,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mit %@ für Server-Schlüssel lassen sich Passwörter und Schlüssel nur nach einer Prüfung lesen — eine Prüfung hält sie offen, solange du die App nutzt, und 10 Minuten danach. Solange sie gesperrt sind, pausieren Hintergrundprüfungen und Mitteilungen, die SSH brauchen; Aufgaben, die schon auf einem Server laufen, laufen weiter, und ntfy-Pushes vom Server kommen trotzdem an."
+          }
+        }
+      }
+    },
+    "With a domain, each preview is served at pr-<number>.<domain> with HTTPS. That needs a wildcard DNS record pointing at this server. Without one, open previews through SSH.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Domain ist jede Vorschau unter pr-<Nummer>.<Domain> mit HTTPS erreichbar. Dafür braucht es einen Wildcard-DNS-Eintrag, der auf diesen Server zeigt. Ohne Domain öffnest du Vorschauen über SSH."
           }
         }
       }
@@ -30586,6 +31009,16 @@
         }
       }
     },
+    "cron is missing on this server.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cron fehlt auf diesem Server."
+          }
+        }
+      }
+    },
     "curl ended with exit code %lld.": {
       "localizations": {
         "de": {
@@ -30832,6 +31265,16 @@
         }
       }
     },
+    "gh isn't installed on this server. Connect GitHub on this server first.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gh ist auf diesem Server nicht installiert. Verbinde zuerst GitHub auf diesem Server."
+          }
+        }
+      }
+    },
     "git": {
       "localizations": {},
       "shouldTranslate": false
@@ -31068,6 +31511,16 @@
         }
       }
     },
+    "only with a compose file": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nur mit Compose-Datei"
+          }
+        }
+      }
+    },
     "open in a tab": {
       "localizations": {
         "de": {
@@ -31077,6 +31530,9 @@
           }
         }
       }
+    },
+    "owner/name": {
+      "shouldTranslate": false
     },
     "owner/repository": {
       "localizations": {
@@ -31128,6 +31584,16 @@
         }
       }
     },
+    "preview.example.com (optional)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "preview.example.com (optional)"
+          }
+        }
+      }
+    },
     "price unknown": {
       "localizations": {
         "de": {
@@ -31154,6 +31620,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "pvesh braucht root. Melde dich als root am Proxmox-Host an oder erlaube sudo ohne Passwort."
+          }
+        }
+      }
+    },
+    "python3 is missing on this server.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "python3 fehlt auf diesem Server."
           }
         }
       }
