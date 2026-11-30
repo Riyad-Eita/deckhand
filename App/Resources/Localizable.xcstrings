@@ -1723,6 +1723,16 @@
         }
       }
     },
+    "API access token": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-Zugriffstoken"
+          }
+        }
+      }
+    },
     "API key": {
       "localizations": {
         "de": {
@@ -2253,6 +2263,16 @@
         }
       }
     },
+    "Added": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinzugefügt"
+          }
+        }
+      }
+    },
     "Added to Deckhand": {
       "localizations": {
         "de": {
@@ -2349,6 +2369,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Admin"
+          }
+        }
+      }
+    },
+    "Admin console → Settings → Keys → Generate access token. Tokens expire after at most 90 days. Deckhand only reads the device list. The token stays in this device's Keychain and only goes to Tailscale.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Admin-Konsole → Settings → Keys → Generate access token. Tokens laufen nach höchstens 90 Tagen ab. Deckhand liest nur die Geräteliste. Das Token bleibt im Schlüsselbund dieses Geräts und geht nur an Tailscale."
           }
         }
       }
@@ -2836,6 +2866,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ein MX-Eintrag zeigt auf den Hostnamen eines Mailservers."
+          }
+        }
+      }
+    },
+    "An OAuth client with the devices:core:read scope doesn't expire. Deckhand only reads the device list. The secret stays in this device's Keychain and only goes to Tailscale.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein OAuth-Client mit dem Scope devices:core:read läuft nicht ab. Deckhand liest nur die Geräteliste. Das Secret bleibt im Schlüsselbund dieses Geräts und geht nur an Tailscale."
           }
         }
       }
@@ -5314,6 +5354,26 @@
         }
       }
     },
+    "Client ID": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Client-ID"
+          }
+        }
+      }
+    },
+    "Client secret": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Client-Secret"
+          }
+        }
+      }
+    },
     "Clipboard": {
       "localizations": {
         "de": {
@@ -6771,6 +6831,26 @@
         }
       }
     },
+    "Create an OAuth client at Tailscale": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OAuth-Client bei Tailscale erstellen"
+          }
+        }
+      }
+    },
+    "Create an access token at Tailscale": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zugriffstoken bei Tailscale erstellen"
+          }
+        }
+      }
+    },
     "Create backup file": {
       "localizations": {
         "de": {
@@ -7892,6 +7972,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "GitHub von %@ trennen?"
+          }
+        }
+      }
+    },
+    "Disconnect Tailscale": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale trennen"
           }
         }
       }
@@ -14284,6 +14374,16 @@
         }
       }
     },
+    "No computers in this tailnet yet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Computer in diesem Tailnet."
+          }
+        }
+      }
+    },
     "No conflict markers left in this file.": {
       "localizations": {
         "de": {
@@ -15210,6 +15310,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jetzt"
+          }
+        }
+      }
+    },
+    "OAuth client": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OAuth-Client"
           }
         }
       }
@@ -16404,6 +16514,16 @@
         }
       }
     },
+    "Phones and tablets": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefone und Tablets"
+          }
+        }
+      }
+    },
     "Photo": {
       "localizations": {
         "de": {
@@ -16450,6 +16570,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zeitpunkt wählen …"
+          }
+        }
+      }
+    },
+    "Pick from Tailscale": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus Tailscale wählen"
           }
         }
       }
@@ -22073,7 +22203,25 @@
       }
     },
     "Tailscale": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale"
+          }
+        }
+      },
       "shouldTranslate": false
+    },
+    "Tailscale answered with status %lld.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale hat mit Status %lld geantwortet."
+          }
+        }
+      }
     },
     "Tailscale couldn't be installed (%@).": {
       "localizations": {
@@ -22081,6 +22229,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tailscale konnte nicht installiert werden (%@)."
+          }
+        }
+      }
+    },
+    "Tailscale didn't accept the key. It may have expired.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale hat den Schlüssel nicht akzeptiert. Vielleicht ist er abgelaufen."
+          }
+        }
+      }
+    },
+    "Tailscale didn't hand out a token for this OAuth client.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale hat für diesen OAuth-Client kein Token ausgegeben."
           }
         }
       }
@@ -22095,12 +22263,32 @@
         }
       }
     },
+    "Tailscale is rate limiting. Try again in a minute.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale bremst gerade die Anfragen. Versuch es in einer Minute noch einmal."
+          }
+        }
+      }
+    },
     "Tailscale names and IPs work too.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
             "value": "Tailscale-Namen und IPs funktionieren auch."
+          }
+        }
+      }
+    },
+    "Tailscale sent an answer Deckhand can't read.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tailscale hat eine Antwort geschickt, die Deckhand nicht lesen kann."
           }
         }
       }
@@ -22181,6 +22369,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tippe auf „Anmelden“ und melde dich an – mit Google, Apple oder deiner E-Mail."
+          }
+        }
+      }
+    },
+    "Tap a machine to use its MagicDNS name. It needs an SSH server (or Tailscale SSH) and your user on it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf eine Maschine, um ihren MagicDNS-Namen zu übernehmen. Sie braucht einen SSH-Server (oder Tailscale SSH) und deinen Benutzer."
           }
         }
       }
@@ -23065,6 +23263,16 @@
         }
       }
     },
+    "The easiest way: run one line on the server and scan the code. No password or key to copy. On Tailscale, pick the machine from your tailnet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am einfachsten: eine Zeile auf dem Server ausführen und den Code scannen. Kein Passwort, kein Schlüssel zum Kopieren. Mit Tailscale wählst du die Maschine direkt aus deinem Tailnet."
+          }
+        }
+      }
+    },
     "The failed jobs run again.": {
       "localizations": {
         "de": {
@@ -23191,6 +23399,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Die Jump-Hosts von %@ drehen sich im Kreis. Wähle in den Servereinstellungen einen anderen."
+          }
+        }
+      }
+    },
+    "The key can't read devices. Give it the devices:core:read scope.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Schlüssel darf keine Geräte lesen. Gib ihm den Scope devices:core:read."
           }
         }
       }
