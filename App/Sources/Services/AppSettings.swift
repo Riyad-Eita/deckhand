@@ -93,6 +93,8 @@ final class AppSettings {
     var geminiModel: String { didSet { defaults.set(geminiModel, forKey: "cli.gemini.model") } }
     /// OpenCode's `provider/model` ("" = OpenCode's own default).
     var opencodeModel: String { didSet { defaults.set(opencodeModel, forKey: "cli.opencode.model") } }
+    var antigravityModel: String { didSet { defaults.set(antigravityModel, forKey: "cli.antigravity.model") } }
+    var antigravityEffort: String { didSet { defaults.set(antigravityEffort, forKey: "cli.antigravity.effort") } }
     /// Codex's model list as last read from a server, for the Settings picker.
     var codexModels: [CLIModel] {
         didSet { defaults.set(try? JSONEncoder().encode(codexModels), forKey: "cli.codex.models") }
@@ -139,6 +141,8 @@ final class AppSettings {
         claudeEffort = defaults.string(forKey: "cli.claude.effort") ?? ""
         geminiModel = defaults.string(forKey: "cli.gemini.model") ?? ""
         opencodeModel = defaults.string(forKey: "cli.opencode.model") ?? ""
+        antigravityModel = defaults.string(forKey: "cli.antigravity.model") ?? ""
+        antigravityEffort = defaults.string(forKey: "cli.antigravity.effort") ?? ""
         codexModels = (defaults.data(forKey: "cli.codex.models")).flatMap { try? JSONDecoder().decode([CLIModel].self, from: $0) } ?? []
         planChatCLI = defaults.string(forKey: "chat.plan.cli") ?? ""
         planChatServer = defaults.string(forKey: "chat.plan.server") ?? ""
@@ -166,6 +170,7 @@ final class AppSettings {
         case .claudeCode: CLIOptions(model: claudeModel, effort: claudeEffort)
         case .gemini: CLIOptions(model: geminiModel)
         case .opencode: CLIOptions(model: opencodeModel)
+        case .antigravity: CLIOptions(model: antigravityModel, effort: antigravityEffort)
         }
     }
 
@@ -175,6 +180,7 @@ final class AppSettings {
         case .claudeCode: CLIOptions(model: thread.cliModel ?? claudeModel, effort: thread.cliEffort ?? claudeEffort)
         case .gemini: CLIOptions(model: thread.cliModel ?? geminiModel)
         case .opencode: CLIOptions(model: thread.cliModel ?? opencodeModel)
+        case .antigravity: CLIOptions(model: thread.cliModel ?? antigravityModel, effort: thread.cliEffort ?? antigravityEffort)
         }
     }
 

@@ -101,10 +101,10 @@ struct RunCommandIntent: AppIntent {
 }
 
 enum TaskEngine: String, AppEnum {
-    case claudeCode, codex, gemini, opencode, ownKey
+    case claudeCode, codex, gemini, opencode, antigravity, ownKey
     static let typeDisplayRepresentation = TypeDisplayRepresentation(name: "Agent")
     static let caseDisplayRepresentations: [TaskEngine: DisplayRepresentation] = [
-        .claudeCode: "Claude Code", .codex: "Codex", .gemini: "Gemini CLI", .opencode: "OpenCode", .ownKey: "Your own key",
+        .claudeCode: "Claude Code", .codex: "Codex", .gemini: "Gemini CLI", .opencode: "OpenCode", .antigravity: "Antigravity CLI", .ownKey: "Your own key",
     ]
 }
 

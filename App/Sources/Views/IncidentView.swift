@@ -78,7 +78,7 @@ struct IncidentView: View {
 
     /// Gemini CLI shows once it is signed in on this server (set up in Server Tools).
     private var engines: [Engine] {
-        [.claudeCode, .codex] + [Engine.gemini, .opencode].filter { $0.serverCLI.map { AgentStatus.shared.isSignedIn($0, on: server) == true } ?? false } + [.ownKey]
+        [.claudeCode, .codex] + [Engine.antigravity, .gemini, .opencode].filter { $0.serverCLI.map { AgentStatus.shared.isSignedIn($0, on: server) == true } ?? false } + [.ownKey]
     }
 
     private func isReady(_ engine: Engine) -> Bool {

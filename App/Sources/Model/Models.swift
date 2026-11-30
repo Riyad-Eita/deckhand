@@ -65,6 +65,7 @@ enum Engine: String, Codable, CaseIterable, Identifiable {
     case claudeCode
     case gemini
     case opencode
+    case antigravity
     var id: String { rawValue }
 
     init(_ cli: ServerCLI) {
@@ -73,6 +74,7 @@ enum Engine: String, Codable, CaseIterable, Identifiable {
         case .claudeCode: self = .claudeCode
         case .gemini: self = .gemini
         case .opencode: self = .opencode
+        case .antigravity: self = .antigravity
         }
     }
 
@@ -83,6 +85,7 @@ enum Engine: String, Codable, CaseIterable, Identifiable {
         case .claudeCode: .claudeCode
         case .gemini: .gemini
         case .opencode: .opencode
+        case .antigravity: .antigravity
         }
     }
 
@@ -93,13 +96,14 @@ enum Engine: String, Codable, CaseIterable, Identifiable {
         case .claudeCode: String(localized: "Claude Code on the server")
         case .gemini: String(localized: "Gemini CLI on the server")
         case .opencode: String(localized: "OpenCode on the server")
+        case .antigravity: String(localized: "Antigravity CLI on the server")
         }
     }
 
     var symbol: String {
         switch self {
         case .ownKey: "key.horizontal"
-        case .codex, .claudeCode, .gemini, .opencode: "server.rack"
+        case .codex, .claudeCode, .gemini, .opencode, .antigravity: "server.rack"
         }
     }
 }
