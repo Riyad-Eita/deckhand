@@ -81,6 +81,9 @@ public enum CLIModels {
             if let e = options.effort { out += " --effort \(ShellQuote.quote(e))" }
             if let b = options.maxBudgetUSD { out += " --max-budget-usd \(String(format: "%.2f", locale: Locale(identifier: "en_US_POSIX"), b))" }
             if let i = options.instructions { out += " --append-system-prompt \(ShellQuote.quote(i))" }
+        case .opencode:
+            // provider/model, e.g. anthropic/claude-sonnet-5-5; no effort setting.
+            if let m = options.model { out += " -m \(ShellQuote.quote(m))" }
         case .gemini:
             // No effort setting; instructions go into the prompt (see ServerCLIRun).
             if let m = options.model { out += " -m \(ShellQuote.quote(m))" }

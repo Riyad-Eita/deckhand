@@ -50,9 +50,11 @@ struct StatusDot: View {
 
 /// Logos of the services Deckhand works with, used to show compatibility.
 enum Brand: String, CaseIterable {
-    case claude, anthropic, openai, codex, github, openrouter, mcp, ollama, gemini, mistral
+    case claude, anthropic, openai, codex, github, openrouter, mcp, ollama, gemini, mistral, opencode
 
     var asset: String { "brand-\(rawValue)" }
+    /// Brands shown with a plain symbol instead of artwork.
+    var symbol: String? { self == .opencode ? "chevron.left.forwardslash.chevron.right" : nil }
 
     var tint: Color {
         switch self {
@@ -87,7 +89,11 @@ struct BrandIcon: View {
             RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
                 .fill(Theme.card)
                 .overlay(RoundedRectangle(cornerRadius: size * 0.28, style: .continuous).stroke(Theme.hairline))
-            if let brand {
+            if let brand, let symbol = brand.symbol {
+                Image(systemName: symbol)
+                    .font(.system(size: size * 0.4, weight: .semibold))
+                    .foregroundStyle(brand.tint)
+            } else if let brand {
                 Image(brand.asset)
                     .resizable()
                     .renderingMode(.template)
@@ -112,6 +118,7 @@ extension Engine {
         case .codex: .codex
         case .claudeCode: .claude
         case .gemini: .gemini
+        case .opencode: .opencode
         }
     }
 
@@ -121,22 +128,24 @@ extension Engine {
         case .codex: "Codex"
         case .claudeCode: "Claude Code"
         case .gemini: "Gemini CLI"
+        case .opencode: "OpenCode"
         }
     }
 }
 
 extension ServerCLI {
     /// The order the agents are offered in.
-    static let displayOrder: [ServerCLI] = [.claudeCode, .codex, .gemini]
+    static let displayOrder: [ServerCLI] = [.claudeCode, .codex, .gemini, .opencode]
 
-    /// Whether the CLI reports how much of a plan is left (Gemini CLI runs on a key or a Google account, without one).
-    var reportsPlanUsage: Bool { self != .gemini }
+    /// Whether the CLI reports how much of a plan is left (Gemini CLI and OpenCode run on keys, without one).
+    var reportsPlanUsage: Bool { self == .claudeCode || self == .codex }
 
     var brand: Brand {
         switch self {
         case .codex: .codex
         case .claudeCode: .claude
         case .gemini: .gemini
+        case .opencode: .opencode
         }
     }
 }

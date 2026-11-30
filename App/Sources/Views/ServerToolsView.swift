@@ -31,7 +31,7 @@ struct ServerToolsView: View {
                     } header: {
                         Text("Coding agents")
                     } footer: {
-                        Text("They run on the server with your own Claude or ChatGPT subscription, or Gemini CLI with a Gemini API key or Google account. Updates install into your home folder, no root needed.")
+                        Text("They run on the server with your own Claude or ChatGPT subscription, Gemini CLI with a Gemini API key or Google account, or OpenCode with your provider keys. Updates install into your home folder, no root needed.")
                     }
                     PlanUsageSection(server: server)
                     GitHubSection(server: server, showSignIn: { githubSignIn = true }, signInClosed: githubClosed)
@@ -105,8 +105,8 @@ struct ServerToolsView: View {
     }
 
     private func logIn(_ cli: ServerCLI) {
-        guard cli == .gemini else { signingIn = cli; return }
-        // Gemini CLI asks how to sign in (Google account, API key, Vertex AI) in its own screen: run it in the terminal.
+        guard cli == .gemini || cli == .opencode else { signingIn = cli; return }
+        // Gemini CLI and OpenCode ask how to sign in (which account or provider) in their own screens: run them in the terminal.
         dismiss()
         runInTerminal(cli.loginCommand)
     }

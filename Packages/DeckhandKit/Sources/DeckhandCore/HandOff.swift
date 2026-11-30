@@ -16,6 +16,7 @@ public enum HandOff {
         case .claudeCode: "claude --resume \(word(sessionID))"
         case .codex: "codex resume \(word(sessionID))"
         case .gemini: "gemini --resume \(word(sessionID))"
+        case .opencode: "opencode --session \(word(sessionID))"
         }
         return "cd \(folder(directory)) && \(resume)"
     }

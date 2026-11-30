@@ -28,6 +28,7 @@ public struct CLILoginParser: Sendable {
         case .claudeCode: "exec claude auth login"
         case .codex: "exec codex login --device-auth"
         case .gemini: "exec env NO_BROWSER=true gemini"
+        case .opencode: "exec opencode auth login"
         }
     }
 
@@ -63,6 +64,7 @@ public struct CLILoginParser: Sendable {
         case .claudeCode: #"https://(?:claude\.com|claude\.ai|console\.anthropic\.com)/[^\s\u0007\u001b\]]+"#
         case .codex: #"https://auth\.openai\.com/[^\s\u0007\u001b\]]+"#
         case .gemini: #"https://accounts\.google\.com/[^\s\u0007\u001b\]]+"#
+        case .opencode: #"https://[^\s\u0007\u001b\]]+"#
         }
         guard let s = Self.firstMatch(pattern, in: buffer) else { return nil }
         // OSC 8 hyperlinks print the URL twice back to back; keep the first copy.
