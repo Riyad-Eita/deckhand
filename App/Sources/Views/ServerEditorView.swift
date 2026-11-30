@@ -25,6 +25,8 @@ struct ServerEditorView: View {
     @State private var publicKey: String?
     @State private var importingKey = false
     @State private var pairing = false
+    @State private var pickingTailscale = false
+    @FocusState private var userFocused: Bool
     @State private var testState: TestState = .idle
     @State private var loaded = false
     @State private var secretLocked = false
@@ -45,14 +47,16 @@ struct ServerEditorView: View {
                     Section {
                         Button { pairing = true } label: { Label("Pair with a QR Code", systemImage: "qrcode.viewfinder") }
                             .accessibilityIdentifier("editor.pair")
+                        Button { pickingTailscale = true } label: { Label("Pick from Tailscale", systemImage: "point.3.connected.trianglepath.dotted") }
+                            .accessibilityIdentifier("editor.tailscale")
                     } footer: {
-                        Text("The easiest way: run one line on the server and scan the code. No password or key to copy.")
+                        Text("The easiest way: run one line on the server and scan the code. No password or key to copy. On Tailscale, pick the machine from your tailnet.")
                     }
                 }
                 Section {
                     TextField("Host or IP", text: $host)
                         .textContentType(.URL).keyboardType(.URL)
-                    TextField("User", text: $username)
+                    TextField("User", text: $username).focused($userFocused)
                     TextField("Port", text: $port).keyboardType(.numberPad)
                     TextField("Name (optional)", text: $name)
                     TextField("Group (optional)", text: $group).accessibilityIdentifier("server.group")
@@ -148,6 +152,13 @@ struct ServerEditorView: View {
             }
             .navigationTitle(server == nil ? "Add Server" : "Edit Server")
             .appSheet(isPresented: $pairing) { PairingGuideView(onPaired: { dismiss() }) }
+            .appSheet(isPresented: $pickingTailscale) {
+                TailscaleDevicesView { d in
+                    host = d.host
+                    if name.trimmingCharacters(in: .whitespaces).isEmpty { name = d.suggestedName }
+                    if username.isEmpty { Task { try? await Task.sleep(for: .milliseconds(600)); userFocused = true } }
+                }
+            }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
