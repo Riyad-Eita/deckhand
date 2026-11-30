@@ -142,7 +142,7 @@ private struct ScheduleRow: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            BrandIcon(brand: entry.schedule.cli == .codex ? .codex : .claude, size: 30)
+            BrandIcon(brand: entry.schedule.cli.brand, size: 30)
             VStack(alignment: .leading, spacing: 4) {
                 Text(entry.schedule.name).font(.body.weight(.semibold)).lineLimit(2)
                 Label {
@@ -247,7 +247,7 @@ struct ScheduleEditorSheet: View {
                 }
                 Section {
                     Picker("Agent", selection: $cli) {
-                        ForEach(ServerCLI.allCases) { Text($0.displayName).tag($0) }
+                        ForEach(ServerCLI.displayOrder) { Text($0.displayName).tag($0) }
                     }
                     .accessibilityIdentifier("schedule.agent")
                     TextField("Folder", text: $directory).font(Theme.mono)

@@ -87,6 +87,8 @@ final class AppSettings {
     var codexEffort: String { didSet { defaults.set(codexEffort, forKey: "cli.codex.effort") } }
     var claudeModel: String { didSet { defaults.set(claudeModel, forKey: "cli.claude.model") } }
     var claudeEffort: String { didSet { defaults.set(claudeEffort, forKey: "cli.claude.effort") } }
+    /// Gemini CLI has no effort setting.
+    var geminiModel: String { didSet { defaults.set(geminiModel, forKey: "cli.gemini.model") } }
     /// Codex's model list as last read from a server, for the Settings picker.
     var codexModels: [CLIModel] {
         didSet { defaults.set(try? JSONEncoder().encode(codexModels), forKey: "cli.codex.models") }
@@ -130,6 +132,7 @@ final class AppSettings {
         codexEffort = defaults.string(forKey: "cli.codex.effort") ?? ""
         claudeModel = defaults.string(forKey: "cli.claude.model") ?? ""
         claudeEffort = defaults.string(forKey: "cli.claude.effort") ?? ""
+        geminiModel = defaults.string(forKey: "cli.gemini.model") ?? ""
         codexModels = (defaults.data(forKey: "cli.codex.models")).flatMap { try? JSONDecoder().decode([CLIModel].self, from: $0) } ?? []
         planChatCLI = defaults.string(forKey: "chat.plan.cli") ?? ""
         planChatServer = defaults.string(forKey: "chat.plan.server") ?? ""
@@ -155,6 +158,7 @@ final class AppSettings {
         switch cli {
         case .codex: CLIOptions(model: codexModel, effort: codexEffort)
         case .claudeCode: CLIOptions(model: claudeModel, effort: claudeEffort)
+        case .gemini: CLIOptions(model: geminiModel)
         }
     }
 
@@ -162,6 +166,7 @@ final class AppSettings {
         switch cli {
         case .codex: CLIOptions(model: thread.cliModel ?? codexModel, effort: thread.cliEffort ?? codexEffort)
         case .claudeCode: CLIOptions(model: thread.cliModel ?? claudeModel, effort: thread.cliEffort ?? claudeEffort)
+        case .gemini: CLIOptions(model: thread.cliModel ?? geminiModel)
         }
     }
 

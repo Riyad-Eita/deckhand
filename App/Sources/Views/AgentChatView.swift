@@ -1154,7 +1154,7 @@ private struct RunOnServerMenu: View {
             if let cli {
                 Text("Uses \(cli.displayName) on \(model.server.displayName) with your key, so the task goes on while your phone is locked.")
             } else {
-                Text("Works with an Anthropic or OpenAI key.")
+                Text("Works with an Anthropic, OpenAI or Gemini key.")
             }
         } label: {
             Image(systemName: on ? "server.rack" : "iphone")

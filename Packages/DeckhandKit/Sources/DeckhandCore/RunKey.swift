@@ -12,7 +12,8 @@ public enum RunKey {
         switch provider {
         case .anthropic: .claudeCode
         case .openAI: .codex
-        case .openRouter, .gemini, .mistral, .custom: nil
+        case .gemini: .gemini
+        case .openRouter, .mistral, .custom: nil
         }
     }
 
@@ -21,6 +22,7 @@ public enum RunKey {
         switch cli {
         case .claudeCode: "ANTHROPIC_API_KEY"
         case .codex: "CODEX_API_KEY"
+        case .gemini: "GEMINI_API_KEY"
         }
     }
 

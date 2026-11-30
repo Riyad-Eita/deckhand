@@ -45,7 +45,7 @@ struct CLISessionsView: View {
 
     private func row(_ s: CLISessions.Session) -> some View {
         HStack(spacing: 12) {
-            BrandIcon(brand: s.cli == .claudeCode ? .claude : .codex, size: 28)
+            BrandIcon(brand: s.cli.brand, size: 28)
             VStack(alignment: .leading, spacing: 2) {
                 Text(s.title).lineLimit(2)
                 Text(s.modified, format: .relative(presentation: .named)).font(.caption).foregroundStyle(.secondary)
@@ -127,7 +127,7 @@ private struct CLISessionDetail: View {
 
     /// A task bound to the session: the transcript as history, the next message resumes it on the server.
     private func continueHere() {
-        let thread = ChatThread(server: server, workingDirectory: session.folder, engine: session.cli == .claudeCode ? .claudeCode : .codex)
+        let thread = ChatThread(server: server, workingDirectory: session.folder, engine: Engine(session.cli))
         thread.title = session.title
         thread.cliSessionID = session.id
         thread.messages = messages ?? []

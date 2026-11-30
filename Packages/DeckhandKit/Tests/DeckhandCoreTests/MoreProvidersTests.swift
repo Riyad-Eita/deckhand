@@ -16,7 +16,7 @@ import Testing
         #expect(try ModelList.parse(Data(g.utf8), kind: .gemini).map(\.id) == ["gemini-pro-latest"])
         let m = #"{"data":[{"id":"mistral-large-latest","created":2},{"id":"mistral-embed","created":1}]}"#
         #expect(try ModelList.parse(Data(m.utf8), kind: .mistral).map(\.id) == ["mistral-large-latest"])
-        #expect(RunKey.cli(for: .gemini) == nil && RunKey.cli(for: .mistral) == nil)
+        #expect(RunKey.cli(for: .gemini) == .gemini && RunKey.cli(for: .mistral) == nil)   // a Gemini key runs on the server through Gemini CLI
     }
 
     @Test func discoveryParsesAndScansTheSubnet() async throws {

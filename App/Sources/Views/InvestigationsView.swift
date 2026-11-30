@@ -157,7 +157,7 @@ struct InvestigationsView: View {
     }
 
     private func openRun(_ run: String, title inv: AutoInvestigate.Investigation) {
-        let engine: Engine = status?.config?.cli == .codex ? .codex : .claudeCode
+        let engine = Engine(status?.config?.cli ?? .claudeCode)
         openTask = ServerRuns.thread(for: run, title: InvestigationRow.title(inv), engine: engine, directory: "~", server: server, context: context)
     }
 }
@@ -261,7 +261,7 @@ private struct InvestigateSettingsSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Picker("Agent", selection: $config.cli) { ForEach(ServerCLI.allCases.reversed()) { Text($0.displayName).tag($0) } }
+                Picker("Agent", selection: $config.cli) { ForEach(ServerCLI.displayOrder) { Text($0.displayName).tag($0) } }
                 Section("Look into") {
                     Toggle("Failing uptime checks", isOn: $config.uptime)
                     Toggle("Crashed services", isOn: $config.services)

@@ -23,13 +23,13 @@ struct ServerToolsView: View {
             List {
                 if let inventory {
                     Section {
-                        ForEach(ServerCLI.allCases) { cli in
+                        ForEach(ServerCLI.displayOrder) { cli in
                             cliRow(cli, state: inventory.state(for: cli))
                         }
                     } header: {
                         Text("Coding agents")
                     } footer: {
-                        Text("They run on the server with your own ChatGPT or Claude subscription. Updates install into your home folder, no root needed.")
+                        Text("They run on the server with your own Claude or ChatGPT subscription, or Gemini CLI with a Gemini API key or Google account. Updates install into your home folder, no root needed.")
                     }
                     PlanUsageSection(server: server)
                     GitHubSection(server: server, showSignIn: { githubSignIn = true }, signInClosed: githubClosed)
@@ -99,7 +99,10 @@ struct ServerToolsView: View {
     }
 
     private func logIn(_ cli: ServerCLI) {
-        signingIn = cli
+        guard cli == .gemini else { signingIn = cli; return }
+        // Gemini CLI asks how to sign in (Google account, API key, Vertex AI) in its own screen: run it in the terminal.
+        dismiss()
+        runInTerminal(cli.loginCommand)
     }
 
     private func statusText(_ s: ServerInventory.CLIState) -> String {
@@ -208,7 +211,7 @@ private struct PlanUsageSection: View {
 
     var body: some View {
         Section {
-            ForEach(ServerCLI.allCases) { cli in
+            ForEach(ServerCLI.displayOrder.filter(\.reportsPlanUsage)) { cli in
                 let u = store.usage(cli, on: server)
                 VStack(alignment: .leading, spacing: 6) {
                     Text(cli.displayName).font(.subheadline.weight(.semibold))

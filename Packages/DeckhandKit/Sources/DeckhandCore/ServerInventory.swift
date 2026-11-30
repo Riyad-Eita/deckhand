@@ -11,13 +11,18 @@ public struct ServerInventory: Sendable, Hashable {
 
     public var codex: CLIState
     public var claudeCode: CLIState
+    public var gemini: CLIState = CLIState(version: nil, loggedIn: false)
     public var tmux: String?
     public var screen: String?
     public var node: String?
     public var os: String?
 
     public func state(for cli: ServerCLI) -> CLIState {
-        cli == .codex ? codex : claudeCode
+        switch cli {
+        case .codex: codex
+        case .claudeCode: claudeCode
+        case .gemini: gemini
+        }
     }
 
     static let marker = "@@deckhand:"
@@ -29,6 +34,8 @@ public struct ServerInventory: Sendable, Hashable {
     p codex.auth "$(command -v codex >/dev/null 2>&1 && codex login status 2>&1 | head -3)"
     p claude.version "$(command -v claude >/dev/null 2>&1 && claude --version 2>/dev/null | head -1)"
     p claude.auth "$(command -v claude >/dev/null 2>&1 && claude auth status --json 2>/dev/null)"
+    p gemini.version "$(command -v gemini >/dev/null 2>&1 && gemini --version 2>/dev/null | head -1)"
+    p gemini.auth "$(\(GeminiAuth.statusCommand))"
     p tmux "$(PATH="$HOME/.local/bin:$PATH" tmux -V 2>/dev/null)"
     p node "$(node --version 2>/dev/null)"
     p screen "$(command -v screen 2>/dev/null)"
@@ -60,9 +67,11 @@ public struct ServerInventory: Sendable, Hashable {
                 ?? (claudeLoggedIn ? json["authMethod"]?.stringValue : nil)
         }
 
+        let geminiAuth = GeminiAuth.parse(values["gemini.auth"] ?? "")
         return ServerInventory(
             codex: CLIState(version: values["codex.version"].map(Self.versionNumber), loggedIn: codexLoggedIn, account: codexAccount),
             claudeCode: CLIState(version: values["claude.version"].map(Self.versionNumber), loggedIn: claudeLoggedIn, account: claudeAccount),
+            gemini: CLIState(version: values["gemini.version"].map(Self.versionNumber), loggedIn: geminiAuth != nil, account: geminiAuth),
             tmux: values["tmux"],
             screen: values["screen"],
             node: values["node"],
@@ -81,6 +90,8 @@ extension ServerCLI {
         switch self {
         case .codex: "codex login --device-auth"
         case .claudeCode: "claude auth login"
+        // NO_BROWSER: Gemini CLI prints the Google sign-in link and asks for the code instead of opening a browser.
+        case .gemini: "NO_BROWSER=true gemini"
         }
     }
 }

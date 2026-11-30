@@ -63,13 +63,23 @@ enum Engine: String, Codable, CaseIterable, Identifiable {
     case ownKey
     case codex
     case claudeCode
+    case gemini
     var id: String { rawValue }
+
+    init(_ cli: ServerCLI) {
+        switch cli {
+        case .codex: self = .codex
+        case .claudeCode: self = .claudeCode
+        case .gemini: self = .gemini
+        }
+    }
 
     var serverCLI: ServerCLI? {
         switch self {
         case .ownKey: nil
         case .codex: .codex
         case .claudeCode: .claudeCode
+        case .gemini: .gemini
         }
     }
 
@@ -78,13 +88,14 @@ enum Engine: String, Codable, CaseIterable, Identifiable {
         case .ownKey: String(localized: "Your model key")
         case .codex: String(localized: "Codex on the server")
         case .claudeCode: String(localized: "Claude Code on the server")
+        case .gemini: String(localized: "Gemini CLI on the server")
         }
     }
 
     var symbol: String {
         switch self {
         case .ownKey: "key.horizontal"
-        case .codex, .claudeCode: "server.rack"
+        case .codex, .claudeCode, .gemini: "server.rack"
         }
     }
 }

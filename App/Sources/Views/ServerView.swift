@@ -117,6 +117,11 @@ struct ThreadListView: View {
     @State private var signingIn: ServerCLI?
     @State private var showingSettings = false
 
+    /// Gemini CLI shows once it is signed in on this server (set up in Server Tools).
+    private var engines: [Engine] {
+        [.claudeCode, .codex] + (AgentStatus.shared.isSignedIn(.gemini, on: server) == true ? [.gemini] : []) + [.ownKey]
+    }
+
     private func isReady(_ engine: Engine) -> Bool {
         if let cli = engine.serverCLI { return AgentStatus.shared.isSignedIn(cli, on: server) != false }
         return AppSettings.shared.isConfigured
@@ -145,7 +150,7 @@ struct ThreadListView: View {
     var body: some View {
         List {
             Section {
-                ForEach([Engine.claudeCode, .codex, .ownKey]) { engine in
+                ForEach(engines) { engine in
                     Button {
                         // Not ready yet: sign in (or add a key) first instead of starting a task that fails.
                         if let cli = engine.serverCLI, AgentStatus.shared.isSignedIn(cli, on: server) == false {
@@ -345,6 +350,7 @@ struct EngineTile: View {
         case .ownKey: AppSettings.shared.providerKind.displayName.components(separatedBy: " (").first ?? ""
         case .codex: String(localized: "ChatGPT plan")
         case .claudeCode: String(localized: "Claude plan")
+        case .gemini: String(localized: "Gemini API key or Google account")
         }
     }
 }
@@ -382,6 +388,7 @@ struct EngineRow: View {
         switch engine {
         case .claudeCode: String(localized: "Runs on this server with your Claude plan")
         case .codex: String(localized: "Runs on this server with your ChatGPT plan")
+        case .gemini: String(localized: "Runs on this server with your Gemini API key or Google account")
         case .ownKey:
             AppSettings.shared.isConfigured
                 ? String(localized: "\(AppSettings.shared.providerKind.displayName.components(separatedBy: " (").first ?? "") · runs in the app")

@@ -110,7 +110,11 @@ struct CLILoginView: View {
 
     /// Three plain steps instead of an embedded page: Google refuses to sign in inside embedded web views.
     @ViewBuilder private func signInSteps(_ url: URL) -> some View {
-        let account = cli == .claudeCode ? "Claude" : "ChatGPT"
+        let account = switch cli {
+        case .claudeCode: "Claude"
+        case .codex: "ChatGPT"
+        case .gemini: "Google"
+        }
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
                 HStack(spacing: 12) {
