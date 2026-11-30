@@ -1772,6 +1772,16 @@
         }
       }
     },
+    "A short caption that adds to the picture works best. Images come out at the size App Store Connect takes for the largest iPhone and iPad, without transparency.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine kurze Bildzeile, die dem Bild etwas hinzufügt, wirkt am besten. Die Bilder haben die Größe, die App Store Connect für das größte iPhone und iPad nimmt, ohne Transparenz."
+          }
+        }
+      }
+    },
     "A short name, e.g. deploy-web.": {
       "localizations": {
         "de": {
@@ -2448,6 +2458,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Füge deinen ersten Server hinzu"
+          }
+        }
+      }
+    },
+    "Add your model key in Settings to write the texts.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trage deinen Modell-Schlüssel in den Einstellungen ein, um die Texte zu schreiben."
           }
         }
       }
@@ -3380,6 +3400,16 @@
         }
       }
     },
+    "App name": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App-Name"
+          }
+        }
+      }
+    },
     "App name or link": {
       "localizations": {
         "de": {
@@ -4112,6 +4142,16 @@
         }
       }
     },
+    "Background": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hintergrund"
+          }
+        }
+      }
+    },
     "Background Tasks": {
       "localizations": {
         "de": {
@@ -4803,6 +4843,16 @@
         }
       }
     },
+    "Caption, e.g. Your forecast at a glance": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildzeile, z. B. Deine Vorhersage auf einen Blick"
+          }
+        }
+      }
+    },
     "Careful — this can't easily be undone": {
       "localizations": {
         "de": {
@@ -5483,6 +5533,16 @@
         }
       }
     },
+    "Chinese (Simplified)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chinesisch (vereinfacht)"
+          }
+        }
+      }
+    },
     "Choose": {
       "localizations": {
         "de": {
@@ -5709,6 +5769,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Claude, OpenAI, OpenRouter oder ein lokales Modell"
+          }
+        }
+      }
+    },
+    "Clay": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ton"
           }
         }
       }
@@ -8215,6 +8285,16 @@
         }
       }
     },
+    "Description": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beschreibung"
+          }
+        }
+      }
+    },
     "Detached HEAD": {
       "localizations": {
         "de": {
@@ -9057,6 +9137,16 @@
         }
       }
     },
+    "Dutch": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niederländisch"
+          }
+        }
+      }
+    },
     "Each message goes to the cheapest of your models that's good enough for it. No server, no tools — pick a fixed model any time from the title.": {
       "localizations": {
         "de": {
@@ -9405,6 +9495,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Endpunkt, z. B. https://minio.example.com"
+          }
+        }
+      }
+    },
+    "English (U.S.)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Englisch (USA)"
           }
         }
       }
@@ -10650,6 +10750,16 @@
         }
       }
     },
+    "French": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Französisch"
+          }
+        }
+      }
+    },
     "From": {
       "localizations": {
         "de": {
@@ -10848,6 +10958,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gemini CLI hat ohne Ergebnis aufgehört. Ist es auf dem Server installiert und angemeldet?"
+          }
+        }
+      }
+    },
+    "German": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deutsch"
           }
         }
       }
@@ -12004,6 +12124,16 @@
         }
       }
     },
+    "Ink": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tinte"
+          }
+        }
+      }
+    },
     "Insert without filling in": {
       "localizations": {
         "de": {
@@ -12674,6 +12804,16 @@
         }
       }
     },
+    "Italian": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Italienisch"
+          }
+        }
+      }
+    },
     "Its containers stop and are removed. A domain stays in Caddy until you remove it under Domains.": {
       "localizations": {
         "de": {
@@ -12720,6 +12860,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jail %1$@ · %2$lld scheitern gerade"
+          }
+        }
+      }
+    },
+    "Japanese": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Japanisch"
           }
         }
       }
@@ -13040,6 +13190,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Schlüssel, die sich anmelden können"
+          }
+        }
+      }
+    },
+    "Keywords": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlüsselwörter"
+          }
+        }
+      }
+    },
+    "Korean": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koreanisch"
+          }
+        }
+      }
+    },
+    "Languages": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprachen"
           }
         }
       }
@@ -17378,6 +17558,16 @@
         }
       }
     },
+    "Paper": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Papier"
+          }
+        }
+      }
+    },
     "Passcode": {
       "localizations": {
         "de": {
@@ -17918,6 +18108,16 @@
         }
       }
     },
+    "Portuguese (Brazil)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portugiesisch (Brasilien)"
+          }
+        }
+      }
+    },
     "Post": {
       "localizations": {
         "de": {
@@ -18225,6 +18425,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Projekte"
+          }
+        }
+      }
+    },
+    "Promotional text": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Werbetext"
           }
         }
       }
@@ -20666,6 +20876,16 @@
         }
       }
     },
+    "Sage": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salbei"
+          }
+        }
+      }
+    },
     "Sales and downloads": {
       "localizations": {
         "de": {
@@ -20802,6 +21022,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zuerst die Beweise sichern"
+          }
+        }
+      }
+    },
+    "Save the images": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilder sichern"
           }
         }
       }
@@ -22886,6 +23116,16 @@
         }
       }
     },
+    "Spanish (Spain)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spanisch (Spanien)"
+          }
+        }
+      }
+    },
     "Speech is turned into text on this iPhone with OpenAI's Whisper model. Once it is installed, a microphone appears next to the message field.": {
       "localizations": {
         "de": {
@@ -23577,6 +23817,26 @@
         }
       }
     },
+    "Store images": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Store-Bilder"
+          }
+        }
+      }
+    },
+    "Store images and texts": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Store-Bilder und Texte"
+          }
+        }
+      }
+    },
     "Stored in this %@'s Keychain": {
       "localizations": {
         "de": {
@@ -23603,6 +23863,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Senden"
+          }
+        }
+      }
+    },
+    "Subtitle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untertitel"
           }
         }
       }
@@ -24284,6 +24554,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Textgröße und Farben"
+          }
+        }
+      }
+    },
+    "Texts": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texte"
           }
         }
       }
@@ -25234,6 +25514,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Der Modell-Anbieter hat gerade ein Problem. Versuch es in einer Minute erneut."
+          }
+        }
+      }
+    },
+    "The model's answer had no texts in it. Try again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Antwort des Modells enthielt keine Texte. Versuch es noch einmal."
           }
         }
       }
@@ -28609,6 +28899,16 @@
         }
       }
     },
+    "What it does, in a sentence or two": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was sie tut, in ein, zwei Sätzen"
+          }
+        }
+      }
+    },
     "What it means": {
       "localizations": {
         "de": {
@@ -29093,6 +29393,16 @@
         }
       }
     },
+    "Write the texts": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Texte schreiben"
+          }
+        }
+      }
+    },
     "Write to the server": {
       "localizations": {
         "de": {
@@ -29349,6 +29659,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dein Modell sieht die Tabellen- und Spaltennamen, um die Abfrage zu schreiben; das Ergebnis bekommt es nur für die kurze Antwort."
+          }
+        }
+      }
+    },
+    "Your model writes name, subtitle, promotional text, description and keywords in each language, within Apple's limits. Read them before you use them.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Modell schreibt Name, Untertitel, Werbetext, Beschreibung und Schlüsselwörter in jeder Sprache, innerhalb von Apples Grenzen. Lies sie, bevor du sie nutzt."
           }
         }
       }

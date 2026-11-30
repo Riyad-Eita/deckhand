@@ -14,6 +14,7 @@ struct SimulatorsView: View {
     @State private var error: String?
     @State private var showing: Shot?
     @State private var openTask: ChatThread?
+    @State private var makingStoreAssets = false
 
     struct Shot: Identifiable, Hashable {
         let id = UUID()
@@ -75,6 +76,17 @@ struct SimulatorsView: View {
         }
         .navigationTitle("Simulators")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if !shots.isEmpty {
+                ToolbarItem(placement: .primaryAction) {
+                    Button { makingStoreAssets = true } label: { Label("Store images", systemImage: "photo.on.rectangle.angled") }
+                        .accessibilityIdentifier("sim.store")
+                }
+            }
+        }
+        .navigationDestination(isPresented: $makingStoreAssets) {
+            StoreAssetsView(sources: shots.reversed().map { StoreAssetsView.Source(device: $0.device.name, png: $0.png) })
+        }
         .task { await load() }
         .refreshable { await load() }
         .sheet(item: $showing) { s in ShotSheet(shot: s, ask: { ask(about: s) }) }
