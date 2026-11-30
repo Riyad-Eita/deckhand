@@ -1,12 +1,14 @@
 # Deckhand privacy policy
 
-_Last updated: November 29, 2026_
+_Last updated: November 30, 2026_
 
 Deckhand does not collect any data. There is no Deckhand account, no Deckhand server, no analytics and no tracking.
 
 **What stays on your iPhone**
 - Server addresses, SSH keys, passwords, API keys and connection tokens are stored on your device, secrets in the
   iOS Keychain. They are never sent to us.
+- If you show a server in the Files app, its login is also kept in a Keychain area shared only with Deckhand's own
+  Files app extension, on this device only. Turning the server off there removes it.
 - Tasks and conversations are stored on your device.
 - Voice input (optional) runs entirely on your device with an OpenAI Whisper model you choose to download.
   Audio never leaves your iPhone.

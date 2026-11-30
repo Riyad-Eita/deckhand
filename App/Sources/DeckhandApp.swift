@@ -168,6 +168,7 @@ struct RootView: View {
         .task(id: scenePhase) {
             guard scenePhase == .active else { return }
             ShareIntake.process(context)   // things shared to Deckhand while it was closed
+            await FilesAppSharing.shared.refresh(servers: servers)   // removed or renamed servers in the Files app
             await connections.checkConnections()
             await QueuedTasks.shared.drain()
             await connections.heartbeat()

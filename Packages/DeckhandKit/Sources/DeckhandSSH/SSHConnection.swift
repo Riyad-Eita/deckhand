@@ -323,6 +323,53 @@ public actor SSHConnection: StreamingShell {
         }
     }
 
+    /// Streams a whole file to `url` over SFTP (no size limit, constant memory). Returns the bytes written.
+    @discardableResult
+    public func downloadFile(_ path: String, to url: URL, progress: (@Sendable (Int64) -> Void)? = nil) async throws -> Int64 {
+        let sftp = try await connectedClient().openSFTP()
+        defer { Task { try? await sftp.close() } }
+        FileManager.default.createFile(atPath: url.path, contents: nil)
+        let handle = try FileHandle(forWritingTo: url)
+        defer { try? handle.close() }
+        return try await sftp.withFile(filePath: path, flags: .read) { file in
+            var offset: UInt64 = 0
+            while true {
+                try Task.checkCancellation()
+                var buffer = try await file.read(from: offset, length: 256 * 1024)
+                guard buffer.readableBytes > 0, let bytes = buffer.readBytes(length: buffer.readableBytes) else { break }
+                try handle.write(contentsOf: bytes)
+                offset += UInt64(bytes.count)
+                progress?(Int64(offset))
+            }
+            return Int64(offset)
+        }
+    }
+
+    /// Streams `url` to exactly `path` over SFTP: written next to it first, then moved into place, so readers never
+    /// see half a file. Overwrites an existing file at `path`.
+    public func uploadFile(from url: URL, to path: String, progress: (@Sendable (Int64) -> Void)? = nil) async throws {
+        let part = path + ".deckhand-part"
+        let sftp = try await connectedClient().openSFTP()
+        defer { Task { try? await sftp.close() } }
+        let handle = try FileHandle(forReadingFrom: url)
+        defer { try? handle.close() }
+        try await sftp.withFile(filePath: part, flags: [.write, .create, .truncate]) { file in
+            var offset: UInt64 = 0
+            while true {
+                try Task.checkCancellation()
+                guard let data = try handle.read(upToCount: 256 * 1024), !data.isEmpty else { break }
+                try await file.write(ByteBuffer(bytes: data), at: offset)
+                offset += UInt64(data.count)
+                progress?(Int64(offset))
+            }
+        }
+        let r = try await run("mv -f -- \(ShellQuote.quote(part)) \(ShellQuote.quote(path))", timeout: .seconds(30))
+        guard r.exitCode == 0 else {
+            _ = try? await run("rm -f -- \(ShellQuote.quote(part))", timeout: .seconds(10))
+            throw ToolError.failed(r.stderr.isEmpty ? "Couldn't save \(path)" : r.stderr)
+        }
+    }
+
     private func connectedClient() throws -> SSHClient {
         guard let client, client.isConnected else { throw SSHError.notConnected }
         return client

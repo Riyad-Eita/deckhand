@@ -195,6 +195,14 @@ struct SettingsView: View {
                         }
                     }
                     .accessibilityIdentifier("settings.appBackup")
+                    if FilesAppSharing.isAvailable {
+                        NavigationLink { FilesAppView() } label: {
+                            RowLabel(title: String(localized: "Files app"), subtitle: String(localized: "Your servers next to iCloud Drive")) {
+                                Image(systemName: "folder").foregroundStyle(Theme.accent).frame(width: 26)
+                            }
+                        }
+                        .accessibilityIdentifier("settings.filesApp")
+                    }
                     NavigationLink { CrashReportsView() } label: {
                         RowLabel(title: String(localized: "Crash reports"), subtitle: String(localized: "From iOS, kept on this \(Device.name), shared only by you")) {
                             Image(systemName: "stethoscope").foregroundStyle(Theme.accent).frame(width: 26)
