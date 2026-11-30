@@ -14,7 +14,13 @@ struct CLIModelMenu: View {
     @State private var handingOff = false
     @State private var scheduling = false
 
-    private var models: [CLIModel] { cli == .codex ? codexModels : CLIModels.claude }
+    private var models: [CLIModel] {
+        switch cli {
+        case .codex: codexModels
+        case .claudeCode: CLIModels.claude
+        case .gemini: CLIModels.gemini
+        }
+    }
 
     var body: some View {
         Menu {
@@ -27,6 +33,7 @@ struct CLIModelMenu: View {
                 Label("Model", systemImage: "cpu")
             }
             .pickerStyle(.menu)
+            if !efforts.isEmpty {
             Picker(selection: $thread.cliEffort) {
                 Text(defaultLabel(model: false)).tag(String?.none)
                 ForEach(efforts, id: \.self) { e in
@@ -36,6 +43,7 @@ struct CLIModelMenu: View {
                 Label("Effort", systemImage: "gauge.with.dots.needle.67percent")
             }
             .pickerStyle(.menu)
+            }
             Divider()
             Button { handingOff = true } label: { Label("Continue on a Computer…", systemImage: "laptopcomputer.and.arrow.down") }
                 .accessibilityIdentifier("chat.handoff")
@@ -62,6 +70,7 @@ struct CLIModelMenu: View {
     }
 
     private var efforts: [String] {
+        if cli == .gemini { return [] }
         let chosen = thread.cliModel ?? (cli == .codex ? settings.codexModel : settings.claudeModel)
         if let m = models.first(where: { $0.id == chosen }), !m.efforts.isEmpty { return m.efforts }
         let all = cli == .codex ? codexModels.flatMap(\.efforts) : CLIModels.claudeEfforts
@@ -75,6 +84,8 @@ struct CLIModelMenu: View {
         case (.codex, false): settings.codexEffort
         case (.claudeCode, true): settings.claudeModel
         case (.claudeCode, false): settings.claudeEffort
+        case (.gemini, true): settings.geminiModel
+        case (.gemini, false): ""
         }
         guard !value.isEmpty else { return String(localized: "Default (server setting)") }
         let name = model ? (models.first { $0.id == value }?.name ?? value) : CLIModelMenu.effortName(value)
@@ -105,7 +116,11 @@ struct CLIModelMenu: View {
     /// "Opus · High" for the header, or nil when everything is on default.
     static func summary(cli: ServerCLI, thread: ChatThread, settings: AppSettings) -> String? {
         let o = settings.cliOptions(for: cli, thread: thread)
-        let models = cli == .codex ? settings.codexModels : CLIModels.claude
+        let models = switch cli {
+        case .codex: settings.codexModels
+        case .claudeCode: CLIModels.claude
+        case .gemini: CLIModels.gemini
+        }
         let name = o.model.map { id in models.first { $0.id == id }?.name ?? id }
         let parts = [name, o.effort.map(effortName)].compactMap { $0 }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")

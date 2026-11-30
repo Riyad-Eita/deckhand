@@ -10202,6 +10202,66 @@
         }
       }
     },
+    "Gemini API key or Google account": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini-API-Schlüssel oder Google-Konto"
+          }
+        }
+      }
+    },
+    "Gemini CLI failed.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini CLI ist fehlgeschlagen."
+          }
+        }
+      }
+    },
+    "Gemini CLI on the server": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini CLI auf dem Server"
+          }
+        }
+      }
+    },
+    "Gemini CLI on the server is not signed in. Sign in from the server's CLI settings, or use a Gemini API key.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini CLI auf dem Server ist nicht angemeldet. Melde es in den CLI-Einstellungen des Servers an oder nutze einen Gemini-API-Schlüssel."
+          }
+        }
+      }
+    },
+    "Gemini CLI sessions are not listed yet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini-CLI-Sitzungen werden noch nicht aufgelistet."
+          }
+        }
+      }
+    },
+    "Gemini CLI stopped without a result. Is it installed and signed in on the server?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemini CLI hat ohne Ergebnis aufgehört. Ist es auf dem Server installiert und angemeldet?"
+          }
+        }
+      }
+    },
     "Germany": {
       "localizations": {
         "de": {
@@ -10418,6 +10478,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gehe zu"
+          }
+        }
+      }
+    },
+    "Google account": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google-Konto"
           }
         }
       }
@@ -19101,6 +19171,16 @@
         }
       }
     },
+    "Runs on this server with your Gemini API key or Google account": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läuft auf diesem Server mit deinem Gemini-API-Schlüssel oder Google-Konto"
+          }
+        }
+      }
+    },
     "Runs on your server and needs uv (Python).": {
       "localizations": {
         "de": {
@@ -24223,6 +24303,16 @@
         }
       }
     },
+    "They run on the server with your own Claude or ChatGPT subscription, or Gemini CLI with a Gemini API key or Google account. Updates install into your home folder, no root needed.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie laufen auf dem Server mit deinem eigenen Claude- oder ChatGPT-Abo, Gemini CLI mit einem Gemini-API-Schlüssel oder Google-Konto. Updates landen in deinem Home-Ordner, ohne Root."
+          }
+        }
+      }
+    },
     "They scan it with the Camera on their %@ (Deckhand installed). Works once, until %@. Anyone holding this code until then can join — send it only to them.": {
       "localizations": {
         "de": {
@@ -27053,6 +27143,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geht mit einem Anthropic- oder OpenAI-Schlüssel."
+          }
+        }
+      }
+    },
+    "Works with an Anthropic, OpenAI or Gemini key.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geht mit einem Anthropic-, OpenAI- oder Gemini-Schlüssel."
           }
         }
       }

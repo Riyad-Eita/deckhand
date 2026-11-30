@@ -355,7 +355,7 @@ private struct PlanChatSection: View {
         Section {
             Picker("Answer with", selection: $settings.planChatCLI) {
                 Text("Off").tag("")
-                ForEach(ServerCLI.allCases.reversed()) { Text($0.displayName).tag($0.rawValue) }
+                ForEach(ServerCLI.displayOrder) { Text($0.displayName).tag($0.rawValue) }
             }
             .modifier(AdaptivePickerStyle())
             .accessibilityIdentifier("settings.plan.cli")

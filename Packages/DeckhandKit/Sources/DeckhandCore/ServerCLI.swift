@@ -4,6 +4,7 @@ import Foundation
 public enum ServerCLI: String, Sendable, Codable, CaseIterable, Identifiable {
     case codex
     case claudeCode
+    case gemini
 
     public var id: String { rawValue }
 
@@ -11,6 +12,7 @@ public enum ServerCLI: String, Sendable, Codable, CaseIterable, Identifiable {
         switch self {
         case .codex: "Codex"
         case .claudeCode: "Claude Code"
+        case .gemini: "Gemini CLI"
         }
     }
 
@@ -18,6 +20,7 @@ public enum ServerCLI: String, Sendable, Codable, CaseIterable, Identifiable {
         switch self {
         case .codex: "codex"
         case .claudeCode: "claude"
+        case .gemini: "gemini"
         }
     }
 
@@ -28,6 +31,8 @@ public enum ServerCLI: String, Sendable, Codable, CaseIterable, Identifiable {
             "mkdir -p ~/.local/bin && npm install -g --prefix ~/.local @openai/codex@latest"
         case .claudeCode:
             "curl -fsSL https://claude.ai/install.sh | bash"
+        case .gemini:
+            "mkdir -p ~/.local/bin && npm install -g --prefix ~/.local @google/gemini-cli@latest"
         }
     }
 
@@ -36,6 +41,7 @@ public enum ServerCLI: String, Sendable, Codable, CaseIterable, Identifiable {
         switch self {
         case .codex: "codex login status 2>&1"
         case .claudeCode: "claude auth status 2>&1"
+        case .gemini: GeminiAuth.statusCommand
         }
     }
 }
@@ -87,6 +93,17 @@ public enum ServerCLIRun {
                 + (asks != nil ? PermissionPrompt.claudeFlags : "")
             if let sessionID { cmd += " --resume \(ShellQuote.quote(sessionID))" }
             return cmd + " < /dev/null"
+        case .gemini:
+            let mode = switch access {
+            case .readOnly: "plan"
+            case .edit: "auto_edit"
+            case .full: "yolo"
+            }
+            // Gemini CLI has no flag to add to its system prompt; extra instructions lead the prompt instead.
+            let text = options.instructions.map { "<instructions>\n\($0)\n</instructions>\n\n\(prompt)" } ?? prompt
+            var cmd = "cd \(dir) && gemini -p \(ShellQuote.quote(text)) --output-format stream-json --approval-mode \(mode)" + CLIModels.flags(cli, options)
+            if let sessionID { cmd += " --resume \(ShellQuote.quote(sessionID))" }
+            return cmd + " < /dev/null"
         }
     }
 
@@ -107,7 +124,7 @@ public enum ServerCLIRun {
         let cliCommand = sudo ? RunSudo.wrap(keyed, run: run) : keyed
         return AsyncThrowingStream { continuation in
             let task = Task {
-                var decoder: any CLIEventDecoder = cli == .codex ? CodexEventDecoder() : ClaudeCodeEventDecoder()
+                var decoder = cli.decoder()
                 do {
                     // Reattaching never starts anything, also when no line was read yet.
                     if start ?? (fromLine <= 1) {
@@ -149,7 +166,7 @@ public enum ServerCLIRun {
         let command = command(cli, prompt: prompt, workingDirectory: workingDirectory, sessionID: sessionID, access: access, options: options)
         return AsyncThrowingStream { continuation in
             let task = Task {
-                var decoder: any CLIEventDecoder = cli == .codex ? CodexEventDecoder() : ClaudeCodeEventDecoder()
+                var decoder = cli.decoder()
                 do {
                     for try await line in shell.streamLines(command) {
                         for event in try decoder.consume(line: line) { continuation.yield(event) }
@@ -185,6 +202,16 @@ enum WrapperLine {
         case "deckhand.waiting": .waiting(Date(timeIntervalSince1970: json["until"]?.doubleValue ?? 0))
         case "deckhand.resumed": .resumed
         default: nil
+        }
+    }
+}
+
+extension ServerCLI {
+    func decoder() -> any CLIEventDecoder {
+        switch self {
+        case .codex: CodexEventDecoder()
+        case .claudeCode: ClaudeCodeEventDecoder()
+        case .gemini: GeminiEventDecoder()
         }
     }
 }

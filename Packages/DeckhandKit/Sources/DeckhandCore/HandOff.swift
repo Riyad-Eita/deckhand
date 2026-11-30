@@ -15,6 +15,7 @@ public enum HandOff {
         let resume = switch cli {
         case .claudeCode: "claude --resume \(word(sessionID))"
         case .codex: "codex resume \(word(sessionID))"
+        case .gemini: "gemini --resume \(word(sessionID))"
         }
         return "cd \(folder(directory)) && \(resume)"
     }

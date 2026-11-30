@@ -111,6 +111,7 @@ extension Engine {
         case .ownKey: Brand.forProvider(AppSettings.shared.providerKind)
         case .codex: .codex
         case .claudeCode: .claude
+        case .gemini: .gemini
         }
     }
 
@@ -119,12 +120,25 @@ extension Engine {
         case .ownKey: String(localized: "Your key")
         case .codex: "Codex"
         case .claudeCode: "Claude Code"
+        case .gemini: "Gemini CLI"
         }
     }
 }
 
 extension ServerCLI {
-    var brand: Brand { self == .codex ? .codex : .claude }
+    /// The order the agents are offered in.
+    static let displayOrder: [ServerCLI] = [.claudeCode, .codex, .gemini]
+
+    /// Whether the CLI reports how much of a plan is left (Gemini CLI runs on a key or a Google account, without one).
+    var reportsPlanUsage: Bool { self != .gemini }
+
+    var brand: Brand {
+        switch self {
+        case .codex: .codex
+        case .claudeCode: .claude
+        case .gemini: .gemini
+        }
+    }
 }
 
 /// Row content for tappable list rows: primary title, secondary subtitle, never tinted.

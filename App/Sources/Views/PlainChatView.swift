@@ -294,7 +294,7 @@ struct PlainChatView: View {
                     if !servers.isEmpty {
                         Section("Your plan · no API key") {
                             ForEach(servers) { server in
-                                ForEach(ServerCLI.allCases.reversed()) { cli in
+                                ForEach(ServerCLI.displayOrder) { cli in
                                     Button {
                                         model.usePlan(cli, server: server.id)
                                     } label: {
