@@ -1,7 +1,9 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "": {},
+    "": {
+      "localizations": {}
+    },
     " (from an incident)": {
       "localizations": {
         "de": {
@@ -33,9 +35,11 @@
       }
     },
     "%@ %@?": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "%@ (%@)": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "%@ MB": {
@@ -228,6 +232,16 @@
         }
       }
     },
+    "%@ has no billing API: estimated from the list prices of what's in the account. A notification comes when the month passes the budget, or is about to.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hat keine Abrechnungs-API: geschätzt aus den Listenpreisen dessen, was im Konto ist. Eine Mitteilung kommt, wenn der Monat das Budget überschreitet oder kurz davor ist."
+          }
+        }
+      }
+    },
     "%@ hit its usage limit; it resets %@.": {
       "localizations": {
         "de": {
@@ -254,6 +268,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ ist auf dem Stand von %2$@."
+          }
+        }
+      }
+    },
+    "%@ is heading over budget": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ läuft über das Budget"
+          }
+        }
+      }
+    },
+    "%@ is over budget": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ist über dem Budget"
           }
         }
       }
@@ -468,6 +502,16 @@
         }
       }
     },
+    "%@ so far this month; your budget is %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ bisher diesen Monat; dein Budget ist %2$@."
+          }
+        }
+      }
+    },
     "%@ status": {
       "localizations": {
         "de": {
@@ -549,6 +593,7 @@
       }
     },
     "%@ · %@": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "%@ · %@ free": {
@@ -582,6 +627,7 @@
       }
     },
     "%@ — %@%@": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "%@ — done": {
@@ -620,6 +666,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@, Anschrift wie oben"
+          }
+        }
+      }
+    },
+    "%@/mo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/Monat"
           }
         }
       }
@@ -1215,6 +1271,7 @@
       }
     },
     "%lld.": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "(nothing)": {
@@ -1238,6 +1295,7 @@
       }
     },
     "..": {
+      "localizations": {},
       "shouldTranslate": false
     },
     ".env secrets kept on your %@, with history": {
@@ -1351,6 +1409,7 @@
       }
     },
     "12681 Berlin": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "15 minutes": {
@@ -3833,6 +3892,16 @@
         }
       }
     },
+    "At this rate the month costs %@; your budget is %@.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei diesem Stand kostet der Monat %1$@; dein Budget ist %2$@."
+          }
+        }
+      }
+    },
     "Attach": {
       "localizations": {
         "de": {
@@ -4229,6 +4298,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Große Aufgaben können auf den Reset warten: Tippe in einer Aufgabe auf Nach dem Reset starten, wenn das Limit nah ist."
+          }
+        }
+      }
+    },
+    "Billed usage from %@. A notification comes when the month passes the budget, or is about to.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abgerechnete Nutzung von %@. Eine Mitteilung kommt, wenn der Monat das Budget überschreitet oder kurz davor ist."
           }
         }
       }
@@ -6715,6 +6794,16 @@
         }
       }
     },
+    "Costs this month": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kosten diesen Monat"
+          }
+        }
+      }
+    },
     "Could not connect": {
       "localizations": {
         "de": {
@@ -7753,6 +7842,7 @@
       }
     },
     "Deckhand uses the camera to scan pairing codes and server links.": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "Decoy files that tell you when someone snoops": {
@@ -11053,6 +11143,7 @@
       }
     },
     "HTTP %lld": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "HTTP requests": {
@@ -11221,6 +11312,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Header (%lld)"
+          }
+        }
+      }
+    },
+    "Heading over budget at this rate": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf dem Weg über das Budget"
           }
         }
       }
@@ -11555,10 +11656,22 @@
         }
       }
     },
+    "IP address not assigned": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "IP-Adresse nicht zugewiesen"
+          }
+        }
+      }
+    },
     "IPv4": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "IPv6": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "Ideas": {
@@ -14111,6 +14224,16 @@
         }
       }
     },
+    "Monthly budget": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monatsbudget"
+          }
+        }
+      }
+    },
     "More for %@": {
       "localizations": {
         "de": {
@@ -14222,6 +14345,7 @@
       }
     },
     "Murtzaner Ring 55": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "Mute": {
@@ -17114,6 +17238,16 @@
         }
       }
     },
+    "Over budget": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Über dem Budget"
+          }
+        }
+      }
+    },
     "Overwrite": {
       "localizations": {
         "de": {
@@ -17170,6 +17304,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zu prüfende Seiten, z. B. https://example.com/ https://example.com/login"
+          }
+        }
+      }
+    },
+    "Paid for, not used · %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezahlt, nicht genutzt · %@"
           }
         }
       }
@@ -18397,6 +18541,7 @@
       }
     },
     "RAM": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "Ran “%@”.": {
@@ -19276,6 +19421,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Das Konto ließ sich nicht entfernen."
+          }
+        }
+      }
+    },
+    "Removing these would save about %@ a month.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne diese sparst du etwa %@ im Monat."
           }
         }
       }
@@ -22611,6 +22766,26 @@
         }
       }
     },
+    "So far this month": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bisher diesen Monat"
+          }
+        }
+      }
+    },
+    "So far this month (estimate)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bisher diesen Monat (geschätzt)"
+          }
+        }
+      }
+    },
     "Solid all-rounder; can use tools for simple agent tasks.": {
       "localizations": {
         "de": {
@@ -23338,6 +23513,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gestoppte Container, ungenutzte Netzwerke, verwaiste Images und Build-Cache. Laufende Container und Volumes bleiben."
+          }
+        }
+      }
+    },
+    "Stopped server — still billed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestoppter Server – wird weiter berechnet"
           }
         }
       }
@@ -27944,6 +28129,16 @@
         }
       }
     },
+    "Volume not attached to a server": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volume an keinem Server"
+          }
+        }
+      }
+    },
     "WORKS WITH": {
       "localizations": {
         "de": {
@@ -28474,6 +28669,16 @@
         }
       }
     },
+    "What your accounts cost, a budget with an alert, and what you pay for without using it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was deine Konten kosten, ein Budget mit Alarm, und wofür du zahlst, ohne es zu nutzen."
+          }
+        }
+      }
+    },
     "What's happening, e.g. Slow checkout": {
       "localizations": {
         "de": {
@@ -28585,6 +28790,7 @@
       }
     },
     "Whisper large-v3": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "Who's committing": {
@@ -29674,6 +29880,7 @@
       }
     },
     "git": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "hour": {
@@ -29687,9 +29894,11 @@
       }
     },
     "https://example.com/health": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "https://example.com/mcp": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "iOS": {
@@ -29883,6 +30092,7 @@
       }
     },
     "npx -y @modelcontextprotocol/server-filesystem ~": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "on the server": {
@@ -29921,6 +30131,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Passwort"
+          }
+        }
+      }
+    },
+    "per month at this rate": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pro Monat bei diesem Stand"
           }
         }
       }
@@ -30176,6 +30396,7 @@
       }
     },
     "tmux": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "tmux couldn't be built.": {
@@ -30359,6 +30580,7 @@
       }
     },
     "·": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "· Draft": {
@@ -30402,6 +30624,7 @@
       }
     },
     "–": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "“.” and “..” can't be used as names.": {
@@ -30445,6 +30668,7 @@
       }
     },
     "•": {
+      "localizations": {},
       "shouldTranslate": false
     },
     "…or paste an OpenSSH private key": {

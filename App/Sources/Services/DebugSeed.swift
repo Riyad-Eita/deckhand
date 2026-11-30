@@ -256,6 +256,9 @@ enum DebugSeed {
             if env["DECKHAND_SEED_APIKEY"] == nil { AppSettings.shared.apiKey = "" }
             UserDefaults.standard.removeObject(forKey: "home.agentCardDismissed")
             UserDefaults.standard.removeObject(forKey: "sync.servers.last")   // like a new device for iCloud sync
+            for key in UserDefaults.standard.dictionaryRepresentation().keys where key.hasPrefix("cost.") {
+                UserDefaults.standard.removeObject(forKey: key)   // cloud budgets and sent budget alerts
+            }
         }
         // DECKHAND_SEED_NOCARD=1: the home card about setting up the agent is already dismissed (store screenshots).
         if env["DECKHAND_SEED_NOCARD"] == "1" { UserDefaults.standard.set(true, forKey: "home.agentCardDismissed") }

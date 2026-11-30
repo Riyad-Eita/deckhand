@@ -43,6 +43,14 @@ struct CloudServersView: View {
             } footer: {
                 Text("Create a server with your own account, ready to use: Deckhand adds it with a key made on this device and knows its identity from the first connect. Tokens stay in this device's Keychain and only go to the provider.")
             }
+            if CloudProvider.allCases.contains(where: { CloudAccounts.client($0) != nil }) {
+                Section {
+                    NavigationLink { CloudCostView() } label: { Label("Costs this month", systemImage: "eurosign.circle") }
+                        .accessibilityIdentifier("cloud.costs")
+                } footer: {
+                    Text("What your accounts cost, a budget with an alert, and what you pay for without using it.")
+                }
+            }
         }
         .id(refresh)
         .onAppear { refresh += 1 }
@@ -510,8 +518,8 @@ enum CloudDemo {
         case ("GET", "/v1/servers"):
             body = """
             {"servers":[
-             {"id":1,"name":"shop","status":"running","public_net":{"ipv4":{"ip":"192.0.2.10"},"ipv6":{"ip":"2001:db8:10::/64"}},"server_type":{"name":"cx32","cores":4,"memory":8.0,"disk":80},"datacenter":{"location":{"name":"fsn1"}}},
-             {"id":2,"name":"staging","status":"off","public_net":{"ipv4":{"ip":"192.0.2.11"}},"server_type":{"name":"cx22","cores":2,"memory":4.0,"disk":40},"datacenter":{"location":{"name":"nbg1"}}}]}
+             {"id":1,"name":"shop","status":"running","public_net":{"ipv4":{"ip":"192.0.2.10"},"ipv6":{"ip":"2001:db8:10::/64"}},"server_type":{"name":"cx32","cores":4,"memory":8.0,"disk":80,"prices":[{"location":"fsn1","price_monthly":{"gross":"8.09"}}]},"datacenter":{"location":{"name":"fsn1"}}},
+             {"id":2,"name":"staging","status":"off","public_net":{"ipv4":{"ip":"192.0.2.11"}},"server_type":{"name":"cx22","cores":2,"memory":4.0,"disk":40,"prices":[{"location":"nbg1","price_monthly":{"gross":"4.51"}}]},"datacenter":{"location":{"name":"nbg1"}}}]}
             """
         case ("GET", "/v1/locations"):
             body = #"{"locations":[{"name":"fsn1","city":"Falkenstein","country":"DE"},{"name":"nbg1","city":"Nuremberg","country":"DE"},{"name":"hel1","city":"Helsinki","country":"FI"}]}"#
@@ -522,6 +530,14 @@ enum CloudDemo {
              {"name":"cx32","cores":4,"memory":8.0,"disk":80,"prices":[{"location":"fsn1","price_monthly":{"gross":"8.09"}},{"location":"nbg1","price_monthly":{"gross":"8.09"}}]},
              {"name":"cx42","cores":8,"memory":16.0,"disk":160,"prices":[{"location":"fsn1","price_monthly":{"gross":"19.51"}}]}]}
             """
+        case ("GET", "/v1/volumes"):
+            body = #"{"volumes":[{"name":"shop-data","size":100,"server":1},{"name":"old-backups","size":50,"server":null}]}"#
+        case ("GET", "/v1/pricing"):
+            body = #"{"pricing":{"currency":"EUR","volume":{"price_per_gb_month":{"gross":"0.0440"}}}}"#
+        case ("GET", "/v1/floating_ips"):
+            body = #"{"floating_ips":[{"ip":"192.0.2.99","server":null}]}"#
+        case ("GET", "/v1/primary_ips"):
+            body = #"{"primary_ips":[]}"#
         case ("POST", let p) where p.hasPrefix("/v1/servers/"):
             body = #"{"action":{"id":1,"status":"running"}}"#
         case ("GET", "/v1/actions/1"):
