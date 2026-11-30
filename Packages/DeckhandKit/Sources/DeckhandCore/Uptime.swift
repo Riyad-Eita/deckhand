@@ -141,6 +141,9 @@ public enum Uptime {
       fi
     done < "$D/checks.tsv"
     rm -f "$D/.body"
+    # The public status page, when there is one (StatusPage).
+    [ -f "$D/page/config.json" ] && [ -z "${FORCE:-}" ] && python3 "$D/page/page.py" "$D" >/dev/null 2>&1
+    true
     """#
 
     public struct Remedy: Sendable, Hashable {

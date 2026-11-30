@@ -438,6 +438,16 @@
         }
       }
     },
+    "%@ status": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@-Status"
+          }
+        }
+      }
+    },
     "%@ succeeded": {
       "localizations": {
         "de": {
@@ -1603,6 +1613,16 @@
         }
       }
     },
+    "A public page from these checks, hosted by your server, with updates you post.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine öffentliche Seite aus diesen Checks, gehostet von deinem Server, mit Updates, die du postest."
+          }
+        }
+      }
+    },
     "A push before one expires": {
       "localizations": {
         "de": {
@@ -1669,6 +1689,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ein kurzer Name, z. B. deploy-web."
+          }
+        }
+      }
+    },
+    "A simple page that shows whether your services work — for the people who use them, without another subscription. Your server builds it every minute from the checks below and hosts it itself.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine einfache Seite, die zeigt, ob deine Dienste laufen – für die Leute, die sie nutzen, ohne weiteres Abo. Dein Server baut sie jede Minute aus den Checks unten und hostet sie selbst."
           }
         }
       }
@@ -2269,6 +2299,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zur Erreichbarkeit hinzufügen"
+          }
+        }
+      }
+    },
+    "Add uptime checks first.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lege zuerst Uptime-Checks an."
           }
         }
       }
@@ -4019,6 +4059,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vorher → jetzt"
+          }
+        }
+      }
+    },
+    "Being served": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird ausgeliefert"
           }
         }
       }
@@ -7875,6 +7925,16 @@
         }
       }
     },
+    "Details for your users (optional)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details für deine Nutzer (optional)"
+          }
+        }
+      }
+    },
     "Developer": {
       "localizations": {
         "de": {
@@ -10050,6 +10110,16 @@
         }
       }
     },
+    "Folder, e.g. /var/www/status": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner, z. B. /var/www/status"
+          }
+        }
+      }
+    },
     "Folders": {
       "localizations": {
         "de": {
@@ -11105,6 +11175,16 @@
         }
       }
     },
+    "Hosting": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hosting"
+          }
+        }
+      }
+    },
     "House rules": {
       "localizations": {
         "de": {
@@ -11207,6 +11287,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ideen"
+          }
+        }
+      }
+    },
+    "Identified": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ursache gefunden"
           }
         }
       }
@@ -11987,6 +12077,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mit einem Agenten untersuchen"
+          }
+        }
+      }
+    },
+    "Investigating": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird untersucht"
           }
         }
       }
@@ -12897,6 +12997,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lauscht nur auf 127.0.0.1; Apps auf diesem Server verbinden sich mit der Verbindungsadresse, die danach angezeigt wird."
+          }
+        }
+      }
+    },
+    "Live": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live"
           }
         }
       }
@@ -13830,6 +13940,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Meine API"
+          }
+        }
+      }
+    },
+    "My web server": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mein Webserver"
           }
         }
       }
@@ -15094,6 +15214,16 @@
         }
       }
     },
+    "No updates yet.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Updates."
+          }
+        }
+      }
+    },
     "No versions yet.": {
       "localizations": {
         "de": {
@@ -15330,6 +15460,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nicht geheim"
+          }
+        }
+      }
+    },
+    "Not served right now — starts with the next uptime run": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerade nicht ausgeliefert – startet mit dem nächsten Uptime-Lauf"
           }
         }
       }
@@ -15814,6 +15954,16 @@
         }
       }
     },
+    "On a port": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf einem Port"
+          }
+        }
+      }
+    },
     "On certain weekdays": {
       "localizations": {
         "de": {
@@ -16044,6 +16194,16 @@
         }
       }
     },
+    "Only the names and whether they work are public — never the addresses, services or ports behind them.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffentlich sind nur die Namen und ob sie laufen – nie die Adressen, Dienste oder Ports dahinter."
+          }
+        }
+      }
+    },
     "Only this secret path answers; everything else gets 404. It stops by itself after an hour. If a firewall is on, allow port %@ (Security → Firewall).": {
       "localizations": {
         "de": {
@@ -16270,6 +16430,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Offene Ports"
+          }
+        }
+      }
+    },
+    "Open the page": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seite öffnen"
           }
         }
       }
@@ -16550,6 +16720,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pakete"
+          }
+        }
+      }
+    },
+    "Page": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seite"
           }
         }
       }
@@ -17164,6 +17344,16 @@
         }
       }
     },
+    "Post an update": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update posten"
+          }
+        }
+      }
+    },
     "Post reply": {
       "localizations": {
         "de": {
@@ -17491,6 +17681,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Über Proxy"
+          }
+        }
+      }
+    },
+    "Publish the page": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seite veröffentlichen"
           }
         }
       }
@@ -18776,6 +18976,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zurückgesetzt um %@."
+          }
+        }
+      }
+    },
+    "Resolved": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelöst"
           }
         }
       }
@@ -21451,6 +21661,16 @@
         }
       }
     },
+    "Shown on the page": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf der Seite"
+          }
+        }
+      }
+    },
     "Shows after the first Codex task on this server.": {
       "localizations": {
         "de": {
@@ -22212,6 +22432,16 @@
         }
       }
     },
+    "Status page": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statusseite"
+          }
+        }
+      }
+    },
     "Status pages and uptime monitoring.": {
       "localizations": {
         "de": {
@@ -22853,6 +23083,16 @@
         }
       }
     },
+    "Take Down": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline nehmen"
+          }
+        }
+      }
+    },
     "Take a snapshot": {
       "localizations": {
         "de": {
@@ -22879,6 +23119,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Snapshot erstellen"
+          }
+        }
+      }
+    },
+    "Take the page down": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seite offline nehmen"
+          }
+        }
+      }
+    },
+    "Take the status page down?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statusseite offline nehmen?"
           }
         }
       }
@@ -24143,6 +24403,16 @@
         }
       }
     },
+    "The page is written to this folder as index.html; point your web server (nginx, Caddy, Apache) at it. The login user needs write access.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Seite wird als index.html in diesen Ordner geschrieben; richte deinen Webserver (nginx, Caddy, Apache) darauf aus. Der Login-Benutzer braucht Schreibrechte."
+          }
+        }
+      }
+    },
     "The passphrase you chose when you made the backup.": {
       "localizations": {
         "de": {
@@ -24523,6 +24793,16 @@
         }
       }
     },
+    "The server serves the page on this port (Python's web server, started again by the uptime runner when needed). Open the port in the firewall, or put your web server or a tunnel in front of it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Server liefert die Seite auf diesem Port aus (Pythons Webserver, bei Bedarf vom Uptime-Runner neu gestartet). Öffne den Port in der Firewall oder setze deinen Webserver oder einen Tunnel davor."
+          }
+        }
+      }
+    },
     "The server this model runs on was removed from Deckhand. Pick another model in Settings.": {
       "localizations": {
         "de": {
@@ -24699,6 +24979,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Der Start-Befehl läuft im Release-Ordner und bleibt im Hintergrund aktiv. Antwortet die Health-URL nicht innerhalb von 30 Sekunden, kommt das vorherige Release von selbst zurück."
+          }
+        }
+      }
+    },
+    "The status page needs python3 on the server.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Statusseite braucht python3 auf dem Server."
           }
         }
       }
@@ -25499,6 +25789,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Titel"
+          }
+        }
+      }
+    },
+    "Title, e.g. Acme status": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel, z. B. Acme-Status"
           }
         }
       }
@@ -26334,6 +26634,16 @@
         }
       }
     },
+    "Updated": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualisiert"
+          }
+        }
+      }
+    },
     "Updated %@": {
       "localizations": {
         "de": {
@@ -26360,6 +26670,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Updates sind installiert, wirken aber erst nach einem Neustart."
+          }
+        }
+      }
+    },
+    "Updates show on the page while they're open and for two weeks after they're resolved.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updates stehen auf der Seite, solange sie offen sind, und zwei Wochen nach der Lösung."
           }
         }
       }
@@ -27370,6 +27690,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Was CPU und Speicher braucht; hängende Prozesse beenden"
+          }
+        }
+      }
+    },
+    "What's happening, e.g. Slow checkout": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was passiert, z. B. langsamer Checkout"
           }
         }
       }
