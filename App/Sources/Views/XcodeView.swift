@@ -47,6 +47,12 @@ struct XcodeView: View {
                     } header: {
                         Text("Projects")
                     }
+                    Section {
+                        NavigationLink { SimulatorsView(server: server) } label: { Label("Simulators", systemImage: "iphone") }
+                            .accessibilityIdentifier("xcode.simulators")
+                    } footer: {
+                        Text("Screenshots of the running simulators, to look at, share or show the agent.")
+                    }
                 }
             } else if error == nil {
                 HStack { Spacer(); ProgressView(); Spacer() }.listRowBackground(Color.clear)
