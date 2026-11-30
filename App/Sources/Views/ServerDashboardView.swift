@@ -20,6 +20,7 @@ struct ServerDashboardView: View {
     @State private var seedBrowser = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "browser"
     @State private var seedDNS = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "dns"
     @State private var seedPrivateSSH = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "privateSSH"
+    @State private var seedInbox = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "githubInbox"
     @State private var seedConflict = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "conflict"
     @State private var seedSessions = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "sessions"
     @State private var seedSkills = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "skills"
@@ -206,6 +207,14 @@ struct ServerDashboardView: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("dashboard.pullRequests")
+                        Divider().padding(.leading, 58)
+                        NavigationLink {
+                            GitHubInboxView(server: server)
+                        } label: {
+                            ManageRow(title: "GitHub inbox", subtitle: "Notifications by repository; hand an issue to an agent", symbol: "tray")
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("dashboard.githubInbox")
                         Divider().padding(.leading, 58)
                         NavigationLink {
                             ActionsView(server: server)
@@ -478,6 +487,7 @@ struct ServerDashboardView: View {
         .navigationDestination(isPresented: $seedBrowser) { BrowserSetupView(server: server) }
         .navigationDestination(isPresented: $seedDNS) { DNSView(server: server) }
         .navigationDestination(isPresented: $seedPrivateSSH) { PrivateSSHView(server: server) }
+        .navigationDestination(isPresented: $seedInbox) { GitHubInboxView(server: server) }
         .navigationDestination(isPresented: $seedConflict) { MergeConflictView(server: server, repo: "~/web", path: "src/config.swift") {} }
         .navigationDestination(isPresented: $seedSkills) { SkillsView(server: server) }
         .navigationDestination(isPresented: $seedPRs) { PullRequestsView(server: server) }

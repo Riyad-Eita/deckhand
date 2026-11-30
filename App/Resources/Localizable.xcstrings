@@ -2530,6 +2530,16 @@
         }
       }
     },
+    "All caught up.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles erledigt."
+          }
+        }
+      }
+    },
     "All checks": {
       "localizations": {
         "de": {
@@ -3443,6 +3453,16 @@
         }
       }
     },
+    "Assigned": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zugewiesen"
+          }
+        }
+      }
+    },
     "At every boot": {
       "localizations": {
         "de": {
@@ -4119,6 +4139,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geschäft"
+          }
+        }
+      }
+    },
+    "CI": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CI"
           }
         }
       }
@@ -10042,6 +10072,26 @@
         }
       }
     },
+    "GitHub didn't accept that.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub hat das nicht angenommen."
+          }
+        }
+      }
+    },
+    "GitHub inbox": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub-Posteingang"
+          }
+        }
+      }
+    },
     "GitHub is disconnected from this server.": {
       "localizations": {
         "de": {
@@ -10211,6 +10261,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "HTTP-Anfragen"
+          }
+        }
+      }
+    },
+    "Hand to an agent": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An einen Agenten geben"
           }
         }
       }
@@ -12881,6 +12941,16 @@
         }
       }
     },
+    "Mark done": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als erledigt markieren"
+          }
+        }
+      }
+    },
     "Max": {
       "localizations": {
         "de": {
@@ -12997,6 +13067,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Speichernutzung im Schnitt von %lld %% auf %lld %% gestiegen"
+          }
+        }
+      }
+    },
+    "Mentioned": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erwähnt"
           }
         }
       }
@@ -14940,6 +15020,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mitteilungen"
+          }
+        }
+      }
+    },
+    "Notifications by repository; hand an issue to an agent": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benachrichtigungen nach Repository; Issues an einen Agenten übergeben"
+          }
+        }
+      }
+    },
+    "Notifications come from the GitHub CLI on this server. Sign in under Tools → Connect GitHub.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Benachrichtigungen kommen von der GitHub-CLI auf diesem Server. Melde dich unter Werkzeuge → GitHub verbinden an."
           }
         }
       }
@@ -17029,6 +17129,16 @@
         }
       }
     },
+    "Read": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelesen"
+          }
+        }
+      }
+    },
     "Read %lld pages": {
       "localizations": {
         "de": {
@@ -18147,6 +18257,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "SSH-Schlüssel prüfen"
+          }
+        }
+      }
+    },
+    "Review requested": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review angefragt"
           }
         }
       }
@@ -21138,6 +21258,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zustand"
+          }
+        }
+      }
+    },
+    "State changed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status geändert"
           }
         }
       }
@@ -25767,6 +25897,16 @@
       }
     },
     "Watches": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beobachtet"
+          }
+        }
+      }
+    },
+    "Watching": {
       "localizations": {
         "de": {
           "stringUnit": {
