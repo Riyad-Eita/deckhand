@@ -2542,6 +2542,16 @@
         }
       }
     },
+    "Address as the server sees it": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adresse aus Sicht des Servers"
+          }
+        }
+      }
+    },
     "Address on the server": {
       "localizations": {
         "de": {
@@ -2885,6 +2895,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alle Server gleichzeitig. Läuft als Anmeldebenutzer des jeweiligen Servers."
+          }
+        }
+      }
+    },
+    "All through this server's SSH login — no extra ports to open. Proxmox and Synology are read on the machine itself; Home Assistant is called from this server.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles über den SSH-Login dieses Servers – keine zusätzlichen Ports. Proxmox und Synology werden auf dem Gerät selbst gelesen; Home Assistant wird von diesem Server aus aufgerufen."
           }
         }
       }
@@ -4722,6 +4742,16 @@
         }
       },
       "shouldTranslate": false
+    },
+    "CPU %lld %%": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU %lld %%"
+          }
+        }
+      }
     },
     "CPU is measured over one second; 100 % is one full core.": {
       "localizations": {
@@ -7985,6 +8015,16 @@
         }
       }
     },
+    "Degraded — %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beeinträchtigt – %@"
+          }
+        }
+      }
+    },
     "Delete": {
       "localizations": {
         "de": {
@@ -8546,6 +8586,16 @@
         }
       }
     },
+    "Disconnect Home Assistant": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Assistant trennen"
+          }
+        }
+      }
+    },
     "Disconnect Tailscale": {
       "localizations": {
         "de": {
@@ -8602,6 +8652,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Festplatte %@ ist zu %lld %% voll"
+          }
+        }
+      }
+    },
+    "Disk arrays": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Festplattenverbünde"
           }
         }
       }
@@ -11456,6 +11516,16 @@
         }
       }
     },
+    "Healthy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intakt"
+          }
+        }
+      }
+    },
     "Heavy CPU use": {
       "localizations": {
         "de": {
@@ -11602,6 +11672,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hier beginnt der Verlauf"
+          }
+        }
+      }
+    },
+    "Home Assistant answered with status %lld.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Assistant hat mit Status %lld geantwortet."
+          }
+        }
+      }
+    },
+    "Home Assistant can't be reached from the server at this address.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Assistant ist vom Server unter dieser Adresse nicht erreichbar."
+          }
+        }
+      }
+    },
+    "Home Assistant didn't accept the token.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Assistant hat das Token nicht akzeptiert."
           }
         }
       }
@@ -12000,6 +12100,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "In Deckhand"
+          }
+        }
+      }
+    },
+    "In Home Assistant: your profile → Security → Long-lived access tokens. The server calls Home Assistant at this address (localhost when it runs there). The token stays in this device's Keychain; on the server it only exists for the moment of each call, in a private file.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Home Assistant: dein Profil → Sicherheit → Langlebige Zugriffstoken. Der Server ruft Home Assistant unter dieser Adresse auf (localhost, wenn es dort läuft). Das Token bleibt im Schlüsselbund dieses Geräts; auf dem Server existiert es nur für den Moment eines Aufrufs, in einer privaten Datei."
           }
         }
       }
@@ -13870,6 +13980,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Logs, Zertifikate und Zwei-Faktor-Codes brauchen eine richtige Uhr."
+          }
+        }
+      }
+    },
+    "Long-lived access token": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Langlebiges Zugriffstoken"
           }
         }
       }
@@ -15934,6 +16054,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Noch keine Versionen."
+          }
+        }
+      }
+    },
+    "No virtual machines or containers.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine virtuellen Maschinen oder Container."
           }
         }
       }
@@ -18499,6 +18629,16 @@
         }
       }
     },
+    "Proxmox VMs, Home Assistant, Synology — over this login": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proxmox-VMs, Home Assistant, Synology – über diesen Login"
+          }
+        }
+      }
+    },
     "Publish the page": {
       "localizations": {
         "de": {
@@ -19081,6 +19221,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rebase und mergen"
+          }
+        }
+      }
+    },
+    "Reboot": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu starten"
           }
         }
       }
@@ -22632,6 +22782,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Beenden"
+          }
+        }
+      }
+    },
+    "Shut down": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herunterfahren"
           }
         }
       }
@@ -26818,6 +26978,26 @@
         }
       }
     },
+    "This server isn't a Proxmox VE host (pvesh isn't there). Add the Proxmox host itself as a server.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Server ist kein Proxmox-VE-Host (pvesh fehlt). Füge den Proxmox-Host selbst als Server hinzu."
+          }
+        }
+      }
+    },
+    "This server isn't a Synology NAS. Turn on SSH in DSM (Control Panel → Terminal & SNMP) and add the NAS as a server.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Server ist kein Synology-NAS. Schalte SSH in DSM ein (Systemsteuerung → Terminal & SNMP) und füge das NAS als Server hinzu."
+          }
+        }
+      }
+    },
     "This server needs an app registered by hand; use a token from its settings instead.": {
       "localizations": {
         "de": {
@@ -28455,6 +28635,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Volume an keinem Server"
+          }
+        }
+      }
+    },
+    "Volumes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volumes"
           }
         }
       }
@@ -30541,6 +30731,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "öffentlich"
+          }
+        }
+      }
+    },
+    "pvesh needs root. Log in to the Proxmox host as root, or allow sudo without a password.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pvesh braucht root. Melde dich als root am Proxmox-Host an oder erlaube sudo ohne Passwort."
           }
         }
       }
