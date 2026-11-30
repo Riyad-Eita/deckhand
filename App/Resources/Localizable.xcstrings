@@ -4262,6 +4262,16 @@
         }
       }
     },
+    "Audit log": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audit-Protokoll"
+          }
+        }
+      }
+    },
     "Auth": {
       "localizations": {
         "de": {
@@ -7880,6 +7890,16 @@
         }
       }
     },
+    "Creates %@, where each account can add its own log but not read anyone else's.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legt %@ an, wo jedes Konto sein eigenes Protokoll anlegen, aber keine fremden lesen kann."
+          }
+        }
+      }
+    },
     "Creates the group %@ with everyone who may ask or approve, a shared folder for requests, and the rules. People added to the group sign in again to use it.": {
       "localizations": {
         "de": {
@@ -10440,6 +10460,16 @@
         }
       }
     },
+    "Everyone": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle"
+          }
+        }
+      }
+    },
     "Everything changed since %@ is lost. Type the database name to confirm. Run a test restore first if you haven't.": {
       "localizations": {
         "de": {
@@ -10856,6 +10886,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dateien, die auf dem Server im Papierkorb liegen."
+          }
+        }
+      }
+    },
+    "Files named after someone else but owned by another account: %@. They aren't counted.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien, die nach jemandem benannt sind, aber einem anderen Konto gehören: %@. Sie zählen nicht."
           }
         }
       }
@@ -13700,6 +13740,16 @@
         }
       }
     },
+    "Keep a log of what each person's agents do on this server: every command, file change and tool, with the task, the engine and the device. Each person writes their own log; only admins read everyone's.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protokolliere, was die Agenten jeder Person auf diesem Server tun: jeden Befehl, jede Dateiänderung und jedes Werkzeug, mit Aufgabe, Engine und Gerät. Jede Person schreibt ihr eigenes Protokoll; nur Admins lesen alle."
+          }
+        }
+      }
+    },
     "Keep awake for 1 hour": {
       "localizations": {
         "de": {
@@ -16040,6 +16090,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Noch keine Aktionen."
+          }
+        }
+      }
+    },
+    "No actions yet. They appear here when an agent task on this server ends.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Aktionen. Sie erscheinen hier, wenn eine Agent-Aufgabe auf diesem Server endet."
           }
         }
       }
@@ -18710,6 +18770,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pro Aufgabe"
+          }
+        }
+      }
+    },
+    "Person": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Person"
           }
         }
       }
@@ -24963,6 +25033,16 @@
         }
       }
     },
+    "Stops new entries. The logs stay for review.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stoppt neue Einträge. Die Protokolle bleiben zur Durchsicht."
+          }
+        }
+      }
+    },
     "Stops the app and deletes its releases and logs on the server. The repository is not touched.": {
       "localizations": {
         "de": {
@@ -28794,6 +28874,26 @@
         }
       }
     },
+    "Turn off the audit log": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audit-Protokoll ausschalten"
+          }
+        }
+      }
+    },
+    "Turn off the team audit log": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team-Audit-Protokoll ausschalten"
+          }
+        }
+      }
+    },
     "Turn on": {
       "localizations": {
         "de": {
@@ -28884,6 +28984,16 @@
         }
       }
     },
+    "Turn on the audit log": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audit-Protokoll einschalten"
+          }
+        }
+      }
+    },
     "Turn on the firewall": {
       "localizations": {
         "de": {
@@ -28900,6 +29010,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Schalte zuerst die Firewall ein (Sicherheit → Firewall). Ohne sie kann Deckhand SSH nicht zum Internet schließen und über Tailscale offen lassen."
+          }
+        }
+      }
+    },
+    "Turn on the team audit log": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team-Audit-Protokoll einschalten"
           }
         }
       }
@@ -30619,6 +30739,16 @@
         }
       }
     },
+    "Who let which agent do what, per person — and steps that need a second person's approval.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wer welchen Agenten was tun ließ, pro Person – und Schritte, die die Freigabe einer zweiten Person brauchen."
+          }
+        }
+      }
+    },
     "Who's committing": {
       "localizations": {
         "de": {
@@ -31015,6 +31145,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Du kannst auf diesem Server kein sudo nutzen, deshalb kann Deckhand keine Konten für andere anlegen. Melde dich als root oder als Admin an, um jemanden einzuladen."
+          }
+        }
+      }
+    },
+    "You see your own actions. Admins with sudo see everyone's.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du siehst deine eigenen Aktionen. Admins mit sudo sehen die aller."
           }
         }
       }

@@ -105,6 +105,8 @@ final class ChatThread {
     var id: UUID = UUID()
     /// Four-eyes approvals given in this task (JSON: tool call id → who approved), for the action log.
     var fourEyesApprovals: String = ""
+    /// How many of this task's actions went to the server's team audit log.
+    var auditedCount: Int = 0
     var title: String = "New task"
     var createdAt: Date = Date()
     var updatedAt: Date = Date()

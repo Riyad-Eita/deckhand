@@ -177,6 +177,7 @@ final class ChatModel {
         clearLive()
         isRunning = false
         persist()
+        flushAudit()
     }
 
     /// Polls a Claude Code run's permission requests and shows each in the approval bar; the answer goes back to
@@ -379,6 +380,25 @@ final class ChatModel {
             clearLive()
             isRunning = false
             persist()
+            flushAudit()
+        }
+    }
+
+    /// Sends this task's new actions to the server's team audit log (when the owner turned it on there).
+    private func flushAudit() {
+        let entries = ActionLog.entries(messages)
+        guard entries.count > thread.auditedCount else { return }
+        let fresh = Array(entries.dropFirst(thread.auditedCount))
+        let records = AgentAudit.records(fresh, task: thread.title, engine: thread.engine.title, device: UIDevice.current.name, server: server.displayName)
+        guard let cmd = AgentAudit.appendCommand(records) else { return }
+        let server = server, thread = thread, total = entries.count
+        Task {
+            guard let out = try? await Connections.shared.connection(for: server).run(cmd, timeout: .seconds(15)).stdout else { return }
+            // Sent, or the log is off here (those actions aren't sent later either).
+            if out.contains("@@ok") || out.contains("@@off") || out.contains("@@blocked") {
+                thread.auditedCount = max(thread.auditedCount, total)
+                try? thread.modelContext?.save()
+            }
         }
     }
 
