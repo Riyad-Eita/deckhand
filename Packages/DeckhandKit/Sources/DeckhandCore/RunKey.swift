@@ -25,6 +25,7 @@ public enum RunKey {
         case .gemini: "GEMINI_API_KEY"
         case .opencode: "ANTHROPIC_API_KEY"
         case .antigravity: "GEMINI_API_KEY"
+        case .aider: "ANTHROPIC_API_KEY"
         }
     }
 

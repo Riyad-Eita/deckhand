@@ -15,6 +15,7 @@ public struct ServerInventory: Sendable, Hashable {
     public var opencode: CLIState = CLIState(version: nil, loggedIn: false)
     /// Antigravity CLI has no non-interactive sign-in check: installed counts, and a run says when sign-in is missing.
     public var antigravity: CLIState = CLIState(version: nil, loggedIn: false)
+    public var aider: CLIState = CLIState(version: nil, loggedIn: false)
     public var tmux: String?
     public var screen: String?
     public var node: String?
@@ -27,6 +28,7 @@ public struct ServerInventory: Sendable, Hashable {
         case .gemini: gemini
         case .opencode: opencode
         case .antigravity: antigravity
+        case .aider: aider
         }
     }
 
@@ -43,6 +45,8 @@ public struct ServerInventory: Sendable, Hashable {
     p gemini.auth "$(\(GeminiAuth.statusCommand))"
     p opencode.version "$(PATH="$HOME/.local/bin:$HOME/.opencode/bin:$PATH"; command -v opencode >/dev/null 2>&1 && opencode --version 2>/dev/null | head -1)"
     p opencode.auth "$(\(OpenCodeAuth.statusCommand))"
+    p aider.version "$(PATH="$HOME/.local/bin:$PATH"; command -v aider >/dev/null 2>&1 && aider --version 2>/dev/null | head -1)"
+    p aider.auth "$(\(AiderAuth.statusCommand))"
     p agy.version "$(PATH="$HOME/.local/bin:$PATH"; command -v agy >/dev/null 2>&1 && agy --version 2>/dev/null | head -1)"
     p tmux "$(PATH="$HOME/.local/bin:$PATH" tmux -V 2>/dev/null)"
     p node "$(node --version 2>/dev/null)"
@@ -83,6 +87,8 @@ public struct ServerInventory: Sendable, Hashable {
             gemini: CLIState(version: values["gemini.version"].map(Self.versionNumber), loggedIn: geminiAuth != nil, account: geminiAuth),
             opencode: CLIState(version: values["opencode.version"].map(Self.versionNumber), loggedIn: opencodeAuth != nil, account: opencodeAuth),
             antigravity: CLIState(version: values["agy.version"].map(Self.versionNumber), loggedIn: values["agy.version"] != nil, account: nil),
+            aider: CLIState(version: values["aider.version"].map(Self.versionNumber), loggedIn: AiderAuth.parse(values["aider.auth"] ?? "") != nil,
+                            account: AiderAuth.parse(values["aider.auth"] ?? "")),
             tmux: values["tmux"],
             screen: values["screen"],
             node: values["node"],
@@ -105,6 +111,7 @@ extension ServerCLI {
         case .gemini: "NO_BROWSER=true gemini"
         case .opencode: "opencode auth login"
         case .antigravity: "agy"
+        case .aider: AiderAuth.setupCommand
         }
     }
 }

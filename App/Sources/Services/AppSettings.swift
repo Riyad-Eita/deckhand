@@ -95,6 +95,7 @@ final class AppSettings {
     var opencodeModel: String { didSet { defaults.set(opencodeModel, forKey: "cli.opencode.model") } }
     var antigravityModel: String { didSet { defaults.set(antigravityModel, forKey: "cli.antigravity.model") } }
     var antigravityEffort: String { didSet { defaults.set(antigravityEffort, forKey: "cli.antigravity.effort") } }
+    var aiderModel: String { didSet { defaults.set(aiderModel, forKey: "cli.aider.model") } }
     /// Codex's model list as last read from a server, for the Settings picker.
     var codexModels: [CLIModel] {
         didSet { defaults.set(try? JSONEncoder().encode(codexModels), forKey: "cli.codex.models") }
@@ -143,6 +144,7 @@ final class AppSettings {
         opencodeModel = defaults.string(forKey: "cli.opencode.model") ?? ""
         antigravityModel = defaults.string(forKey: "cli.antigravity.model") ?? ""
         antigravityEffort = defaults.string(forKey: "cli.antigravity.effort") ?? ""
+        aiderModel = defaults.string(forKey: "cli.aider.model") ?? ""
         codexModels = (defaults.data(forKey: "cli.codex.models")).flatMap { try? JSONDecoder().decode([CLIModel].self, from: $0) } ?? []
         planChatCLI = defaults.string(forKey: "chat.plan.cli") ?? ""
         planChatServer = defaults.string(forKey: "chat.plan.server") ?? ""
@@ -171,6 +173,7 @@ final class AppSettings {
         case .gemini: CLIOptions(model: geminiModel)
         case .opencode: CLIOptions(model: opencodeModel)
         case .antigravity: CLIOptions(model: antigravityModel, effort: antigravityEffort)
+        case .aider: CLIOptions(model: aiderModel)
         }
     }
 
@@ -181,6 +184,7 @@ final class AppSettings {
         case .gemini: CLIOptions(model: thread.cliModel ?? geminiModel)
         case .opencode: CLIOptions(model: thread.cliModel ?? opencodeModel)
         case .antigravity: CLIOptions(model: thread.cliModel ?? antigravityModel, effort: thread.cliEffort ?? antigravityEffort)
+        case .aider: CLIOptions(model: thread.cliModel ?? aiderModel)
         }
     }
 

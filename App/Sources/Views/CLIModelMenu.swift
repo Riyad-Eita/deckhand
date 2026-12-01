@@ -19,7 +19,7 @@ struct CLIModelMenu: View {
         case .codex: codexModels
         case .claudeCode: CLIModels.claude
         case .gemini: CLIModels.gemini
-        case .opencode, .antigravity: []
+        case .opencode, .antigravity, .aider: []
         }
     }
 
@@ -71,7 +71,7 @@ struct CLIModelMenu: View {
     }
 
     private var efforts: [String] {
-        if cli == .gemini || cli == .opencode { return [] }
+        if cli == .gemini || cli == .opencode || cli == .aider { return [] }
         if cli == .antigravity { return CLIModels.claudeEfforts }
         let chosen = thread.cliModel ?? (cli == .codex ? settings.codexModel : settings.claudeModel)
         if let m = models.first(where: { $0.id == chosen }), !m.efforts.isEmpty { return m.efforts }
@@ -92,6 +92,8 @@ struct CLIModelMenu: View {
         case (.opencode, false): ""
         case (.antigravity, true): settings.antigravityModel
         case (.antigravity, false): settings.antigravityEffort
+        case (.aider, true): settings.aiderModel
+        case (.aider, false): ""
         }
         guard !value.isEmpty else { return String(localized: "Default (server setting)") }
         let name = model ? (models.first { $0.id == value }?.name ?? value) : CLIModelMenu.effortName(value)
@@ -126,7 +128,7 @@ struct CLIModelMenu: View {
         case .codex: settings.codexModels
         case .claudeCode: CLIModels.claude
         case .gemini: CLIModels.gemini
-        case .opencode, .antigravity: []
+        case .opencode, .antigravity, .aider: []
         }
         let name = o.model.map { id in models.first { $0.id == id }?.name ?? id }
         let parts = [name, o.effort.map(effortName)].compactMap { $0 }
