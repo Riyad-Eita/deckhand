@@ -50,7 +50,7 @@ struct StatusDot: View {
 
 /// Logos of the services Deckhand works with, used to show compatibility.
 enum Brand: String, CaseIterable {
-    case claude, anthropic, openai, codex, github, openrouter, mcp, ollama, gemini, mistral, opencode, antigravity
+    case claude, anthropic, openai, codex, github, openrouter, mcp, ollama, gemini, mistral, opencode, antigravity, aider
 
     var asset: String { "brand-\(rawValue)" }
     /// Brands shown with a plain symbol instead of artwork.
@@ -58,6 +58,7 @@ enum Brand: String, CaseIterable {
         switch self {
         case .opencode: "chevron.left.forwardslash.chevron.right"
         case .antigravity: "arrow.up.circle"
+        case .aider: "text.bubble"
         default: nil
         }
     }
@@ -126,6 +127,7 @@ extension Engine {
         case .gemini: .gemini
         case .opencode: .opencode
         case .antigravity: .antigravity
+        case .aider: .aider
         }
     }
 
@@ -137,13 +139,14 @@ extension Engine {
         case .gemini: "Gemini CLI"
         case .opencode: "OpenCode"
         case .antigravity: "Antigravity"
+        case .aider: "Aider"
         }
     }
 }
 
 extension ServerCLI {
     /// The order the agents are offered in.
-    static let displayOrder: [ServerCLI] = [.claudeCode, .codex, .antigravity, .gemini, .opencode]
+    static let displayOrder: [ServerCLI] = [.claudeCode, .codex, .antigravity, .gemini, .opencode, .aider]
 
     /// Whether the CLI reports how much of a plan is left (Gemini CLI and OpenCode run on keys, without one).
     var reportsPlanUsage: Bool { self == .claudeCode || self == .codex }
@@ -155,6 +158,7 @@ extension ServerCLI {
         case .gemini: .gemini
         case .opencode: .opencode
         case .antigravity: .antigravity
+        case .aider: .aider
         }
     }
 }

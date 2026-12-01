@@ -7,6 +7,7 @@ public enum ServerCLI: String, Sendable, Codable, CaseIterable, Identifiable {
     case gemini
     case opencode
     case antigravity
+    case aider
 
     public var id: String { rawValue }
 
@@ -17,6 +18,7 @@ public enum ServerCLI: String, Sendable, Codable, CaseIterable, Identifiable {
         case .gemini: "Gemini CLI"
         case .opencode: "OpenCode"
         case .antigravity: "Antigravity CLI"
+        case .aider: "Aider"
         }
     }
 
@@ -27,6 +29,7 @@ public enum ServerCLI: String, Sendable, Codable, CaseIterable, Identifiable {
         case .gemini: "gemini"
         case .opencode: "opencode"
         case .antigravity: "agy"
+        case .aider: "aider"
         }
     }
 
@@ -43,6 +46,8 @@ public enum ServerCLI: String, Sendable, Codable, CaseIterable, Identifiable {
             "mkdir -p ~/.local/bin && npm install -g --prefix ~/.local @opencode/cli@latest"
         case .antigravity:
             "curl -fsSL https://antigravity.google/cli/install.sh | bash -s -- --skip-aliases"
+        case .aider:
+            "curl -LsSf https://aider.chat/install.sh | sh"
         }
     }
 
@@ -54,6 +59,7 @@ public enum ServerCLI: String, Sendable, Codable, CaseIterable, Identifiable {
         case .gemini: GeminiAuth.statusCommand
         case .opencode: OpenCodeAuth.statusCommand
         case .antigravity: "command -v agy >/dev/null 2>&1 && echo installed"
+        case .aider: AiderAuth.statusCommand
         }
     }
 }
@@ -139,6 +145,16 @@ public enum ServerCLIRun {
             let text = options.instructions.map { "<instructions>\n\($0)\n</instructions>\n\n\(prompt)" } ?? prompt
             var cmd = "cd \(dir) && PATH=\"$HOME/.local/bin:$PATH\" agy -p \(ShellQuote.quote(text)) --output-format stream-json\(mode)" + CLIModels.flags(cli, options)
             if let sessionID { cmd += " --conversation \(ShellQuote.quote(sessionID))" }
+            return cmd + " < /dev/null"
+        case .aider:
+            // Read only: --dry-run (edits are shown, not written). Aider never runs shell commands headless (they need
+            // an explicit yes); suggesting them and fetching URLs from the message are switched off too.
+            let mode = access == .readOnly ? " --dry-run" : ""
+            let text = options.instructions.map { "<instructions>\n\($0)\n</instructions>\n\n\(prompt)" } ?? prompt
+            var cmd = "cd \(dir) && PATH=\"$HOME/.local/bin:$PATH\" aider --message \(ShellQuote.quote(text)) --yes-always --no-pretty --no-stream"
+                + " --no-fancy-input --no-check-update --no-show-model-warnings --no-suggest-shell-commands --no-detect-urls\(mode)"
+                + CLIModels.flags(cli, options)
+            if sessionID != nil { cmd += " --restore-chat-history" }
             return cmd + " < /dev/null"
         }
     }
@@ -250,6 +266,7 @@ extension ServerCLI {
         case .gemini: GeminiEventDecoder()
         case .opencode: OpenCodeEventDecoder()
         case .antigravity: AntigravityEventDecoder()
+        case .aider: AiderEventDecoder()
         }
     }
 }

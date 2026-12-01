@@ -116,6 +116,7 @@ struct CLILoginView: View {
         case .gemini: "Google"
         case .opencode: String(localized: "your provider")
         case .antigravity: "Google"
+        case .aider: String(localized: "your provider")
         }
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {

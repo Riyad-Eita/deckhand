@@ -31,7 +31,7 @@ struct ServerToolsView: View {
                     } header: {
                         Text("Coding agents")
                     } footer: {
-                        Text("They run on the server with your own Claude or ChatGPT subscription, Antigravity CLI with your Google account, Gemini CLI with a Gemini API key, or OpenCode with your provider keys. Updates install into your home folder, no root needed.")
+                        Text("They run on the server with your own Claude or ChatGPT subscription, Antigravity CLI with your Google account, Gemini CLI with a Gemini API key, or OpenCode and Aider with your provider keys. Updates install into your home folder, no root needed.")
                     }
                     PlanUsageSection(server: server)
                     GitHubSection(server: server, showSignIn: { githubSignIn = true }, signInClosed: githubClosed)
@@ -105,7 +105,7 @@ struct ServerToolsView: View {
     }
 
     private func logIn(_ cli: ServerCLI) {
-        guard cli == .gemini || cli == .opencode || cli == .antigravity else { signingIn = cli; return }
+        guard cli == .gemini || cli == .opencode || cli == .antigravity || cli == .aider else { signingIn = cli; return }
         // Gemini CLI and OpenCode ask how to sign in (which account or provider) in their own screens: run them in the terminal.
         dismiss()
         runInTerminal(cli.loginCommand)

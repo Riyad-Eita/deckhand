@@ -18,6 +18,7 @@ public enum HandOff {
         case .gemini: "gemini --resume \(word(sessionID))"
         case .opencode: "opencode --session \(word(sessionID))"
         case .antigravity: "agy --conversation \(word(sessionID))"
+        case .aider: "aider --restore-chat-history"
         }
         return "cd \(folder(directory)) && \(resume)"
     }

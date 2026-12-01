@@ -2958,6 +2958,36 @@
         }
       }
     },
+    "Aider on the server": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aider auf dem Server"
+          }
+        }
+      }
+    },
+    "Aider on the server has no working model key. Add one in the server's CLI settings.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aider auf dem Server hat keinen funktionierenden Modell-Schlüssel. Trag einen in den CLI-Einstellungen des Servers ein."
+          }
+        }
+      }
+    },
+    "Aider stopped without an answer. Is it installed with a model key on the server?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aider hat ohne Antwort aufgehört. Ist es auf dem Server mit einem Modell-Schlüssel installiert?"
+          }
+        }
+      }
+    },
     "Alerts": {
       "localizations": {
         "de": {
@@ -21902,6 +21932,16 @@
         }
       }
     },
+    "Runs on this server with the model key in its settings": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läuft auf diesem Server mit dem Modell-Schlüssel aus seinen Einstellungen"
+          }
+        }
+      }
+    },
     "Runs on this server with the providers you signed in to OpenCode": {
       "localizations": {
         "de": {
@@ -27880,6 +27920,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sie laufen auf dem Server mit deinem eigenen ChatGPT- oder Claude-Abo. Updates landen in deinem Home-Ordner, ohne Root."
+          }
+        }
+      }
+    },
+    "They run on the server with your own Claude or ChatGPT subscription, Antigravity CLI with your Google account, Gemini CLI with a Gemini API key, or OpenCode and Aider with your provider keys. Updates install into your home folder, no root needed.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sie laufen auf dem Server mit deinem eigenen Claude- oder ChatGPT-Abo, Antigravity CLI mit deinem Google-Konto, Gemini CLI mit einem Gemini-API-Schlüssel, OpenCode und Aider mit deinen Anbieter-Schlüsseln. Updates landen in deinem Home-Ordner, ohne Root."
           }
         }
       }

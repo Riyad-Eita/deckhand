@@ -81,6 +81,8 @@ public enum CLIModels {
             if let e = options.effort { out += " --effort \(ShellQuote.quote(e))" }
             if let b = options.maxBudgetUSD { out += " --max-budget-usd \(String(format: "%.2f", locale: Locale(identifier: "en_US_POSIX"), b))" }
             if let i = options.instructions { out += " --append-system-prompt \(ShellQuote.quote(i))" }
+        case .aider:
+            if let m = options.model { out += " --model \(ShellQuote.quote(m))" }
         case .antigravity:
             if let m = options.model { out += " --model \(ShellQuote.quote(m))" }
             if let e = options.effort { out += " --effort \(ShellQuote.quote(e))" }
