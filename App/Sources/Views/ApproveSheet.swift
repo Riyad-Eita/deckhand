@@ -13,6 +13,10 @@ struct ApproveSheet: View {
     @State private var sent: Bool?
     @State private var error: String?
 
+    /// The command shown is the one the fingerprint stands for (a link from elsewhere could pair a harmless text with the
+    /// fingerprint of a dangerous request). Unchecked requests can only be denied here.
+    private var verified: Bool { HouseRules.approvalMatches(fingerprint: link.fingerprint, command: link.command) }
+
     private var replyTopic: String? {
         if let server, let ask = HouseRulesStore.rules(for: server)?.ask { return ask.replyTopic }
         let topic = AppSettings.shared.ntfyTopicURL
@@ -33,6 +37,14 @@ struct ApproveSheet: View {
                 } footer: {
                     Text("This can't easily be undone. If you don't answer, the server says no by itself.")
                 }
+                if !verified {
+                    Label(link.command.count >= 300
+                          ? String(localized: "This command is too long to check here. Review it in the agent's chat, or deny it.")
+                          : String(localized: "This link doesn't match the request on your server. Don't allow it; deny it or review it in the agent's chat."),
+                          systemImage: "exclamationmark.shield.fill")
+                        .foregroundStyle(.orange)
+                        .accessibilityIdentifier("approve.unverified")
+                }
                 if let error { ProblemView(message: error, compact: true) }
                 if let sent {
                     Label(sent ? String(localized: "Allowed. The agent continues.") : String(localized: "Denied. The agent was told no."),
@@ -43,7 +55,7 @@ struct ApproveSheet: View {
                         Button(role: .destructive) { Task { await answer(true) } } label: {
                             HStack { Text("Allow with \(Device.biometry)"); Spacer(); if sending { ProgressView() } }
                         }
-                        .disabled(sending || replyTopic == nil)
+                        .disabled(sending || replyTopic == nil || !verified)
                         .accessibilityIdentifier("approve.allow")
                         Button("Deny") { Task { await answer(false) } }.disabled(sending || replyTopic == nil)
                             .accessibilityIdentifier("approve.deny")
@@ -57,6 +69,7 @@ struct ApproveSheet: View {
     }
 
     private func answer(_ allow: Bool) async {
+        if allow && !verified { return }
         if allow {
             var skip = false
             #if DEBUG

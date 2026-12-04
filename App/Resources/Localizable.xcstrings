@@ -28124,6 +28124,16 @@
         }
       }
     },
+    "This command is too long to check here. Review it in the agent's chat, or deny it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Befehl ist zu lang, um ihn hier zu prüfen. Sieh ihn dir im Chat des Agenten an oder lehne ihn ab."
+          }
+        }
+      }
+    },
     "This device": {
       "localizations": {
         "de": {
@@ -28220,6 +28230,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dieser Job übergibt Eingaben mit % – ohne ihn zu ändern, lässt er sich nicht überwachen."
+          }
+        }
+      }
+    },
+    "This link doesn't match the request on your server. Don't allow it; deny it or review it in the agent's chat.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Link passt nicht zur Anfrage auf deinem Server. Erlaube ihn nicht – lehne ihn ab oder sieh dir die Anfrage im Chat des Agenten an."
           }
         }
       }
