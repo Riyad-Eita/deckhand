@@ -127,7 +127,8 @@ struct CloudProviderView: View {
                     .accessibilityIdentifier("cloud.token")
             }
             Button("Connect") { connect() }
-                .disabled(provider == .lightsail ? (accessKey.count < 16 || secret.count < 20 || region.isEmpty) : token.count < 20)
+                .disabled(provider == .lightsail ? (accessKey.count < 16 || secret.count < 20
+                                                        || !CloudClient.isValidAWSRegion(region.trimmingCharacters(in: .whitespaces).lowercased())) : token.count < 20)
             Link("Create a token at \(provider.displayName)", destination: provider.tokenPage)
         } header: { Text(provider.displayName) } footer: {
             switch provider {
@@ -141,7 +142,7 @@ struct CloudProviderView: View {
     private func connect() {
         if provider == .lightsail {
             let c = AWSSigV4.Credentials(accessKeyID: accessKey.trimmingCharacters(in: .whitespaces),
-                                         secretAccessKey: secret.trimmingCharacters(in: .whitespaces), region: region.trimmingCharacters(in: .whitespaces))
+                                         secretAccessKey: secret.trimmingCharacters(in: .whitespaces), region: region.trimmingCharacters(in: .whitespaces).lowercased())
             guard let data = try? JSONEncoder().encode(c) else { return }
             Keychain.set(String(decoding: data, as: UTF8.self), for: provider.keychainAccount)
         } else {
