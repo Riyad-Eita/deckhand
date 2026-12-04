@@ -53,6 +53,9 @@ final class AppRouter {
     /// A server to open (`deckhand://server/<id>`, the status widget).
     var pendingServer: UUID?
 
+    /// The agent picker of the last used server (`deckhand://agents`, the In-App Event and Shortcuts).
+    var pendingAgents = false
+
     /// Servers from a `deckhand://add?…` link (or a scanned QR code), shown on the import screen — never added unseen.
     var pendingImport: ImportLink?
 
@@ -88,6 +91,8 @@ final class AppRouter {
                                                who: q.first { $0.name == "who" }?.value ?? "",
                                                command: q.first { $0.name == "cmd" }?.value ?? "")
             }
+        case "agents":
+            pendingAgents = true
         case "server":
             if let id = UUID(uuidString: url.lastPathComponent) { pendingServer = id }
         case "investigation":

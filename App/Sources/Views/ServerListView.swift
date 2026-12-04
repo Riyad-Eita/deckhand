@@ -364,6 +364,7 @@ private struct MenuCommands: ViewModifier {
 }
 
 /// The status widget: a tap opens its server; at launch its copy forgets deleted servers and follows renames.
+/// `deckhand://agents` opens the last used server, whose first tab is the agent picker.
 private struct StatusWidgetLinks: ViewModifier {
     let servers: [Server]
     @Binding var autoOpen: Server?
@@ -375,7 +376,17 @@ private struct StatusWidgetLinks: ViewModifier {
                 AppRouter.shared.pendingServer = nil
                 if let server = servers.first(where: { $0.id == id }), autoOpen?.id != id { autoOpen = server }
             }
+            .onChange(of: AppRouter.shared.pendingAgents, initial: true) { _, wanted in
+                guard wanted else { return }
+                AppRouter.shared.pendingAgents = false
+                if let server = Self.lastUsed(servers), autoOpen?.id != server.id { autoOpen = server }
+            }
             .task { WidgetSnapshots.sync(servers) }
+    }
+
+    /// The server connected to most recently; the first one added if none has connected yet.
+    static func lastUsed(_ servers: [Server]) -> Server? {
+        servers.filter { $0.lastConnectedAt != nil }.max { $0.lastConnectedAt! < $1.lastConnectedAt! } ?? servers.first
     }
 }
 
