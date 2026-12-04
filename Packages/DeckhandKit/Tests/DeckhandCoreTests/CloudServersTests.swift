@@ -48,6 +48,12 @@ private let new = CloudNewServer(name: "web-1", region: "fsn1", plan: "cx22", lo
             "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20150830/us-east-1/service/aws4_request, SignedHeaders=host;x-amz-date, Signature=5fa00fa31553b73ebf1942676e86291e8372ff2a2260956d9b8aae1d763fbf31")
     }
 
+    /// The region is typed by hand: only real region names go into the Lightsail host name (no crash on "eu central 1").
+    @Test func awsRegionNames() {
+        for ok in ["eu-central-1", "us-east-1", "ap-southeast-2", "us-gov-west-1", "il-central-1"] { #expect(CloudClient.isValidAWSRegion(ok), "\(ok)") }
+        for bad in ["", "eu central 1", "eu-central-1/", "EU-CENTRAL-1", "evil.com/x", "eu-central"] { #expect(!CloudClient.isValidAWSRegion(bad), "\(bad)") }
+    }
+
     @Test func md5Fingerprint() {
         #expect(SSHFingerprint.md5(pub) == "00:77:fc:b1:9a:09:e4:09:f8:57:cf:d2:e1:b4:e2:e6")   // ssh-keygen -l -E md5
         #expect(SSHFingerprint.md5("garbage") == "")

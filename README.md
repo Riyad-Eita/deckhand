@@ -46,9 +46,12 @@ Git client, database GUI, AI subscriptions).
   - *Your own key*: Claude, OpenAI, OpenRouter or any OpenAI-compatible endpoint. The agent loop runs on the phone, its
     tools (shell, read, write, edit, search) run on your server over SSH. It asks before changing things, and always
     before destructive commands (`rm -rf`, `DROP DATABASE`, force pushes, reboots …).
-  - *Your subscription*: run **Codex** or **Claude Code** on your server and follow every step natively in the app.
-    Install, update and sign in to them from the app — no root needed.
-  - Pick the project folder per task.
+  - *Your subscription*: run **Codex**, **Claude Code**, **Gemini CLI**, **Antigravity**, **OpenCode** or **Aider** on
+    your server and follow every step natively in the app. Install, update and sign in to them from the app — no root
+    needed. Runs keep going when the phone disconnects and wait out usage limits.
+  - Pick the project folder per task, start from templates and skills, queue tasks while offline, and answer in views
+    (metric tiles, service rows, logs, diffs) instead of a wall of text.
+  - Rehearse risky changes on a disposable twin of the server first.
 - **Connections (MCP)** — pick from a catalog (GitHub, Hugging Face, Stripe, Playwright, docs servers …) or add any
   MCP server. The own-key agent uses them directly; one tap syncs them into Codex and Claude Code on your server.
 - **Run the server** — dashboard, files, processes, services, logs, Docker, Git, package updates, disk usage, and
@@ -62,17 +65,30 @@ Git client, database GUI, AI subscriptions).
   database browser for Postgres, MySQL, SQLite and Redis — all over SSH, no database port open.
 - **Ship** — deploy from Git with a health check that rolls back by itself, auto-deploy on push without a webhook,
   one-tap rollbacks, and domains with HTTPS through Caddy.
-- **Security** — one-tap hardening, SSH port moves that can't lock you out, firewall and fail2ban, login alerts, a
+- **Cloud and network** — create, resize, snapshot and delete servers at Hetzner, DigitalOcean and Lightsail; SSH only
+  through Tailscale, closed to the internet; Cloudflare DNS; deploys on Vercel, Netlify and Cloudflare Pages; an S3/R2/B2
+  browser; cloud costs and budgets.
+- **GitHub** — review, approve and merge pull requests, start and follow Actions runs, a notification inbox, and preview
+  sites for pull requests on your own server.
+- **Home lab** — Proxmox, Home Assistant and Synology over the same SSH login, and Wake on LAN through a server on the
+  same network.
+- **Runbooks** — saved procedures with checks and pauses, run step by step on one or many servers; a public status page
+  from the uptime checks.
+- **Teams** — four-eyes approvals for risky commands and an audit log of every agent action, per person.
+- **Security** — SSH keys in the Secure Enclave, one-tap hardening, SSH port moves that can't lock you out, firewall and fail2ban, login alerts, a
   security score, house rules every agent must obey, approvals from the lock screen, a panic button and tripwires.
   Every change is backed up and can be undone.
-- **Voice** — optional on-device speech-to-text with OpenAI's Whisper (large-v3). Nothing leaves the phone.
+- **Everywhere** — iPhone, iPad and Mac (the terminal beside the chat); running tasks and approvals on the Apple Watch;
+  your servers in the Files app; share from any app into a task; widgets, Shortcuts and Live Activities.
+- **Voice** — optional on-device speech-to-text with OpenAI's Whisper (large-v3), live dictation, and hands-free replies.
+  Nothing leaves the phone.
 - **Private by design** — no account, no tracking, no Deckhand backend. Secrets live in the iOS Keychain.
 
 ## What's next
 
-Agents that plan first, read screenshots and ask your database in plain language; creating cloud servers; SSH only
-through Tailscale; the Mac as a build server; App Store Connect — every item is a user story with acceptance criteria
-and a linked verification method on the [board](https://github.com/users/Riyad-Eita/projects/3), grouped into
+Setting up a Mac in one step and using it as a build server for iOS apps, SSH two-factor authentication (waiting on
+keyboard-interactive support in SwiftNIO SSH), and more store polish. Every item is a user story with acceptance
+criteria and a linked verification method on the [board](https://github.com/users/Riyad-Eita/projects/3), grouped into
 [milestones](https://github.com/Riyad-Eita/deckhand/milestones).
 
 ## Build it yourself

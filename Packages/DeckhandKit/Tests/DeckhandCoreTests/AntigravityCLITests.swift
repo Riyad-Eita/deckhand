@@ -55,4 +55,17 @@ struct AntigravityCLITests {
         #expect(!ServerInventory.parse("").state(for: .antigravity).isInstalled)
         #expect(HandOff.remoteCommand(cli: .antigravity, directory: "~", sessionID: "055a") == "cd ~ && agy --conversation 055a")
     }
+
+    /// After a usage-limit pause the CLI counts its steps from 0 again; the new tool step still gets its card.
+    @Test func toolStepsAfterAResume() throws {
+        var d = AntigravityEventDecoder()
+        func tool(_ state: String, _ cmd: String) -> String {
+            #"{"event":"step_update","step_update":{"step_index":2,"state":"\#(state)","step_type":"tool","tool_info":{"name":"run_command","parameters":{"CommandLine":"\#(cmd)"},"output":"ok"}}}"#
+        }
+        var events: [AgentEvent] = []
+        for l in [tool("ACTIVE", "uptime"), tool("DONE", "uptime"), #"{"type":"deckhand.waiting","until":1}"#, #"{"type":"deckhand.resumed"}"#,
+                  tool("ACTIVE", "df -h"), tool("DONE", "df -h")] { events += try d.consume(line: l) }
+        let finished = events.compactMap { if case .toolFinished(let c, _) = $0 { c.input["command"]?.stringValue } else { nil } }
+        #expect(finished == ["uptime", "df -h"])
+    }
 }
