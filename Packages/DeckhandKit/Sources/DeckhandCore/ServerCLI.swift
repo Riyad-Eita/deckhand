@@ -86,6 +86,9 @@ public enum ServerCLIRun {
         _ cli: ServerCLI, prompt: String, workingDirectory: String, sessionID: String?, access: CLIAccess, options: CLIOptions = .init()
     ) -> String {
         let dir = ServerTools.shellPath(workingDirectory)
+        // Most CLIs take the prompt as a positional argument: one that starts with "-" (a pasted bullet list) would be
+        // read as an option. A leading space keeps every option parser off it and means nothing to the model.
+        let prompt = prompt.hasPrefix("-") ? " " + prompt : prompt
         let p = ShellQuote.quote(prompt)
         switch cli {
         case .codex:
