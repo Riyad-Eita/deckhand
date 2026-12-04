@@ -86,4 +86,42 @@ final class AccessibilityAuditUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Ask anything"].waitForExistence(timeout: 10))
         try audit(app, "chat")
     }
+
+    // Screens added since 1.6, with offline demo data (no server needed).
+    private static let offline = ["DECKHAND_SEED_SKIPAUTH": "1", "DECKHAND_SEED_TRUST": "1", "DECKHAND_SEED_NOCARD": "1",
+                                  "DECKHAND_SEED_HOST": "server.invalid", "DECKHAND_SEED_USER": "me", "DECKHAND_SEED_PASSWORD": "stand-in",
+                                  "DECKHAND_SEED_NAME": "shop"]
+
+    private func seededScreen(_ screen: String, _ flag: String, waitFor id: String, user: String = "me") throws {
+        var env = Self.offline.merging(["DECKHAND_SEED_RUN": "server|", "DECKHAND_SEED_SCREEN": screen, flag: "1"]) { $1 }
+        env["DECKHAND_SEED_USER"] = user
+        let app = launch(env)
+        XCTAssertTrue(app.descendants(matching: .any)[id].firstMatch.waitForExistence(timeout: 30), "\(screen) didn't open")
+        sleep(2)   // let the push animation finish: frames mid-transition read as clipped text
+        try audit(app, screen)
+    }
+
+    // Known contrast findings (#457) and the audit's unconfirmed "text clipped" reports on these screens.
+    private func known() { XCTExpectFailure("#457: contrast of small status text and badges", strict: false) }
+
+    func testFourEyes() throws { known(); try seededScreen("fourEyes", "DECKHAND_SEED_FOUREYES", waitFor: "fourEyes.approve") }
+    func testAuditLog() throws { known(); try seededScreen("audit", "DECKHAND_SEED_AUDIT", waitFor: "systemctl reload nginx") }
+    func testTwin() throws { try seededScreen("twin", "DECKHAND_SEED_TWIN", waitFor: "twin.rehearse") }
+    func testPRPreviews() throws { known(); try seededScreen("previews", "DECKHAND_SEED_PREVIEWS", waitFor: "preview.42") }
+    func testHomeLab() throws { known(); try seededScreen("homelab", "DECKHAND_SEED_HOMELAB", waitFor: "homelab.proxmox", user: "root") }
+
+    func testAgentPicker() throws {
+        let app = launch(Self.offline.merging(["DECKHAND_SEED_SIGNEDIN": "claudeCode,codex,gemini,opencode,antigravity,aider",
+                                               "DECKHAND_SEED_OPEN_URL": "deckhand://agents"]) { $1 })
+        XCTAssertTrue(app.buttons["engine.aider"].waitForExistence(timeout: 30))
+        try audit(app, "agent picker")
+    }
+
+    func testViewsInChat() throws {
+        known()
+        let app = launch(Self.offline.merging(["DECKHAND_SEED_A2UI": "deckhand"]) { $1 })
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'nginx'")).firstMatch.waitForExistence(timeout: 30))
+        sleep(2)
+        try audit(app, "views in chat")
+    }
 }
