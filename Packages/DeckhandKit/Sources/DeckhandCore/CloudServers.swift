@@ -168,9 +168,17 @@ public struct CloudClient: Sendable {
         return r
     }
 
+    /// An AWS region name like `eu-central-1` (typed by hand, so it's checked before it goes into a host name).
+    public static func isValidAWSRegion(_ region: String) -> Bool {
+        region.wholeMatch(of: /[a-z]{2}(-[a-z]+)+-[0-9]{1,2}/) != nil
+    }
+
     func lightsailRequest(_ action: String, _ body: [String: JSONValue] = [:], date: Date = Date()) -> URLRequest {
-        guard case .aws(let creds) = credential else { return URLRequest(url: URL(string: "https://invalid")!) }
-        var r = URLRequest(url: URL(string: "https://lightsail.\(creds.region).amazonaws.com/")!, timeoutInterval: 30)
+        guard case .aws(let creds) = credential, Self.isValidAWSRegion(creds.region),
+              let url = URL(string: "https://lightsail.\(creds.region).amazonaws.com/") else {
+            return URLRequest(url: URL(string: "https://invalid")!)
+        }
+        var r = URLRequest(url: url, timeoutInterval: 30)
         r.httpMethod = "POST"
         r.setValue("application/x-amz-json-1.1", forHTTPHeaderField: "Content-Type")
         r.setValue("Lightsail_20161128.\(action)", forHTTPHeaderField: "X-Amz-Target")
