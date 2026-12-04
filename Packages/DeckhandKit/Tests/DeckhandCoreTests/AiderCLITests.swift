@@ -44,6 +44,22 @@ struct AiderCLITests {
         #expect(throws: CLIError.self) { _ = try silent.finish() }
     }
 
+    /// #450: an answer about API keys is an answer, and answer lines that look like the banner stay.
+    @Test func answersAreNotMistakenForErrorsOrBanner() throws {
+        var d = AiderEventDecoder()
+        var events: [AgentEvent] = []
+        for l in ["Aider v0.86.1", "Added app/.env to the chat.", "The API key is missing in app/.env.", "Added a fallback key:",
+                  "Model: use the default.", "Applied edit to app/.env"] { events += try d.consume(line: l) }
+        events += try d.finish()
+        let texts = events.compactMap { if case .message(let m) = $0, m.role == .assistant, !m.text.isEmpty { m.text } else { nil } }
+        #expect(texts == ["The API key is missing in app/.env.\nAdded a fallback key:\nModel: use the default."])
+        #expect(events.last == .finished(.endTurn))
+        var missing = AiderEventDecoder()
+        _ = try missing.consume(line: "Model anthropic/claude-sonnet-5-5: Missing these environment variables:")
+        _ = try missing.consume(line: "- ANTHROPIC_API_KEY")
+        #expect(throws: CLIError.self) { _ = try missing.finish() }
+    }
+
     @Test func commandsAndAuth() async throws {
         let ro = ServerCLIRun.command(.aider, prompt: "check it", workingDirectory: "~/app", sessionID: nil, access: .readOnly, options: CLIOptions(model: "sonnet"))
         #expect(ro.contains("aider --message 'check it' --yes-always") && ro.contains("--no-suggest-shell-commands --no-detect-urls --dry-run --model 'sonnet'"))

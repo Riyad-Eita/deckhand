@@ -40,10 +40,13 @@ struct AiderEventDecoder: CLIEventDecoder {
     private var edits = 0
     private(set) var failure: CLIError?
 
-    /// Startup lines that aren't part of the answer.
+    /// Startup lines that aren't part of the answer; only skipped before the answer starts, so an answer line like
+    /// "Added a test" survives.
     static let banner = ["Aider v", "Main model:", "Weak model:", "Model:", "Editor model:", "Git repo:", "Repo-map:", "Added ",
-                         "Use /help", "Restored previous conversation history.", "You can use /undo", "https://aider.chat/",
-                         "Warning: Input is not a terminal", "Can't initialize prompt toolkit"]
+                         "Use /help"]
+    /// Aider's own notes, skipped wherever they come.
+    static let notes = ["Restored previous conversation history.", "You can use /undo", "https://aider.chat/",
+                        "Warning: Input is not a terminal", "Can't initialize prompt toolkit"]
 
     mutating func consume(line raw: String) throws -> [AgentEvent] {
         if raw.hasPrefix("{"), let json = try? JSONValue.parse(raw) {
@@ -56,7 +59,8 @@ struct AiderEventDecoder: CLIEventDecoder {
         var events: [AgentEvent] = []
         if !started { started = true; events.append(.sessionStarted("chat-history")) }   // aider continues from the folder's chat history
         let line = raw.trimmingCharacters(in: .whitespaces)
-        if Self.banner.contains(where: line.hasPrefix) { return events }
+        if Self.notes.contains(where: line.hasPrefix) || line.wholeMatch(of: /Added .+ to the chat\./) != nil
+            || !said && Self.banner.contains(where: line.hasPrefix) { return events }
         if let path = line.firstMatch(of: /^Applied edit to (.+)$/)?.output.1 {
             edits += 1
             return events + flush() + card("file_change", ["paths": .array([.string(String(path))])], "update \(path)")
@@ -73,8 +77,8 @@ struct AiderEventDecoder: CLIEventDecoder {
             usage.outputTokens += Self.count(String(m.output.2))
             return events
         }
-        let lower = line.lowercased()
-        if lower.contains("authenticationerror") || lower.contains("api key") && (lower.contains("invalid") || lower.contains("missing") || lower.contains("not set")) {
+        // Only Aider's own errors (litellm's exception, its missing-key check), not an answer that talks about API keys.
+        if line.contains("AuthenticationError") || line.contains("Missing these environment variables") {
             failure = CLIError("Aider on the server has no working model key. Add one in the server's CLI settings.")
             return events
         }
