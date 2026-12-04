@@ -1,4 +1,5 @@
 import Foundation
+import CryptoKit
 
 /// Rules every agent must follow on one server ("never touch the database folder", "no restarts during business
 /// hours"). Stored on the server in `~/.deckhand/rules/rules.json` and enforced there by one checker (`hook.py`):
@@ -175,6 +176,15 @@ public struct HouseRules: Codable, Sendable, Equatable {
             title = String(text[t].dropFirst("Blocked by house rule: ".count).dropLast(". The server owner".count))
         }
         return Block(ruleID: String(parts[1]), title: title, fingerprint: String(parts[2]))
+    }
+
+    /// True when `command` is really the risky command the fingerprint stands for. The `deckhand://approve` link carries
+    /// both, but only the fingerprint is approved: a link from anywhere else could show a harmless command next to the
+    /// fingerprint of a dangerous one. The hook makes it from `sha256("risky\n" + command)`; the link holds at most 300
+    /// characters of the command, so a longer one can't be checked here.
+    public static func approvalMatches(fingerprint: String, command: String) -> Bool {
+        let digest = SHA256.hash(data: Data(("risky\n" + command).utf8)).map { String(format: "%02x", $0) }.joined()
+        return digest.prefix(12) == fingerprint
     }
 
     /// The answer the app publishes after Face ID (`allow:<fingerprint>:<device>`).

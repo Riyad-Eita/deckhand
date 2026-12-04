@@ -270,4 +270,11 @@ import Testing
         let (h, _) = try await install(HouseRules(protectedPaths: ["/srv/db"]))
         #expect(try await blocked(h, bash("rm -rf /tmp/old")) == nil) // risky commands only ask when approvals are on
     }
+
+    /// The approval link's command must be the one its fingerprint stands for (same hash as the hook's Python).
+    @Test func approvalLinkMatchesItsFingerprint() {
+        #expect(HouseRules.approvalMatches(fingerprint: "e3e7c6ccddae", command: "rm -rf /srv/shop"))
+        #expect(!HouseRules.approvalMatches(fingerprint: "e3e7c6ccddae", command: "ls /srv/shop"))
+        #expect(!HouseRules.approvalMatches(fingerprint: "000000000000", command: "rm -rf /srv/shop"))
+    }
 }
