@@ -17,7 +17,9 @@ struct AntigravityEventDecoder: CLIEventDecoder {
         guard let json = try? JSONValue.parse(line) else { return [] }
         switch WrapperLine.parse(json) {
         case .waiting(let until): failure = nil; return flush() + [.waitingForLimit(until: until)]
-        case .resumed: failure = nil; finished = false; return []
+        // The CLI starts again after a usage limit and counts its steps from 0 again: forget the old ones, or new
+        // tool steps would be taken for finished ones and never show.
+        case .resumed: failure = nil; finished = false; calls = [:]; finishedSteps = []; return []
         case nil: break
         }
         switch json["event"]?.stringValue {
