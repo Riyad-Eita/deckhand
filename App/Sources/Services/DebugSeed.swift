@@ -431,11 +431,12 @@ enum DebugSeed {
             try? context.save()
             AppRouter.shared.pendingThread = thread.id
         }
-        // DECKHAND_SEED_A2UI_REPLY=<reply>: a finished Codex task whose reply holds ```a2ui view blocks.
+        // DECKHAND_SEED_A2UI_REPLY=<reply>: a finished Codex task whose reply holds ```a2ui view blocks
+        // (DECKHAND_SEED_A2UI_ENGINE=<engine raw value> picks another engine, e.g. claudeCode).
         if let reply = env["DECKHAND_SEED_A2UI_REPLY"] {
             let thread = ChatThread(server: server, workingDirectory: "~")
             thread.id = UUID(uuidString: "00000000-0000-0000-0000-00000000a2a2")!
-            thread.engineRaw = Engine.codex.rawValue
+            thread.engineRaw = (env["DECKHAND_SEED_A2UI_ENGINE"].flatMap(Engine.init(rawValue:)) ?? .codex).rawValue
             thread.title = env["DECKHAND_SEED_A2UI_PROMPT"] ?? "Clean up /tmp"
             thread.messages = [.user(thread.title), Message(role: .assistant, blocks: [.text(reply)])]
             context.insert(thread)
