@@ -55,7 +55,7 @@ final class ChatModel {
             // Allow / Deny on the Apple Watch, for every kind of approval this chat waits for.
             guard let p = pendingApproval else { WatchBridge.shared.approvalDone(thread.id); return }
             guard p.id != oldValue?.id else { return }
-            WatchBridge.shared.waitForApproval(thread.id, risky: p.danger != nil || p.rule != nil) { [weak self] allow in
+            WatchBridge.shared.waitForApproval(thread.id, approval: p.id.uuidString, risky: p.danger != nil || p.rule != nil) { [weak self] allow in
                 guard let current = self?.pendingApproval, current.id == p.id else { return }
                 current.respond(allow ? .allow : .deny(reason: "Denied on the Apple Watch."))
             }

@@ -45,12 +45,13 @@ final class WatchStore: NSObject {
         problem = nil
         sending.insert(task.id)
         if seeded { finishSeeded(action, task.id); return }
-        Self.send(action, task.id)
+        Self.send(action, task)
     }
 
     /// WatchConnectivity calls back on its own queue: the closures must not belong to the main actor.
-    private nonisolated static func send(_ action: WatchTasks.Action, _ id: UUID) {
-        WCSession.default.sendMessage(WatchTasks.message(action, for: id), replyHandler: { reply in
+    private nonisolated static func send(_ action: WatchTasks.Action, _ task: WatchTask) {
+        let id = task.id
+        WCSession.default.sendMessage(WatchTasks.message(action, for: task), replyHandler: { reply in
             let ok = reply["ok"] as? Bool ?? false
             Task { @MainActor in WatchStore.shared.answered(id, ok: ok) }
         }, errorHandler: { _ in
@@ -80,9 +81,9 @@ final class WatchStore: NSObject {
         let now = Date()
         tasks = WatchTasks.ordered([
             WatchTask(id: UUID(), title: "Fix the 502 on the shop", server: "web-1", phase: .approval,
-                      step: "$ sudo systemctl restart nginx", started: now.addingTimeInterval(-240)),
+                      step: "$ sudo systemctl restart nginx", started: now.addingTimeInterval(-240), approval: "a1"),
             WatchTask(id: UUID(), title: "Clean up old releases", server: "web-2", phase: .approval,
-                      step: "$ rm -rf /var/www/releases/2026-0*", started: now.addingTimeInterval(-120), risky: true),
+                      step: "$ rm -rf /var/www/releases/2026-0*", started: now.addingTimeInterval(-120), risky: true, approval: "a2"),
             WatchTask(id: UUID(), title: "Free up disk space", server: "db-1", phase: .running,
                       step: "$ docker image prune -af", started: now.addingTimeInterval(-600)),
         ])
