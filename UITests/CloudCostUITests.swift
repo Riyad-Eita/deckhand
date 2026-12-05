@@ -20,8 +20,11 @@ final class CloudCostUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["old-backups"].waitForExistence(timeout: 15))
         XCTAssertTrue(app.staticTexts["staging"].exists)
         let budget = app.textFields["cost.budget.hetzner"]
-        budget.tap(); budget.typeText("5")
-        XCTAssertTrue(app.staticTexts["Over budget"].waitForExistence(timeout: 5))
+        budget.tap(); budget.typeText("0.01")
+        // "So far" grows with the day of the month: right after the 1st it may still be under even this budget,
+        // and then the month's rate is over it.
+        let over = app.staticTexts["Over budget"], heading = app.staticTexts["Heading over budget at this rate"]
+        XCTAssertTrue(over.waitForExistence(timeout: 5) || heading.exists)
         let a = XCTAttachment(screenshot: app.screenshot()); a.name = "cloud-costs"; a.lifetime = .keepAlways; add(a)
     }
 }

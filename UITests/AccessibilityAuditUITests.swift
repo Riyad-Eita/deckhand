@@ -7,7 +7,7 @@ final class AccessibilityAuditUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchEnvironment["DECKHAND_RESET"] = "1"
         // The onboarding covers an empty app; it has its own audit.
-        if !onboarding { app.launchArguments += ["-onboarding.done", "YES"] }
+        app.launchArguments += ["-onboarding.done", onboarding ? "NO" : "YES"]
         for (k, v) in extra { app.launchEnvironment[k] = v }
         app.launch()
         return app

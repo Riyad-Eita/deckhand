@@ -255,8 +255,10 @@ enum DebugSeed {
             // The Keychain survives reinstalls: forget model keys and the home card choice too.
             if env["DECKHAND_SEED_APIKEY"] == nil { AppSettings.shared.apiKey = "" }
             UserDefaults.standard.removeObject(forKey: "home.agentCardDismissed")
-            // A finished onboarding from an earlier test stays in the simulator; `-onboarding.done YES` still wins.
-            UserDefaults.standard.removeObject(forKey: "onboarding.done")
+            // Tests start past the onboarding, whatever an earlier test left in the simulator. A test that wants it
+            // sets DECKHAND_SEED_ONBOARDING=1 or passes `-onboarding.done NO` (launch arguments win).
+            if env["DECKHAND_SEED_ONBOARDING"] == "1" { UserDefaults.standard.removeObject(forKey: "onboarding.done") }
+            else { UserDefaults.standard.set(true, forKey: "onboarding.done") }
             UserDefaults.standard.removeObject(forKey: "sync.servers.last")   // like a new device for iCloud sync
             for key in UserDefaults.standard.dictionaryRepresentation().keys where key.hasPrefix("cost.") {
                 UserDefaults.standard.removeObject(forKey: key)   // cloud budgets and sent budget alerts

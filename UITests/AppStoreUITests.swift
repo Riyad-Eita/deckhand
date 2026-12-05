@@ -13,8 +13,11 @@ final class AppStoreUITests: XCTestCase {
         app.launchEnvironment["DECKHAND_SEED_EXTRA"] = "web-1|example.com|me"
         for (k, v) in env { app.launchEnvironment[k] = v }
         app.launch()
+        // Far down in Tools: the list only builds the row once it scrolls into view.
         let row = app.buttons["home.appstore"]
-        XCTAssertTrue(row.waitForExistence(timeout: 20))
+        var t = 0
+        while !row.waitForExistence(timeout: t == 0 ? 20 : 2) && t < 8 { app.swipeUp(); t += 1 }
+        XCTAssertTrue(row.exists)
         row.tap()
         return app
     }
