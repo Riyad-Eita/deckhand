@@ -30,8 +30,10 @@ import Testing
         // Listen on 9 isn't allowed without root, so rewrite the ports to a free one for the test.
         let port = freePort()
         let test = cmd.replacingOccurrences(of: "for port in (9,7)", with: "for port in (\(port),)")
-        let listen = "python3 -c 'import socket; s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); s.bind((\"127.0.0.1\",\(port))); s.settimeout(10); open(\"\(dir)/got\",\"w\").write(s.recv(200).hex())' &"
-        let r = try await LocalShell().run("\(listen) sleep 0.5; \(test); wait", timeout: .seconds(20))
+        let listen = "python3 -c 'import socket; s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); s.bind((\"127.0.0.1\",\(port))); open(\"\(dir)/ready\",\"w\").close(); s.settimeout(10); open(\"\(dir)/got\",\"w\").write(s.recv(200).hex())' &"
+        // Send only once the listener is bound: Python can take a while to start on a busy machine.
+        let ready = "i=0; while [ ! -e \(dir)/ready ] && [ $i -lt 150 ]; do sleep 0.1; i=$((i+1)); done"
+        let r = try await LocalShell().run("\(listen) \(ready); \(test); wait", timeout: .seconds(30))
         #expect(r.stdout.contains("@@sent"))
         let got = try String(contentsOfFile: dir + "/got", encoding: .utf8)
         #expect(got == WakeOnLAN.packet(d.mac)!.map { String(format: "%02x", $0) }.joined())

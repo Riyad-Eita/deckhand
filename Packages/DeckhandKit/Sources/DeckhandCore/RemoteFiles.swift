@@ -48,6 +48,16 @@ public enum FileSort: String, CaseIterable, Sendable {
 public enum RemoteFiles {
     public static let limit = 2000
 
+    /// Puts an uploaded `part` file in place of `path`, keeping what the old one was: a symlink is written through
+    /// (the link stays, its target gets the contents) and a file keeps its permission bits (GNU/BusyBox or BSD
+    /// `stat`). Otherwise the part is moved in, so the save stays atomic.
+    public static func commitUploadCommand(part: String, to path: String) -> String {
+        let p = ShellQuote.quote(part), t = ShellQuote.quote(path)
+        return "if [ -L \(t) ]; then cat -- \(p) > \(t) && rm -f -- \(p); else "
+            + "if [ -f \(t) ]; then m=$(stat -c %a -- \(t) 2>/dev/null || stat -f %Lp -- \(t) 2>/dev/null) "
+            + "&& [ -n \"$m\" ] && chmod -- \"$m\" \(p); fi; mv -f -- \(p) \(t); fi"
+    }
+
     /// Lists a folder. Records are NUL-terminated `type/targetType/size/mtime/mode/name/linkTarget`: a name can't
     /// contain `/` or NUL, so names with spaces, tabs or newlines survive. GNU find, with a POSIX fallback (BusyBox).
     public static func listCommand(_ path: String) -> String {

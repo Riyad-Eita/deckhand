@@ -91,15 +91,18 @@ struct TaskRow: View {
                 Label("Check this one on your iPhone", systemImage: "exclamationmark.triangle.fill")
                     .font(.footnote).foregroundStyle(.orange)
             }
-            HStack(spacing: 6) {
-                Button(role: .destructive) { store.answer(.deny, task) } label: { Text("Deny").frame(maxWidth: .infinity) }
-                    .buttonStyle(.bordered)
-                    .accessibilityIdentifier("watch.deny")
-                if task.canAllowOnWatch {
-                    Button { store.answer(.allow, task) } label: { Text("Allow").frame(maxWidth: .infinity) }
-                        .tint(.accentColor)
-                        .buttonStyle(.borderedProminent)
-                        .accessibilityIdentifier("watch.allow")
+            // No buttons until the watch knows which approval it shows: answers name it.
+            if task.approval != nil {
+                HStack(spacing: 6) {
+                    Button(role: .destructive) { store.answer(.deny, task) } label: { Text("Deny").frame(maxWidth: .infinity) }
+                        .buttonStyle(.bordered)
+                        .accessibilityIdentifier("watch.deny")
+                    if task.canAllowOnWatch {
+                        Button { store.answer(.allow, task) } label: { Text("Allow").frame(maxWidth: .infinity) }
+                            .tint(.accentColor)
+                            .buttonStyle(.borderedProminent)
+                            .accessibilityIdentifier("watch.allow")
+                    }
                 }
             }
         }

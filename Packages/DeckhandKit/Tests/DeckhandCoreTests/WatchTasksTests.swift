@@ -18,10 +18,11 @@ struct WatchTasksTests {
     }
 
     @Test func messages() throws {
-        let id = UUID()
-        let m = WatchTasks.message(.allow, for: id)
-        let parsed = try #require(WatchTasks.parse(m))
-        #expect(parsed.action == .allow && parsed.id == id)
+        let task = WatchTask(id: UUID(), title: "x", server: "s", phase: .approval, step: "ls", started: t0, approval: "a1")
+        let id = task.id
+        let parsed = try #require(WatchTasks.parse(WatchTasks.message(.allow, for: task)))
+        #expect(parsed.action == .allow && parsed.id == id && parsed.approval == "a1")
+        #expect(try #require(WatchTasks.parse(["action": "deny", "id": id.uuidString])).approval == nil)
         #expect(WatchTasks.parse(["action": "sudo", "id": id.uuidString]) == nil)
         #expect(WatchTasks.parse(["action": "deny", "id": "nope"]) == nil)
     }
@@ -36,11 +37,24 @@ struct WatchTasksTests {
     }
 
     @Test func riskyCallsCanOnlyBeDenied() {
-        var t = WatchTask(id: UUID(), title: "x", server: "s", phase: .approval, step: "rm -rf /var/www", started: t0, risky: true)
+        var t = WatchTask(id: UUID(), title: "x", server: "s", phase: .approval, step: "rm -rf /var/www", started: t0, risky: true, approval: "a1")
         #expect(!t.canAllowOnWatch)
         t.risky = false
         #expect(t.canAllowOnWatch)
+        t.approval = nil
+        #expect(!t.canAllowOnWatch, "no Allow while the watch doesn't know which approval it shows")
+        t.approval = "a1"
         t.phase = .running
         #expect(!t.canAllowOnWatch)
+    }
+
+    /// An answer counts only for the approval the watch showed, never for a newer one; Allow never for a risky call.
+    @Test func answersNameTheirApproval() {
+        #expect(WatchTasks.accepts(.allow, approval: "a2", waitingFor: "a2", risky: false))
+        #expect(WatchTasks.accepts(.deny, approval: "a2", waitingFor: "a2", risky: true))
+        #expect(!WatchTasks.accepts(.allow, approval: "a2", waitingFor: "a2", risky: true))
+        #expect(!WatchTasks.accepts(.allow, approval: "a1", waitingFor: "a2", risky: false), "a late tap for an older request")
+        #expect(!WatchTasks.accepts(.deny, approval: "a1", waitingFor: "a2", risky: false))
+        #expect(!WatchTasks.accepts(.allow, approval: nil, waitingFor: "a2", risky: false))
     }
 }
