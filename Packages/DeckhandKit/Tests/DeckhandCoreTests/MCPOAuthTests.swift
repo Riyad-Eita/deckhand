@@ -67,6 +67,55 @@ import Testing
     }
 }
 
+extension MCPOAuthTests {
+    /// Some servers send `expires_in` as a string; without an expiry the token would never be refreshed.
+    @Test func expiresInAsString() throws {
+        let now = Date(timeIntervalSince1970: 1000)
+        let t = try #require(MCPOAuth.parseTokens(Data(#"{"access_token":"a","expires_in":"3600"}"#.utf8), endpoint: "e", clientID: "c", resource: "r", now: now))
+        #expect(t.expiresAt == now.addingTimeInterval(3600))
+        let bad = try #require(MCPOAuth.parseTokens(Data(#"{"access_token":"a","expires_in":"soon"}"#.utf8), endpoint: "e", clientID: "c", resource: "r", now: now))
+        #expect(bad.expiresAt == nil)
+    }
+
+    /// Two callers that want a refresh at once share one request: a rotating refresh token works only once.
+    @MainActor @Test func oneRefreshAtATime() async {
+        let flight = SingleFlight<String?>()
+        let probe = RefreshProbe()
+        let first = Task { await flight.run("conn") { await probe.refresh() } }
+        let second = Task { await flight.run("conn") { await probe.refresh() } }
+        while probe.release == nil { await Task.yield() }
+        // Let the second caller reach the gate before the refresh ends.
+        for _ in 0..<50 { await Task.yield() }
+        probe.finish()
+        let results = [await first.value, await second.value]
+        #expect(probe.calls == 1 && results == ["token1", "token1"])
+        // Once it's done, the next refresh runs again; other keys never wait.
+        let third = Task { await flight.run("conn") { await probe.refresh() } }
+        while probe.release == nil { await Task.yield() }
+        probe.finish()
+        #expect(await third.value == "token2" && probe.calls == 2)
+        #expect(await flight.run("other") { "x" } == "x")
+    }
+}
+
+/// A refresh that waits until the test lets it finish.
+@MainActor private final class RefreshProbe {
+    var calls = 0
+    var release: CheckedContinuation<Void, Never>?
+
+    func refresh() async -> String? {
+        calls += 1
+        let n = calls
+        await withCheckedContinuation { release = $0 }
+        return "token\(n)"
+    }
+
+    func finish() {
+        release?.resume()
+        release = nil
+    }
+}
+
 /// Opt-in: DECKHAND_NET_TEST=1. Discovery against real OAuth MCP servers, up to their metadata (nothing is
 /// registered), and the scopes Deckhand would ask for.
 @Suite(.enabled(if: ProcessInfo.processInfo.environment["DECKHAND_NET_TEST"] != nil))

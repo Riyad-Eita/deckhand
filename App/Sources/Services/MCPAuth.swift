@@ -18,23 +18,33 @@ enum MCPAuth {
         Keychain.get(account(record)).flatMap { try? JSONDecoder().decode(MCPOAuth.Tokens.self, from: Data($0.utf8)) }
     }
 
-    static func save(_ tokens: MCPOAuth.Tokens?, for record: ConnectionRecord) {
+    static func save(_ tokens: MCPOAuth.Tokens?, for record: ConnectionRecord) { save(tokens, account: account(record)) }
+
+    private static func save(_ tokens: MCPOAuth.Tokens?, account: String) {
         let json = tokens.flatMap { try? JSONEncoder().encode($0) }.flatMap { String(data: $0, encoding: .utf8) }
-        Keychain.set(json, for: account(record))
+        Keychain.set(json, for: account)
     }
+
+    /// One refresh per sign-in at a time (see `SingleFlight`).
+    private static let refreshes = SingleFlight<MCPOAuth.Tokens?>()
 
     /// What a connection sends as its bearer token: the OAuth access token (refreshed first when due) or the token
     /// typed in by hand.
     static func bearer(for record: ConnectionRecord) async -> String? {
-        guard var t = tokens(record) else { return record.token }
-        if t.needsRefresh(), let request = MCPOAuth.refreshRequest(t),
-           let (data, response) = try? await URLSession.shared.data(for: request),
-           (response as? HTTPURLResponse)?.statusCode ?? 500 < 400,
-           let fresh = MCPOAuth.parseTokens(data, endpoint: t.tokenEndpoint, clientID: t.clientID, resource: t.resource, previous: t) {
-            t = fresh
-            save(t, for: record)
+        guard let t = tokens(record) else { return record.token }
+        guard t.needsRefresh() else { return t.accessToken }
+        let key = account(record)
+        let fresh = await refreshes.run(key) {
+            guard let request = MCPOAuth.refreshRequest(t),
+                  let (data, response) = try? await URLSession.shared.data(for: request),
+                  (response as? HTTPURLResponse)?.statusCode ?? 500 < 400,
+                  let fresh = MCPOAuth.parseTokens(data, endpoint: t.tokenEndpoint, clientID: t.clientID, resource: t.resource, previous: t)
+            else { return nil }
+            // Saved before the next caller can read the Keychain, so nobody sends the spent refresh token again.
+            save(fresh, account: key)
+            return fresh
         }
-        return t.accessToken
+        return fresh?.accessToken ?? t.accessToken
     }
 
     /// Every enabled connection with what it authenticates with.
