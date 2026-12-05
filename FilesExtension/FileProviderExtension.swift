@@ -81,10 +81,20 @@ final class FileProviderExtension: NSObject, NSFileProviderReplicatedExtension {
         let id = item.itemIdentifier, parent = item.parentItemIdentifier, name = item.filename
         let moves = changedFields.contains(.filename) || changedFields.contains(.parentItemIdentifier)
         let contents = changedFields.contains(.contents) ? newContents : nil
+        let base = version.contentVersion
         return run(completion: { completionHandler(nil, [], false, $0) }) {
             var current = try await remote.path(id)
             if moves { current = try await remote.move(current, toParent: parent, name: name) }
-            if let contents { try await remote.upload(contents, to: current) }
+            if let contents {
+                // Changed on the server since this edit started: keep both, never overwrite the newer one.
+                let now = try await remote.item(at: current)
+                if now.itemVersion.contentVersion != base {
+                    try await remote.saveConflictCopy(contents, next: current)
+                    completionHandler(now, [], false, nil)
+                    return
+                }
+                try await remote.upload(contents, to: current)
+            }
             // Tags, favorite rank and last-used dates stay on this device.
             completionHandler(try await remote.item(at: current), [], false, nil)
         }

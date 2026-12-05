@@ -61,6 +61,14 @@ public enum FilesDomain {
 
     public static func name(_ path: String) -> String { path.split(separator: "/").last.map(String.init) ?? "/" }
 
+    /// The name for a version that couldn't be saved over a newer one: `notes (conflict).txt`, then
+    /// `notes (conflict 2).txt` … (`attempt` counts from 1). Hidden files and names without an extension keep it whole.
+    public static func conflictName(_ name: String, attempt: Int = 1) -> String {
+        let tag = attempt <= 1 ? " (conflict)" : " (conflict \(attempt))"
+        guard let dot = name.lastIndex(of: "."), dot != name.startIndex else { return name + tag }
+        return String(name[..<dot]) + tag + String(name[dot...])
+    }
+
     /// `path` is `root` or inside it.
     public static func isInside(_ path: String, root: String) -> Bool {
         path == root || path.hasPrefix(root == "/" ? "/" : root + "/")

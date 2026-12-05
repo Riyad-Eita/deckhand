@@ -95,6 +95,19 @@ actor RemoteSession {
         try await connected().uploadFile(from: url, to: path)
     }
 
+    /// Saves `url` next to `path` as `<name> (conflict).<ext>`, numbered when that's taken.
+    func saveConflictCopy(_ url: URL, next path: String) async throws {
+        let dir = FilesDomain.parent(path), name = FilesDomain.name(path)
+        let c = try await connected()
+        for attempt in 1...20 {
+            let target = FilesDomain.join(dir, FilesDomain.conflictName(name, attempt: attempt))
+            if (try? await item(at: target)) != nil { continue }
+            try await c.uploadFile(from: url, to: target)
+            return
+        }
+        throw Failure.exists
+    }
+
     func create(name: String, in parent: NSFileProviderItemIdentifier, folder: Bool, contents: URL?, replace: Bool) async throws -> FileProviderItem {
         let dir = try path(parent)
         let clean: String
