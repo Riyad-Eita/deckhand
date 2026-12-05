@@ -38,7 +38,8 @@ struct TeamTests {
         #expect(a.contains("NOPASSWD:ALL") && a.contains("visudo -cf"))
         m.role = .readOnly
         for script in [invite, a, Team.changeScript(from: admin, to: m), Team.removeScript(admin), Team.statusScript(users: ["anna", "x;y"]),
-                       Team.shareOwnAccessCommand(oneTimePublicKey: key, id: id, until: until)] {
+                       Team.shareOwnAccessCommand(oneTimePublicKey: key, id: id, until: until),
+                       Team.reinviteScript(user: "anna", oneTimePublicKey: key, id: id, until: until)] {
             let p = Process()
             p.executableURL = URL(fileURLWithPath: "/bin/bash")
             p.arguments = ["-n", "-c", script]
@@ -93,4 +94,40 @@ struct TeamTests {
         #expect(try sh("sh ~/.deckhand/pair/accept.sh \(id)", env: ["SSH_ORIGINAL_COMMAND": phone]).contains("@@paired"))
         #expect(try String(contentsOf: home.appendingPathComponent(".ssh/authorized_keys"), encoding: .utf8) == phone + "\n")
     }
+
+    /// Root never reads or writes in the member's home: those steps run as the member.
+    @Test func homeStepsRunAsTheMember() throws {
+        let key = "ssh-ed25519 " + String(repeating: "A", count: 43), id = "0123456789ab", until = Date().addingTimeInterval(900)
+        let m = Team.Member(user: "anna", person: "Anna", role: .developer, inviteUntil: until)
+        let invite = Team.inviteScript(m, oneTimePublicKey: key, id: id)
+        let reinvite = Team.reinviteScript(user: "anna", oneTimePublicKey: key, id: id, until: until)
+        let steps = Team.oneTimeKeySteps(publicKey: key, id: id, until: until)
+        for (script, inner) in [(invite, steps), (reinvite, Team.dropOldPairingKeys + "\n" + steps)] {
+            let q = ShellQuote.quote("umask 077\n" + inner)
+            #expect(script.contains("setpriv --reuid=\"$U\"") && script.contains("su -s /bin/sh \"$U\" -c"))
+            let root = script.replacingOccurrences(of: q, with: "")
+            #expect(root.count < script.count, "the member's steps are in the script")
+            #expect(!root.contains("$H/") && !root.contains("chown -R"), "\(root)")
+        }
+        #expect(Team.statusScript(users: ["anna"]).contains(#"[ -f "$k" ] && [ ! -L "$k" ]"#))
+    }
+
+    #if os(macOS)
+    /// The member's part of a new code: old pairing keys go, other keys stay, the new one-time key is in place.
+    @Test func newCodeStepsWork() async throws {
+        let home = NSTemporaryDirectory() + "team-" + UUID().uuidString.prefix(8)
+        defer { try? FileManager.default.removeItem(atPath: home) }
+        try FileManager.default.createDirectory(atPath: home + "/.ssh", withIntermediateDirectories: true)
+        try "ssh-ed25519 KEEPME me@phone\nrestrict ssh-ed25519 OLD deckhand-pair-aaaaaaaaaaaa\n"
+            .write(toFile: home + "/.ssh/authorized_keys", atomically: true, encoding: .utf8)
+        let key = "ssh-ed25519 " + String(repeating: "B", count: 43), id = "0123456789ab"
+        let inner = Team.dropOldPairingKeys + "\n" + Team.oneTimeKeySteps(publicKey: key, id: id, until: Date().addingTimeInterval(900))
+        let r = try await LocalShell().run("H=\(ShellQuote.quote(home)); umask 077\n" + inner, timeout: .seconds(10))
+        #expect(r.exitCode == 0, "\(r.stderr)")
+        let ak = try String(contentsOfFile: home + "/.ssh/authorized_keys", encoding: .utf8)
+        #expect(ak.contains("KEEPME") && !ak.contains("deckhand-pair-aaaaaaaaaaaa"))
+        #expect(ak.contains("\(key) deckhand-pair-\(id)") && ak.contains("accept.sh \(id)"))
+        #expect(FileManager.default.fileExists(atPath: home + "/.deckhand/pair/accept.sh"))
+    }
+    #endif
 }

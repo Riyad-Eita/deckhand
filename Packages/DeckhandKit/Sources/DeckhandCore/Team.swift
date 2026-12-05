@@ -171,11 +171,31 @@ echo "@@paired"
         \(m.role == .admin ? sudoSteps : "")
         \(folders.isEmpty ? "" : folderSteps(folders, add: true))
         echo '@@step One-time key'
-        \(oneTimeKeySteps(publicKey: oneTimePublicKey, id: id, until: m.inviteUntil))
-        chown -R "$U:$(id -gn "$U")" "$H/.ssh" "$H/.deckhand" || { echo '@@failed key'; exit 6; }
+        \(asMember(oneTimeKeySteps(publicKey: oneTimePublicKey, id: id, until: m.inviteUntil)))
         echo '@@invited'
         """
     }
+
+    /// Runs `script` as the member `$U` with `$H` set to their home. Root never reads or writes in a home the member
+    /// controls: a link they put there can only reach what they may touch anyway. `setpriv` (util-linux, no PAM), else
+    /// `su`. Prints `@@failed key` and stops when it fails.
+    static func asMember(_ script: String) -> String {
+        let q = ShellQuote.quote("umask 077\n" + script)
+        return """
+        export U H
+        if command -v setpriv >/dev/null 2>&1; then
+          setpriv --reuid="$U" --regid="$(id -g "$U")" --init-groups /bin/sh -c \(q) || { echo '@@failed key'; exit 6; }
+        else
+          su -s /bin/sh "$U" -c \(q) || { echo '@@failed key'; exit 6; }
+        fi
+        """
+    }
+
+    /// As the member: drops pairing keys left from an earlier code.
+    static let dropOldPairingKeys = """
+        AK="$H/.ssh/authorized_keys"
+        if [ -f "$AK" ]; then { grep -v ' deckhand-pair-[0-9a-f]*$' "$AK"; true; } > "$AK.dh" && cat "$AK.dh" > "$AK"; rm -f "$AK.dh"; fi
+        """
 
     static let sudoSteps = """
         echo '@@step Sudo'
@@ -234,17 +254,16 @@ echo "@@paired"
         """
     }
 
-    /// Run as root: a fresh one-time key for an existing member (the first code expired or got lost).
+    /// Run as root: a fresh one-time key for an existing member (the first code expired or got lost). Everything in
+    /// their home happens as them.
     public static func reinviteScript(user: String, oneTimePublicKey: String, id: String, until: Date) -> String {
         guard isValidUser(user), validOneTime(oneTimePublicKey, id) else { return "echo '@@failed bad input'; exit 2" }
         return """
         U=\(user)
         id "$U" >/dev/null 2>&1 || { echo '@@missing'; exit 3; }
         H=$(getent passwd "$U" | cut -d: -f6)
-        grep -v ' deckhand-pair-[0-9a-f]*$' "$H/.ssh/authorized_keys" > "$H/.ssh/authorized_keys.dh" 2>/dev/null
-        cat "$H/.ssh/authorized_keys.dh" > "$H/.ssh/authorized_keys" 2>/dev/null; rm -f "$H/.ssh/authorized_keys.dh"
-        \(oneTimeKeySteps(publicKey: oneTimePublicKey, id: id, until: until))
-        chown -R "$U:$(id -gn "$U")" "$H/.ssh" "$H/.deckhand" || { echo '@@failed key'; exit 6; }
+        [ -n "$H" ] && [ -d "$H" ] || { echo '@@failed home'; exit 5; }
+        \(asMember(dropOldPairingKeys + "\n" + oneTimeKeySteps(publicKey: oneTimePublicKey, id: id, until: until)))
         echo '@@invited'
         """
     }
@@ -284,7 +303,9 @@ echo "@@paired"
         for u in \(list); do
           if ! id "$u" >/dev/null 2>&1; then echo "@@status $u 0 0 0"; continue; fi
           h=$(getent passwd "$u" | cut -d: -f6)
-          p=0; grep -q ' deckhand-pair-[0-9a-f]*$' "$h/.ssh/authorized_keys" 2>/dev/null && p=1
+          p=0; k="$h/.ssh/authorized_keys"
+          # Root reads the member's file only when it's a plain file (no link, no FIFO).
+          [ -f "$k" ] && [ ! -L "$k" ] && grep -q ' deckhand-pair-[0-9a-f]*$' "$k" 2>/dev/null && p=1
           t=0
           l=$(lastlog -u "$u" 2>/dev/null | tail -n 1)
           case "$l" in *"Never logged in"*|"") ;; *) t2=$(date -d "$(printf '%s' "$l" | awk '{print $(NF-4), $(NF-3), $(NF-2), $(NF-1), $NF}')" +%s 2>/dev/null) && t=$t2 ;; esac

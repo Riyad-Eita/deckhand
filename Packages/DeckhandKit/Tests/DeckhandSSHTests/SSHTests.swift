@@ -1658,6 +1658,13 @@ struct LiveTeamTests {
             #expect(try await anna.run("touch /srv/dh-team-test/x && echo wrote", timeout: .seconds(10)).stdout == "wrote\n")
             #expect(try await anna.run("sudo -n true 2>/dev/null && echo yes || echo no", timeout: .seconds(10)).stdout == "no\n")
             #expect(try await anna.run("touch /etc/dh-x 2>/dev/null && echo yes || echo no", timeout: .seconds(10)).stdout == "no\n")
+            // A new code is written as Anna: links she plants in her home don't reach root's files.
+            _ = try await root("printf 'root\\n' > /var/tmp/dh-team-probe; chmod 600 /var/tmp/dh-team-probe")
+            _ = try await anna.run("ln -sf /var/tmp/dh-team-probe ~/.ssh/authorized_keys.dh", timeout: .seconds(10))
+            let again = PairingClient.makeOneTimeKey()
+            #expect(try await root(Team.reinviteScript(user: "dhanna", oneTimePublicKey: again.publicKey, id: "0123456789ac", until: Date().addingTimeInterval(900))).contains("@@invited"))
+            #expect(try await root("cat /var/tmp/dh-team-probe; rm -f /var/tmp/dh-team-probe").trimmingCharacters(in: .whitespacesAndNewlines) == "root")
+            _ = try await anna.run("rm -f ~/.ssh/authorized_keys.dh", timeout: .seconds(10))
             await anna.disconnect()
 
             var promoted = dev
