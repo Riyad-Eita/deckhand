@@ -50,4 +50,12 @@ struct FilesDomainTests {
         #expect(try await sh(FilesDomain.moveCommand(from: dir + "/d.txt", to: dir + "/sub/c.txt")).contains("@@exists"))
         #expect(try String(contentsOfFile: dir + "/sub/c.txt", encoding: .utf8) == "hello", "never over an existing item")
     }
+
+    @Test func conflictCopyNames() {
+        #expect(FilesDomain.conflictName("notes.txt") == "notes (conflict).txt")
+        #expect(FilesDomain.conflictName("notes.txt", attempt: 3) == "notes (conflict 3).txt")
+        #expect(FilesDomain.conflictName("site.tar.gz") == "site.tar (conflict).gz")
+        #expect(FilesDomain.conflictName(".env") == ".env (conflict)", "a hidden file keeps its whole name")
+        #expect(FilesDomain.conflictName("Makefile") == "Makefile (conflict)")
+    }
 }
