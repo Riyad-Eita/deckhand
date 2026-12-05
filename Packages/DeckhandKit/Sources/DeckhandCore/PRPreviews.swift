@@ -126,6 +126,7 @@ public enum PRPreviews {
     CADDY_DIR = "/etc/caddy/deckhand-previews"
     CADDYFILE = "/etc/caddy/Caddyfile"
     COMPOSE = ["compose.yaml", "compose.yml", "docker-compose.yaml", "docker-compose.yml"]
+    FORK = "From a fork: not built, because its code would run on this server."
     os.environ["PATH"] = os.path.expanduser("~/.local/bin") + ":/usr/local/bin:/usr/bin:/bin:" + os.environ.get("PATH", "")
 
     def load(p, d):
@@ -274,25 +275,33 @@ public enum PRPreviews {
         sp = os.path.join(d, "state.json")
         st = load(sp, {}); st.setdefault("previews", {})
         persist = lambda: save(sp, st)
-        rc, out, err = cap(["gh", "pr", "list", "-R", cfg["repo"], "--state", "open", "--json", "number,headRefOid,title,url,headRefName", "--limit", "100"])
+        rc, out, err = cap(["gh", "pr", "list", "-R", cfg["repo"], "--state", "open", "--json", "number,headRefOid,title,url,headRefName,isCrossRepository", "--limit", "100"])
         st["checked"] = int(time.time())
         try: prs = sorted(json.loads(out), key=lambda p: -p["number"]) if rc == 0 else None
         except ValueError: prs = None
         if prs is None:
             st["error"] = (err or out or "gh pr list failed").strip()[-300:]; persist(); return
         st["error"] = None
-        wanted = {str(p["number"]) for p in prs[: cfg.get("max", 3)]}
+        # Pull requests from forks are never built: their code would run on this server.
+        own = [p for p in prs if not p.get("isCrossRepository", True)]
+        forks = {str(p["number"]) for p in prs if p.get("isCrossRepository", True)}
+        wanted = {str(p["number"]) for p in own[: cfg.get("max", 3)]}
         with open(os.path.join(d, "teardown.log"), "a") as log:
             for k in list(st["previews"]):
                 prev = st["previews"][k]
-                if k not in wanted and prev.get("status") != "waiting":
+                if k not in wanted and prev.get("status") != "waiting" and not prev.get("fork"):
                     teardown(slug, int(k), prev, log)
                     if any(str(p["number"]) == k for p in prs): st["previews"][k] = {"number": int(k), "title": prev.get("title", ""), "url": prev.get("url"), "status": "waiting"}
                     else: del st["previews"][k]
                 elif not any(str(p["number"]) == k for p in prs): del st["previews"][k]
         for p in prs:
             k = str(p["number"])
-            if k not in wanted:
+            if k in forks:
+                st["previews"][k] = {"number": p["number"], "title": p.get("title", ""), "url": p.get("url"), "branch": p.get("headRefName"),
+                                     "status": "failed", "fork": True, "error": FORK}
+                again = os.path.join(d, "rebuild-" + k)
+                if os.path.exists(again): os.remove(again)
+            elif k not in wanted:
                 st["previews"][k] = {"number": p["number"], "title": p.get("title", ""), "url": p.get("url"), "branch": p.get("headRefName"), "status": "waiting"}
         persist()
         for p in prs:
@@ -374,6 +383,10 @@ public enum PRPreviews {
 
     public static let statusCommand = """
         D=\(directory)
+        # An older checker on the server is replaced with this app's (fixes reach servers set up before).
+        if [ -f $D/prev.py ]; then P=\(ShellQuote.quote(script))
+          printf '%s\\n' "$P" | cmp -s - $D/prev.py || { printf '%s\\n' "$P" > $D/prev.py && chmod 700 $D/prev.py && echo '@@updated'; }
+        fi
         command -v python3 >/dev/null 2>&1 || echo '@@nopython'
         command -v docker >/dev/null 2>&1 || echo '@@nodocker'
         crontab -l 2>/dev/null | grep -q -- ' \(cronTag)$' && echo '@@installed'
