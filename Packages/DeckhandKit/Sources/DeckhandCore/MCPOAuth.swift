@@ -203,11 +203,35 @@ public enum MCPOAuth {
         return r
     }
 
+    /// `expires_in` as a number, or as a numeric string as some servers send it.
+    static func expiresIn(_ value: JSONValue?) -> Double? {
+        value?.doubleValue ?? value?.stringValue.flatMap { Double($0.trimmingCharacters(in: .whitespaces)) }
+    }
+
     /// Tokens from a token response; a refresh that sends no new refresh token keeps the old one.
     public static func parseTokens(_ data: Data, endpoint: String, clientID: String, resource: String, previous: Tokens? = nil, now: Date = Date()) -> Tokens? {
         guard let j = try? JSONValue.parse(data), let access = j["access_token"]?.stringValue else { return nil }
         return Tokens(accessToken: access, refreshToken: j["refresh_token"]?.stringValue ?? previous?.refreshToken,
-                      expiresAt: j["expires_in"]?.doubleValue.map { now.addingTimeInterval($0) },
+                      expiresAt: expiresIn(j["expires_in"]).map { now.addingTimeInterval($0) },
                       tokenEndpoint: endpoint, clientID: clientID, resource: resource)
+    }
+}
+
+/// Runs one piece of work per key at a time: callers that come in while it runs wait for it and get its result.
+/// Used for OAuth refreshes, because a public client's refresh token works once and spending it twice can make the
+/// server revoke the whole sign-in.
+@MainActor
+public final class SingleFlight<Value: Sendable> {
+    private var running: [String: Task<Value, Never>] = [:]
+
+    public init() {}
+
+    public func run(_ key: String, _ work: @escaping @MainActor () async -> Value) async -> Value {
+        if let task = running[key] { return await task.value }
+        let task = Task { @MainActor in await work() }
+        running[key] = task
+        let value = await task.value
+        running[key] = nil
+        return value
     }
 }
