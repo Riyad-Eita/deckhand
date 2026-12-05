@@ -199,8 +199,10 @@ struct FourEyesView: View {
         busy = r.id
         defer { busy = nil }
         do {
-            let out = try await sh(FourEyes.decideCommand(id: r.id, approve: approve, device: UIDevice.current.name))
+            let minutes = setup?.policy?.minutes ?? FourEyes.Policy().minutes
+            let out = try await sh(FourEyes.decideCommand(id: r.id, approve: approve, device: UIDevice.current.name, minutes: minutes))
             if out.contains("@@gone") { error = String(localized: "That request is gone.") }
+            else if out.contains("@@expired") { error = String(localized: "That request has expired.") }
             else if out.contains("@@decided") { error = String(localized: "You already answered that request.") }
             #if DEBUG
             if FourEyesDemo.enabled { FourEyesDemo.decided(r.id, approve: approve) }

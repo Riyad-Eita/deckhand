@@ -130,7 +130,7 @@ public enum FourEyes {
     }
 
     /// The requester's view of one request: decisions with their files' owners. Lines
-    /// `@@decision <owner> <file user> <json>`, `@@now <epoch>`, `@@me <user>`, `@@request <owner> <mtime>`.
+    /// `@@decision <owner> <mtime> <file user> <json>`, `@@now <epoch>`, `@@me <user>`, `@@request <owner> <mtime>`.
     public static func checkCommand(id: String, store: String = store) -> String? {
         guard validID(id) else { return nil }
         return """
@@ -138,7 +138,7 @@ public enum FourEyes {
             [ -f $S/r-\(id).json ] && echo "@@request $(st $S/r-\(id).json)"
             for f in $S/a-\(id)-*.json; do [ -f "$f" ] || continue
               u=$(basename "$f" .json); u=${u#a-\(id)-}
-              echo "@@decision $(st "$f" | cut -d' ' -f1) $u $(tr -d '\\n' < "$f")"
+              echo "@@decision $(st "$f") $u $(tr -d '\\n' < "$f")"
             done
             echo "@@now $(date +%s)"; echo "@@me $(id -un)"
             """
@@ -153,26 +153,31 @@ public enum FourEyes {
         case invalid
     }
 
-    /// Only a decision file owned by a different account on the approver list counts.
+    /// Only a decision file owned by a different account on the approver list, written before the request expired,
+    /// counts. One deny is enough to stop the action, whatever the others said.
     public static func decision(_ out: String, policy: Policy) -> Decision {
         var me = "", now = 0, request: (owner: String, at: Int)?
-        var decisions: [(owner: String, fileUser: String, json: String)] = []
+        var decisions: [(owner: String, at: Int, fileUser: String, json: String)] = []
         for line in out.split(separator: "\n").map(String.init) {
-            let p = line.split(separator: " ", maxSplits: 3).map(String.init)
+            let p = line.split(separator: " ", maxSplits: 4).map(String.init)
             switch p.first {
             case "@@me": me = p.count > 1 ? p[1] : ""
             case "@@now": now = p.count > 1 ? Int(p[1]) ?? 0 : 0
             case "@@request" where p.count > 2: request = (p[1], Int(p[2]) ?? 0)
-            case "@@decision" where p.count > 3: decisions.append((p[1], p[2], p[3]))
+            case "@@decision" where p.count > 4: if let at = Int(p[2]) { decisions.append((p[1], at, p[3], p[4])) }
             default: break
             }
         }
         guard let request, request.owner == me, !me.isEmpty else { return .invalid }
-        for d in decisions where d.owner == d.fileUser && d.owner != me && policy.approvers.contains(d.owner) {
+        let deadline = request.at + policy.minutes * 60
+        var approval: Decision?
+        for d in decisions where d.owner == d.fileUser && d.owner != me && policy.approvers.contains(d.owner) && d.at <= deadline {
             guard let v = try? JSONDecoder().decode(DecisionFile.self, from: Data(d.json.utf8)) else { continue }
-            return v.ok ? .approved(by: d.owner, device: v.device ?? "") : .denied(by: d.owner, note: v.note)
+            if !v.ok { return .denied(by: d.owner, note: v.note) }
+            approval = approval ?? .approved(by: d.owner, device: v.device ?? "")
         }
-        if now - request.at > policy.minutes * 60 { return .expired }
+        if let approval { return approval }
+        if now > deadline { return .expired }
         return .waiting
     }
 
@@ -228,8 +233,10 @@ public enum FourEyes {
         return list.filter { $0.user != me && !answered.contains($0.id) && $0.created.timeIntervalSince1970 >= fresh }.sorted { $0.created > $1.created }
     }
 
-    /// Approves or denies someone else's request from this account. Prints `@@ok`, `@@own`, `@@gone` or `@@decided`.
-    public static func decideCommand(id: String, approve: Bool, device: String, note: String? = nil, store: String = store) -> String? {
+    /// Approves or denies someone else's request from this account. Prints `@@ok`, `@@own`, `@@gone`, `@@expired` (older
+    /// than `minutes`, by the server's clock) or `@@decided`.
+    public static func decideCommand(id: String, approve: Bool, device: String, note: String? = nil, minutes: Int,
+                                     store: String = store) -> String? {
         guard validID(id) else { return nil }
         var body: [String: Any] = ["ok": approve, "device": String(device.prefix(60))]
         if let note, !note.isEmpty { body["note"] = String(note.prefix(300)) }
@@ -237,6 +244,7 @@ public enum FourEyes {
             S=\(store); me=$(id -un); \(statFn)
             [ -f $S/r-\(id).json ] || { echo '@@gone'; exit 0; }
             [ "$(st $S/r-\(id).json | cut -d' ' -f1)" = "$me" ] && { echo '@@own'; exit 0; }
+            [ $(( $(date +%s) - $(st $S/r-\(id).json | cut -d' ' -f2) )) -gt \(max(minutes, 1) * 60) ] && { echo '@@expired'; exit 0; }
             umask 027
             ( set -C; printf '%s\\n' \(ShellQuote.quote(json(body))) > $S/a-\(id)-$me.json ) 2>/dev/null || { echo '@@decided'; exit 0; }
             \(logLine(["id": id, "event": approve ? "approved" : "denied", "device": String(device.prefix(60))], store: store))

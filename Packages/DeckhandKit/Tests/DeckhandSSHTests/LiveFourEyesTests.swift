@@ -42,7 +42,7 @@ struct LiveFourEyesTests {
         let id = FourEyes.makeID()
         #expect(try await as_("alice", FourEyes.requestCommand(id: id, command: "docker compose down", reason: "Matches", device: "iPhone", where: "/srv")).contains("@@requested"))
         #expect(try await as_("carl", FourEyes.requestCommand(id: FourEyes.makeID(), command: "x", reason: "", device: "", where: "~")).contains("@@nostore"))
-        #expect(try await as_("alice", FourEyes.decideCommand(id: id, approve: true, device: "iPhone")).contains("@@own"))
+        #expect(try await as_("alice", FourEyes.decideCommand(id: id, approve: true, device: "iPhone", minutes: 30)).contains("@@own"))
         // Alice forges a decision in someone else's name: it's still her file.
         _ = try await as_("alice", "echo '{\"ok\":true}' > \(FourEyes.store)/a-\(id)-carl.json")
         #expect(FourEyes.decision(try await as_("alice", FourEyes.checkCommand(id: id)), policy: policy) == .waiting)
@@ -52,7 +52,7 @@ struct LiveFourEyesTests {
         let pending = FourEyes.parsePending(try await as_("bob", FourEyes.pendingCommand()), policy: policy)
         #expect(pending.map(\.id) == [id] && pending.first?.user == "alice" && pending.first?.command == "docker compose down")
         #expect(FourEyes.parsePending(try await as_("alice", FourEyes.pendingCommand()), policy: policy).isEmpty, "not your own")
-        #expect(try await as_("bob", FourEyes.decideCommand(id: id, approve: true, device: "Pixel 9")).contains("@@ok"))
+        #expect(try await as_("bob", FourEyes.decideCommand(id: id, approve: true, device: "Pixel 9", minutes: 30)).contains("@@ok"))
         #expect(FourEyes.decision(try await as_("alice", FourEyes.checkCommand(id: id)), policy: policy) == .approved(by: "bob", device: "Pixel 9"))
         _ = try await as_("alice", FourEyes.ranCommand(id: id, ok: true))
 
@@ -62,9 +62,15 @@ struct LiveFourEyesTests {
         // A denial from the other approver on a second request.
         let id2 = FourEyes.makeID()
         _ = try await as_("bob", FourEyes.requestCommand(id: id2, command: "rm -rf /srv/x", reason: "Deletes", device: "Pixel 9", where: "/srv"))
-        _ = try await as_("alice", FourEyes.decideCommand(id: id2, approve: false, device: "iPhone", note: "not today"))
+        _ = try await as_("alice", FourEyes.decideCommand(id: id2, approve: false, device: "iPhone", note: "not today", minutes: 30))
         #expect(FourEyes.decision(try await as_("bob", FourEyes.checkCommand(id: id2)), policy: policy) == .denied(by: "alice", note: "not today"))
 
+        // An old request can't be approved any more (the server's clock decides).
+        let id3 = FourEyes.makeID()
+        _ = try await as_("alice", FourEyes.requestCommand(id: id3, command: "docker compose down", reason: "Matches", device: "iPhone", where: "/srv"))
+        _ = try await as_("alice", "touch -d '2 hours ago' \(FourEyes.store)/r-\(id3).json")
+        #expect(try await as_("bob", FourEyes.decideCommand(id: id3, approve: true, device: "Pixel 9", minutes: 30)).contains("@@expired"))
+        #expect(FourEyes.decision(try await as_("alice", FourEyes.checkCommand(id: id3)), policy: policy) == .expired)
         let off = FourEyes.turnOffChange()
         _ = try await as_("root", off.script(id: ConfigChange.makeID(title: off.title)))
         #expect(FourEyes.parseSetup(try await as_("alice", FourEyes.readCommand)).policy == nil)

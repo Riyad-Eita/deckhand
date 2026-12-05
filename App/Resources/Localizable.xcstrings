@@ -26214,6 +26214,16 @@
         }
       }
     },
+    "That request has expired.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Anfrage ist abgelaufen."
+          }
+        }
+      }
+    },
     "That request is gone.": {
       "localizations": {
         "de": {
