@@ -100,9 +100,9 @@ public enum BrowserSetup {
       echo '@@step Node.js'
       V=$(curl -fsSL https://nodejs.org/dist/latest-v22.x/ | grep -oE "node-v22\\.[0-9.]+-linux-$A\\.tar\\.xz" | head -n 1)
       [ -n "$V" ] || { echo "Couldn't find a Node.js download for linux-$A."; exit 1; }
-      curl -fsSL "https://nodejs.org/dist/latest-v22.x/$V" -o /tmp/deckhand-node.tar.xz
+      D=$(mktemp -d); curl -fsSL "https://nodejs.org/dist/latest-v22.x/$V" -o "$D/node.tar.xz"
       rm -rf "$HOME/.local/node"; mkdir -p "$HOME/.local/node"
-      tar -xJf /tmp/deckhand-node.tar.xz -C "$HOME/.local/node" --strip-components=1; rm -f /tmp/deckhand-node.tar.xz
+      tar -xJf "$D/node.tar.xz" -C "$HOME/.local/node" --strip-components=1; rm -rf "$D"
       for b in node npm npx; do ln -sf "$HOME/.local/node/bin/$b" "$HOME/.local/bin/$b"; done
     fi
     echo "@@step Playwright $(node --version)"

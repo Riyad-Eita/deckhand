@@ -45,7 +45,7 @@ public enum PrivateSSH {
     /// As root: starts the sign-in in the background (it waits for the browser) and prints the login link.
     /// The server's DNS settings are left alone (`--accept-dns=false`).
     public static let loginScript = """
-    L=/tmp/deckhand-tailscale-up.log
+    L=$(mktemp -d)/up.log
     pkill -f 'tailscale up' 2>/dev/null || true
     nohup tailscale up --accept-dns=false --timeout=900s >"$L" 2>&1 </dev/null &
     for i in $(seq 1 30); do

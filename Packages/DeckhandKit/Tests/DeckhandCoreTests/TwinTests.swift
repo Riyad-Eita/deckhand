@@ -99,6 +99,8 @@ struct TwinTests {
         #expect(run.contains("B=two words") && run.contains("101") && run.contains("/docker-entrypoint.sh"))
         #expect(!run.contains("-p") && !run.contains("--publish") && !run.contains("8080"), "no published ports")
         #expect(run[run.firstIndex(of: "--network")! + 1] == "\(twin)-net")
-        #expect(!FileManager.default.fileExists(atPath: "/tmp/deckhand-twin-\(id).py"), "the helper removes itself")
+        let command = try #require(Twin.createCommand(container: "shop-web-1", id: id))
+        #expect(command.contains("T=$(mktemp)") && command.contains("rm -f \"$T\"") && !command.contains("/tmp/"),
+                "the helper goes to a file of its own and is removed")
     }
 }
