@@ -27,6 +27,14 @@ public enum ShellQuote {
     public static func quote(_ s: String) -> String {
         "'" + s.replacingOccurrences(of: "'", with: "'\\''") + "'"
     }
+
+    /// A shell test that passes when `file` (a shell word, e.g. `"$F"`) is safe to append to in a folder other accounts
+    /// can write to: not a symlink, and if it exists, a file of this account with a single link. Another account can't
+    /// plant a link to one of ours there and make us write into it. GNU/BusyBox or BSD `stat`.
+    public static func safeToAppend(_ file: String) -> String {
+        "{ [ ! -L \(file) ] && { [ ! -e \(file) ] || { [ -f \(file) ] && [ -O \(file) ] && "
+            + "[ \"$(stat -c %h \(file) 2>/dev/null || stat -f %l \(file) 2>/dev/null)\" = 1 ]; }; }; }"
+    }
 }
 
 /// Runs commands with `/bin/sh` on this machine. Used in tests and the Mac debug build.

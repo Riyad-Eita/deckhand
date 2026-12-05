@@ -28,7 +28,7 @@ public enum AgentAudit {
     }
 
     /// Appends to this account's own file. Prints `@@ok`, `@@off` when the team audit log isn't turned on, or
-    /// `@@blocked` when someone else already owns a file with this account's name.
+    /// `@@blocked` when the name is taken by someone else's file, a symlink or a hard link.
     public static func appendCommand(_ records: [Record], store: String = store) -> String? {
         guard !records.isEmpty else { return nil }
         let e = JSONEncoder(); e.outputFormatting = [.sortedKeys]
@@ -36,7 +36,7 @@ public enum AgentAudit {
         return """
             S=\(store); [ -d $S ] && [ -w $S ] || { echo '@@off'; exit 0; }
             F=$S/$(id -un).log; umask 077
-            [ -e "$F" ] && [ ! -O "$F" ] && { echo '@@blocked'; exit 0; }
+            \(ShellQuote.safeToAppend("\"$F\"")) || { echo '@@blocked'; exit 0; }
             printf '%s\\n' \(ShellQuote.quote(lines)) >> "$F" && echo '@@ok'
             """
     }
@@ -54,7 +54,7 @@ public enum AgentAudit {
         """
         S=\(store); [ -d $S ] || { echo '@@off'; exit 0; }
         seen=" "
-        for f in $S/*.log "$S/$(id -un).log"; do [ -f "$f" ] && [ -r "$f" ] || continue
+        for f in $S/*.log "$S/$(id -un).log"; do [ -f "$f" ] && [ -r "$f" ] && [ ! -L "$f" ] || continue
           case "$seen" in *" $f "*) continue ;; esac; seen="$seen$f "
           o=$(stat -c %U "$f" 2>/dev/null || stat -f %Su "$f")
           [ "$(basename "$f")" = "$o.log" ] || { echo "@@foreign $o $(basename "$f")"; continue; }

@@ -109,10 +109,11 @@ public enum FourEyes {
         String(decoding: (try? JSONSerialization.data(withJSONObject: object, options: [.sortedKeys])) ?? Data(), as: UTF8.self)
     }
 
-    /// Appends `{"at":<server time>, …}` to this account's own log.
+    /// Appends `{"at":<server time>, …}` to this account's own log — never through a link another member planted.
     static func logLine(_ fields: [String: Any], store: String) -> String {
         let rest = json(fields).dropFirst()   // without "{"
-        return #"printf '{"at":%s,%s\n' "$(date +%s)" \#(ShellQuote.quote(String(rest))) >> \#(store)/log-$(id -un)"#
+        return #"L=\#(store)/log-$(id -un); \#(ShellQuote.safeToAppend("\"$L\"")) && "#
+            + #"printf '{"at":%s,%s\n' "$(date +%s)" \#(ShellQuote.quote(String(rest))) >> "$L""#
     }
 
     /// Asks for a second approval. Prints `@@requested`, `@@nostore` (this account can't ask) or `@@exists`.
@@ -264,7 +265,7 @@ public enum FourEyes {
     public static func logCommand(store: String = store) -> String {
         """
         \(statFn)
-        for f in \(store)/log-*; do [ -f "$f" ] || continue
+        for f in \(store)/log-*; do [ -f "$f" ] && [ ! -L "$f" ] || continue
           o=$(st "$f" | cut -d' ' -f1); n=$(basename "$f"); [ "log-$o" = "$n" ] || continue
           tail -n 300 "$f" | sed "s/^/@@log $o /"
         done
