@@ -146,12 +146,14 @@ public enum OllamaSetup {
     fi
     if ! command -v ollama >/dev/null 2>&1; then
       echo '@@step install'
-      curl -fsSL https://ollama.com/install.sh -o /tmp/deckhand-ollama-install.sh
-      if ! sh /tmp/deckhand-ollama-install.sh > /tmp/deckhand-ollama-install.log 2>&1; then
-        grep -vE '^#|^\\s*$' /tmp/deckhand-ollama-install.log | tail -n 4
-        echo 'The Ollama installer failed.'; exit 1
+      # A folder of our own: a fixed name in /tmp could be another account's file.
+      D=$(mktemp -d)
+      curl -fsSL https://ollama.com/install.sh -o "$D/install.sh"
+      if ! sh "$D/install.sh" > "$D/install.log" 2>&1; then
+        grep -vE '^#|^\\s*$' "$D/install.log" | tail -n 4
+        rm -rf "$D"; echo 'The Ollama installer failed.'; exit 1
       fi
-      rm -f /tmp/deckhand-ollama-install.sh
+      rm -rf "$D"
     fi
     echo '@@step start'
     up() { curl -fsS -m 2 http://127.0.0.1:11434/api/version >/dev/null 2>&1; }
@@ -165,10 +167,11 @@ public enum OllamaSetup {
     if ! up; then
       U=root; id ollama >/dev/null 2>&1 && U=ollama
       S=; command -v setsid >/dev/null 2>&1 && S=setsid
-      $S su -s /bin/sh "$U" -c 'OLLAMA_HOST=127.0.0.1:11434 nohup ollama serve >> /tmp/ollama-serve.log 2>&1 &'
+      SL=$(mktemp -d); chown "$U" "$SL"; SL="$SL/serve.log"
+      $S su -s /bin/sh "$U" -c "OLLAMA_HOST=127.0.0.1:11434 nohup ollama serve >> $SL 2>&1 &"
       for i in $(seq 1 40); do up && break; sleep 1; done
     fi
-    up || { tail -n 3 /tmp/ollama-serve.log 2>/dev/null; echo 'Ollama was installed but does not answer on port 11434.'; exit 1; }
+    up || { [ -n "${SL:-}" ] && tail -n 3 "$SL" 2>/dev/null; echo 'Ollama was installed but does not answer on port 11434.'; exit 1; }
     echo 'Ollama is running (localhost only).'
     """
 

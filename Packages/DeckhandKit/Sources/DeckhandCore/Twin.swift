@@ -131,7 +131,7 @@ public enum Twin {
         let b64 = Data(helper.utf8).base64EncodedString()
         let args = ([action, container, id] + extra).map(ShellQuote.quote).joined(separator: " ")
         return "command -v docker >/dev/null 2>&1 || { echo '@@error docker is not available to this user'; exit 0; }; "
-            + "printf '%s' '\(b64)' | base64 -d > /tmp/deckhand-twin-\(id).py && python3 /tmp/deckhand-twin-\(id).py \(args) 2>&1; rm -f /tmp/deckhand-twin-\(id).py"
+            + "T=$(mktemp) && printf '%s' '\(b64)' | base64 -d > \"$T\" && python3 \"$T\" \(args) 2>&1; rm -f \"$T\""
     }
 
     public static func createCommand(container: String, id: String) -> String? { run("create", container: container, id: id) }

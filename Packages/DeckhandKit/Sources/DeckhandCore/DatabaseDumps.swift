@@ -200,19 +200,19 @@ public enum DatabaseDumps {
             return """
             \(exec) -d postgres -qc \(ShellQuote.quote("DROP DATABASE IF EXISTS \"\(scratch)\"")) >/dev/null 2>&1
             \(exec) -d postgres -qc \(ShellQuote.quote("CREATE DATABASE \"\(scratch)\"")) >/dev/null || { echo '@@failed could not create a scratch database'; exit 0; }
-            if \(restorePipe(db, into: scratch, file: dump)) 2>/tmp/dh-restore.err; then
+            E=$(mktemp); if \(restorePipe(db, into: scratch, file: dump)) 2>"$E"; then
               echo "@@tables $(\(exec) -d \(ShellQuote.quote(scratch)) -tAc "select count(*) from information_schema.tables where table_schema not in ('pg_catalog','information_schema')")"
-            else echo "@@failed $(tail -n 1 /tmp/dh-restore.err)"; fi
-            \(exec) -d postgres -qc \(ShellQuote.quote("DROP DATABASE IF EXISTS \"\(scratch)\"")) >/dev/null 2>&1; rm -f /tmp/dh-restore.err
+            else echo "@@failed $(tail -n 1 "$E")"; fi
+            \(exec) -d postgres -qc \(ShellQuote.quote("DROP DATABASE IF EXISTS \"\(scratch)\"")) >/dev/null 2>&1; rm -f "$E"
             """
         case .mysql:
             let exec = db.container.map { "docker exec -i \(ShellQuote.quote($0)) sh -c 'mysql -uroot -p\"${MYSQL_ROOT_PASSWORD:-$MARIADB_ROOT_PASSWORD}\" \"$@\"' sh" } ?? "mysql"
             return """
             \(exec) -e \(ShellQuote.quote("DROP DATABASE IF EXISTS `\(scratch)`; CREATE DATABASE `\(scratch)`")) || { echo '@@failed could not create a scratch database'; exit 0; }
-            if \(restorePipe(db, into: scratch, file: dump)) 2>/tmp/dh-restore.err; then
+            E=$(mktemp); if \(restorePipe(db, into: scratch, file: dump)) 2>"$E"; then
               echo "@@tables $(\(exec) -N -e \(ShellQuote.quote("select count(*) from information_schema.tables where table_schema='\(scratch)'")))"
-            else echo "@@failed $(tail -n 1 /tmp/dh-restore.err)"; fi
-            \(exec) -e \(ShellQuote.quote("DROP DATABASE IF EXISTS `\(scratch)`")); rm -f /tmp/dh-restore.err
+            else echo "@@failed $(tail -n 1 "$E")"; fi
+            \(exec) -e \(ShellQuote.quote("DROP DATABASE IF EXISTS `\(scratch)`")); rm -f "$E"
             """
         case .sqlite:
             return """
@@ -232,7 +232,7 @@ public enum DatabaseDumps {
             let live = ShellQuote.quote(db.location)
             return "cp -p \(live) \(ShellQuote.quote(db.location + ".pre-restore")) && gunzip -c \(f) > \(live).dh && mv \(live).dh \(live) && echo '@@restored'"
         }
-        return "if \(restorePipe(db, into: db.name, file: dump)) 2>/tmp/dh-restore.err; then echo '@@restored'; else echo \"@@failed $(tail -n 1 /tmp/dh-restore.err)\"; fi; rm -f /tmp/dh-restore.err"
+        return "E=$(mktemp); if \(restorePipe(db, into: db.name, file: dump)) 2>\"$E\"; then echo '@@restored'; else echo \"@@failed $(tail -n 1 \"$E\")\"; fi; rm -f \"$E\""
     }
 
     public static func newJobID() -> String { String(UUID().uuidString.prefix(8)).lowercased() }
