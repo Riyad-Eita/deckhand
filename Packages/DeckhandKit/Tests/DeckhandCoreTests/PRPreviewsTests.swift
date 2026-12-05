@@ -97,9 +97,9 @@ struct PRPreviewsTests {
             git push -q ../remote.git HEAD:refs/pull/7/head
             echo two > index.html; git commit -qam two; git push -q ../remote.git HEAD:refs/pull/8/head
             """)
-        func prs(_ list: [(Int, String)]) async throws {
+        func prs(_ list: [(Int, String)], forks: Set<Int> = []) async throws {
             let sha = { (n: Int) in "sha-\(n)" }
-            let json = "[" + list.map { #"{"number":\#($0.0),"headRefOid":"\#(sha($0.0))","title":"\#($0.1)","url":"https://github.com/acme/shop/pull/\#($0.0)","headRefName":"b\#($0.0)"}"# }.joined(separator: ",") + "]"
+            let json = "[" + list.map { #"{"number":\#($0.0),"headRefOid":"\#(sha($0.0))","title":"\#($0.1)","url":"https://github.com/acme/shop/pull/\#($0.0)","headRefName":"b\#($0.0)","isCrossRepository":\#(forks.contains($0.0))}"# }.joined(separator: ",") + "]"
             try json.write(toFile: h + "/prs.json", atomically: true, encoding: .utf8)
         }
         try await prs([(8, "Dark mode"), (7, "New checkout")])
@@ -141,6 +141,27 @@ struct PRPreviewsTests {
         _ = try await sh(PRPreviews.rebuildCommand(slug: "acme-shop", number: 7)!)
         let rebuilt = try await status { r in r.previews.first.map { ($0.started ?? 0) > (second.previews[0].started ?? 0) && $0.status == .ready } ?? false }
         #expect(rebuilt?.previews.first?.status == .ready)
+
+        // Pull requests from forks are never built, not even on request; a running preview of one is removed.
+        try await prs([(9, "Totally harmless"), (7, "New checkout")], forks: [9])
+        _ = try await sh("python3 \(PRPreviews.directory)/prev.py tick")
+        _ = try await sh(PRPreviews.rebuildCommand(slug: "acme-shop", number: 9)!)
+        let withFork = try #require(try await status { $0.previews.first { $0.number == 9 }?.status == .failed })
+        #expect(withFork.previews.first { $0.number == 9 }?.error?.contains("fork") == true)
+        #expect(withFork.previews.first { $0.number == 7 }?.status == .ready, "the repository's own one stays")
+        try await prs([(7, "New checkout")], forks: [7])
+        _ = try await sh("python3 \(PRPreviews.directory)/prev.py tick")
+        let forked = try #require(try await status { $0.previews.first?.status == .failed })
+        #expect(forked.previews.first?.error?.contains("fork") == true)
+        #expect(!fm.fileExists(atPath: h + "/pid-deckhand-pr-acme-shop-7"), "its container is gone")
+        let dockerCalls = try String(contentsOfFile: h + "/docker-calls", encoding: .utf8)
+        #expect(!dockerCalls.contains("acme-shop:9") && !dockerCalls.contains("pr-9"), "nothing of the fork ran")
+
+        // An older checker on the server is replaced when the app reads the status.
+        _ = try await sh("echo '# old' >> \(PRPreviews.directory)/prev.py")
+        #expect(try await sh(PRPreviews.statusCommand).contains("@@updated"))
+        #expect(!(try await sh(PRPreviews.statusCommand)).contains("@@updated"), "only when it differs")
+        #expect(try await sh("cat \(PRPreviews.directory)/prev.py") == PRPreviews.script + "\n")
 
         // Turning it off removes everything, the cron line last.
         #expect(try await sh(PRPreviews.dropCommand(slug: "acme-shop")!).contains("@@dropping"))
