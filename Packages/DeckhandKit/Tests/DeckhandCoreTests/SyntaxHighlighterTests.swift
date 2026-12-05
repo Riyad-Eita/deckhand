@@ -104,12 +104,14 @@ import Testing
     @Test func largeFileIsFast() {
         let line = "    let value = compute(\"key\", 42) // comment with words"
         let lines = Array(repeating: Substring(line), count: 20_000)
-        let start = Date()
+        // CPU time of this thread, not wall time: other tests and a busy machine don't count against it.
+        let start = clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID)
         let t = H.highlight(lines, language: H.swift)
+        let seconds = Double(clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID) - start) / 1e9
         #expect(t.count == 20_000)
-        // Hosted CI runners are shared and run debug builds several times slower than a Mac.
+        // Hosted CI runners run debug builds several times slower than a Mac.
         let limit = ProcessInfo.processInfo.environment["CI"] == nil ? 2.0 : 30.0
-        #expect(Date().timeIntervalSince(start) < limit)
+        #expect(seconds < limit)
     }
 
     @Test func searchFindsAllMatchesCaseInsensitive() {

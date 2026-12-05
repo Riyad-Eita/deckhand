@@ -363,7 +363,7 @@ public actor SSHConnection: StreamingShell {
                 progress?(Int64(offset))
             }
         }
-        let r = try await run("mv -f -- \(ShellQuote.quote(part)) \(ShellQuote.quote(path))", timeout: .seconds(30))
+        let r = try await run(RemoteFiles.commitUploadCommand(part: part, to: path), timeout: .seconds(30))
         guard r.exitCode == 0 else {
             _ = try? await run("rm -f -- \(ShellQuote.quote(part))", timeout: .seconds(10))
             throw ToolError.failed(r.stderr.isEmpty ? "Couldn't save \(path)" : r.stderr)
