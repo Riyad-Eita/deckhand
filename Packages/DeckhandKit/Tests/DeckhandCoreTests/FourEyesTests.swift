@@ -29,15 +29,32 @@ struct FourEyesTests {
             (["@@request \(request)"] + decisions + ["@@now \(now)", "@@me me"]).joined(separator: "\n")
         }
         #expect(FourEyes.decision(out([]), policy: policy) == .waiting)
-        #expect(FourEyes.decision(out([#"@@decision anna anna {"ok":true,"device":"Pixel 9"}"#]), policy: policy) == .approved(by: "anna", device: "Pixel 9"))
-        #expect(FourEyes.decision(out([#"@@decision ben ben {"ok":false,"note":"not now"}"#]), policy: policy) == .denied(by: "ben", note: "not now"))
+        #expect(FourEyes.decision(out([#"@@decision anna 1100 anna {"ok":true,"device":"Pixel 9"}"#]), policy: policy) == .approved(by: "anna", device: "Pixel 9"))
+        #expect(FourEyes.decision(out([#"@@decision ben 1100 ben {"ok":false,"note":"not now"}"#]), policy: policy) == .denied(by: "ben", note: "not now"))
         // The requester's own file, a file named after someone else, and someone not on the list don't count.
-        #expect(FourEyes.decision(out([#"@@decision me me {"ok":true}"#]), policy: policy) == .waiting)
-        #expect(FourEyes.decision(out([#"@@decision me anna {"ok":true}"#]), policy: policy) == .waiting)
-        #expect(FourEyes.decision(out([#"@@decision carl carl {"ok":true}"#]), policy: policy) == .waiting)
+        #expect(FourEyes.decision(out([#"@@decision me 1100 me {"ok":true}"#]), policy: policy) == .waiting)
+        #expect(FourEyes.decision(out([#"@@decision me 1100 anna {"ok":true}"#]), policy: policy) == .waiting)
+        #expect(FourEyes.decision(out([#"@@decision carl 1100 carl {"ok":true}"#]), policy: policy) == .waiting)
         #expect(FourEyes.decision(out([], now: 1000 + 31 * 60), policy: policy) == .expired)
         #expect(FourEyes.decision(out([], request: "anna 1000"), policy: policy) == .invalid, "not my request")
         #expect(FourEyes.decision("@@now 1\n@@me me", policy: policy) == .invalid)
+    }
+
+    /// One deny stops the action whatever order the files come in; a decision written after the request expired
+    /// doesn't count.
+    @Test func denyWinsAndLateDecisionsDontCount() {
+        func out(_ decisions: [String], now: Int = 1200) -> String {
+            (["@@request me 1000"] + decisions + ["@@now \(now)", "@@me me"]).joined(separator: "\n")
+        }
+        let approve = #"@@decision anna 1100 anna {"ok":true,"device":"Pixel 9"}"#
+        let deny = #"@@decision ben 1150 ben {"ok":false,"note":"not now"}"#
+        #expect(FourEyes.decision(out([approve, deny]), policy: policy) == .denied(by: "ben", note: "not now"))
+        #expect(FourEyes.decision(out([deny, approve]), policy: policy) == .denied(by: "ben", note: "not now"))
+        let late = #"@@decision anna 2900 anna {"ok":true,"device":"Pixel 9"}"#   // 31 minutes after the request
+        #expect(FourEyes.decision(out([late], now: 2950), policy: policy) == .expired)
+        #expect(FourEyes.decision(out([#"@@decision anna 2800 anna {"ok":true}"#], now: 2950), policy: policy) == .approved(by: "anna", device: ""),
+                "written in time, read later")
+        #expect(FourEyes.decision(out([#"@@decision anna x anna {"ok":true}"#]), policy: policy) == .waiting, "no time, no approval")
     }
 
     @Test func pendingAndLogParsing() {
@@ -81,10 +98,12 @@ struct FourEyesTests {
         #expect(try await sh(FourEyes.requestCommand(id: id, command: "again", reason: "", device: "", where: "~", store: store)).contains("@@exists"))
         var p = policy; p.approvers = ["someone-else"]
         #expect(FourEyes.decision(try await sh(FourEyes.checkCommand(id: id, store: store)), policy: p) == .waiting)
-        #expect(try await sh(FourEyes.decideCommand(id: id, approve: true, device: "iPhone", store: store)).contains("@@own"), "no approving your own request")
+        #expect(try await sh(FourEyes.decideCommand(id: id, approve: true, device: "iPhone", minutes: 30, store: store)).contains("@@own"), "no approving your own request")
         // A decision file written by the requester themself doesn't approve it.
         try #"{"ok":true}"#.write(toFile: "\(store)/a-\(id)-someone-else.json", atomically: true, encoding: .utf8)
-        #expect(FourEyes.decision(try await sh(FourEyes.checkCommand(id: id, store: store)), policy: p) == .waiting)
+        let check = try await sh(FourEyes.checkCommand(id: id, store: store))
+        #expect(FourEyes.decision(check, policy: p) == .waiting)
+        #expect(check.range(of: "@@decision \(me) [0-9]+ someone-else \\{", options: .regularExpression) != nil, "owner, time, named user")
         #expect(FourEyes.parsePending(try await sh(FourEyes.pendingCommand(store: store)), policy: p).isEmpty)
 
         _ = try await sh(FourEyes.ranCommand(id: id, ok: true, store: store))
