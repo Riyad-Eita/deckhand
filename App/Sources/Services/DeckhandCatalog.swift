@@ -188,11 +188,14 @@ private struct PortListView: View {
     var body: some View {
         VStack(spacing: 0) {
             ForEach(Array(ports.enumerated()), id: \.offset) { i, p in
-                HStack(spacing: 12) {
-                    Text(p.port).font(Theme.mono.weight(.semibold)).frame(width: 64, alignment: .leading)
-                    Text(p.process).lineLimit(1)
+                AdaptiveStack(spacing: 12) {
+                    HStack(spacing: 12) {
+                        Text(p.port).font(Theme.mono.weight(.semibold)).fixedSize().frame(minWidth: 64, alignment: .leading)
+                        Text(p.process).lineLimit(1)
+                    }
                     Spacer(minLength: 6)
-                    Text(p.address).font(.caption.monospaced()).foregroundStyle(p.address.hasPrefix("127.") || p.address == "::1" ? Color.secondary : Theme.warn)
+                    Text(p.address).font(.caption.monospaced()).lineLimit(1).minimumScaleFactor(0.7)
+                        .foregroundStyle(p.address.hasPrefix("127.") || p.address == "::1" ? Color.secondary : Theme.warn)
                 }
                 .padding(.vertical, 6)
                 .accessibilityElement(children: .combine)

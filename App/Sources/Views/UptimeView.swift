@@ -148,7 +148,7 @@ private struct CheckRow: View {
                 VStack(alignment: .trailing, spacing: 2) {
                     if let last = check.last {
                         Text(resultText(last))
-                            .font(.subheadline.monospacedDigit()).foregroundStyle(last.ok ? Color.primary : Color.red)
+                            .font(.subheadline.monospacedDigit()).foregroundStyle(last.ok ? Color.primary : Theme.bad)
                     }
                     if let up = check.uptime {
                         Text("\((up * 100).formatted(.number.precision(.fractionLength(up == 1 || up == 0 ? 0 : 1)))) %").font(.caption).foregroundStyle(.secondary)
@@ -163,8 +163,11 @@ private struct CheckRow: View {
             }
             if check.results.count > 1 { Sparkline(results: Array(check.results.suffix(60))).frame(height: 28) }
             if check.isUp == false {
-                Button(action: investigate) { Label("Investigate with an agent", systemImage: "sparkle.magnifyingglass") }
-                    .font(.footnote).buttonStyle(.borderless)
+                Button(action: investigate) {
+                    Label("Investigate with an agent", systemImage: "sparkle.magnifyingglass")
+                        .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                }
+                .font(.footnote).buttonStyle(.borderless)
             }
         }
         .padding(.vertical, 4)

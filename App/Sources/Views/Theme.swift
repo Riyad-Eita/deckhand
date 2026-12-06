@@ -37,6 +37,27 @@ enum Theme {
     }
 }
 
+/// Side by side, and one under the other at the accessibility text sizes, where side by side squeezes words into
+/// broken lines ("4:20 P / M", "Build- / ing").
+struct AdaptiveStack<Content: View>: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    var spacing: CGFloat?
+    @ViewBuilder var content: Content
+
+    init(spacing: CGFloat? = nil, @ViewBuilder content: () -> Content) {
+        self.spacing = spacing
+        self.content = content()
+    }
+
+    var body: some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: spacing))
+        layout { content }
+            .frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : nil, alignment: .leading)
+    }
+}
+
 struct StatusDot: View {
     let state: Connections.State
     var body: some View {

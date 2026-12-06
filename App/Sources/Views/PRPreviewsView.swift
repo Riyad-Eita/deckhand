@@ -149,15 +149,17 @@ private struct PreviewRow: View {
     let preview: PRPreviews.Preview
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("#\(String(preview.number))").font(.body.monospacedDigit()).foregroundStyle(.secondary)
-                Text(preview.title).font(.body.weight(.medium)).lineLimit(2)
+            AdaptiveStack {
+                HStack(alignment: .firstTextBaseline) {
+                    Text("#\(String(preview.number))").font(.body.monospacedDigit()).foregroundStyle(.secondary)
+                    Text(preview.title).font(.body.weight(.medium)).lineLimit(3)
+                }
                 Spacer(minLength: 8)
                 PreviewStatusPill(status: preview.status)
             }
             HStack(spacing: 6) {
                 if let b = preview.branch { Text(b).lineLimit(1) }
-                if let sha = preview.sha { Text(String(sha.prefix(7))).monospaced() }
+                if let sha = preview.sha { Text(String(sha.prefix(7))).monospaced().fixedSize() }
                 if let link = preview.link { Text(link.replacingOccurrences(of: "https://", with: "")).lineLimit(1) }
             }
             .font(.caption).foregroundStyle(.secondary)
@@ -175,7 +177,7 @@ struct PreviewStatusPill: View {
         case .failed: (Text("Failed"), Theme.bad)
         case .waiting: (Text("Waiting"), .secondary)
         }
-        text.font(.caption2.weight(.semibold)).foregroundStyle(color)
+        text.font(.caption2.weight(.semibold)).foregroundStyle(color).lineLimit(1).fixedSize()
             .padding(.horizontal, 7).padding(.vertical, 3)
             .background(color.opacity(0.13), in: Capsule())
     }
