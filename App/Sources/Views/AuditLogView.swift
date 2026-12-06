@@ -111,12 +111,14 @@ private struct AuditRow: View {
     var body: some View {
         let r = entry.record
         VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 6) {
-                Text(entry.user).font(.subheadline.weight(.semibold))
-                Text("·").foregroundStyle(.secondary)
-                Text(r.engine).font(.subheadline).foregroundStyle(.secondary)
-                Spacer()
-                Text(entry.date.formatted(date: .omitted, time: .shortened)).font(.caption).foregroundStyle(.secondary)
+            AdaptiveStack(spacing: 6) {
+                HStack(spacing: 6) {
+                    Text(entry.user).font(.subheadline.weight(.semibold))
+                    Text("·").foregroundStyle(.secondary)
+                    Text(r.engine).font(.subheadline).foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
+                Text(entry.date.formatted(date: .omitted, time: .shortened)).font(.caption).foregroundStyle(.secondary).fixedSize()
             }
             Label {
                 Text(r.detail.isEmpty ? r.kind : r.detail).font(Theme.monoSmall).lineLimit(3)
