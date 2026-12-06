@@ -27274,6 +27274,16 @@
         }
       }
     },
+    "The process list couldn't be read on this server.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Prozessliste konnte auf diesem Server nicht gelesen werden."
+          }
+        }
+      }
+    },
     "The provider answered %lld.": {
       "localizations": {
         "de": {
