@@ -28,6 +28,21 @@ public enum ShellQuote {
         "'" + s.replacingOccurrences(of: "'", with: "'\\''") + "'"
     }
 
+    /// `bash -lc command` (or `bash -c` when `login` is false), stopped after `seconds` with exit code 124. Uses
+    /// `timeout` where the server has it (GNU coreutils, BusyBox); macOS has none, so there a short perl script does the
+    /// same: it stops the command's whole process group, first with TERM, then with KILL. Starts from `sh`, so it works
+    /// whatever the account's login shell is.
+    public static func limited(_ command: String, seconds: Int, login: Bool = true) -> String {
+        let bash = login ? "bash -lc" : "bash -c"
+        let perl = #"my $t=shift; my $p=fork; defined $p or exit 127; if(!$p){setpgrp(0,0); exec @ARGV or exit 127} "#
+            + #"$SIG{ALRM}=sub{kill "TERM",-$p; for(1..50){last if waitpid($p,1)>0; select(undef,undef,undef,0.1)} kill "KILL",-$p; exit 124}; "#
+            + #"alarm $t; waitpid($p,0); exit($? & 127 ? 128+($? & 127) : $? >> 8)"#
+        let script = #"if command -v timeout >/dev/null 2>&1; then exec timeout -k 5 "$0" \#(bash) "$1"; "#
+            + #"elif command -v perl >/dev/null 2>&1; then exec perl -e '\#(perl)' "$0" \#(bash) "$1"; "#
+            + #"else exec \#(bash) "$1"; fi"#
+        return "sh -c \(quote(script)) \(seconds) \(quote(command))"
+    }
+
     /// A shell test that passes when `file` (a shell word, e.g. `"$F"`) is safe to append to in a folder other accounts
     /// can write to: not a symlink, and if it exists, a file of this account with a single link. Another account can't
     /// plant a link to one of ours there and make us write into it. GNU/BusyBox or BSD `stat`.
