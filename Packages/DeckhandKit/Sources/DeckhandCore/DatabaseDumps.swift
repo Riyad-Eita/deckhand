@@ -4,6 +4,15 @@ import Foundation
 /// access) or inside Docker containers — with a retention, a push on failure, a test restore into a scratch
 /// database, and a confirmed real restore. Dumps land in `~/.deckhand/db/dumps`, which the restic backups pick up.
 public enum DatabaseDumps {
+    /// Body of a `sh -c '…' sh <args>` inside a MySQL/MariaDB container: runs `tool` as root with the root password
+    /// from the container's environment in a private option file. Never `-p<password>`: container processes show up in
+    /// `ps` on the host, for every account. The arguments after `sh` are passed on.
+    static func mysqlRootInContainer(_ tool: String, _ options: String = "") -> String {
+        "umask 077; f=$(mktemp) || exit 1; "
+            + "printf \"[client]\\npassword=%s\\n\" \"${MYSQL_ROOT_PASSWORD:-$MARIADB_ROOT_PASSWORD}\" > \"$f\"; "
+            + "\(tool) --defaults-extra-file=\"$f\" -uroot\(options.isEmpty ? "" : " " + options) \"$@\"; r=$?; rm -f \"$f\"; exit $r"
+    }
+
     static let dir = "$HOME/.deckhand/db"
 
     public enum Engine: String, Sendable, Hashable, Codable { case postgres, mysql, sqlite }
@@ -55,7 +64,7 @@ public enum DatabaseDumps {
           *postgres*|*postgis*|*timescale*)
             docker exec "$c" sh -c 'psql -X -U "${POSTGRES_USER:-postgres}" -d postgres -qtA -c "select datname from pg_database where datallowconn and not datistemplate"' 2>/dev/null | grep -vE '^$' | while read -r d; do printf '@@db postgres\tdocker:%s\t%s\n' "$c" "$d"; done ;;
           *mysql*|*mariadb*)
-            docker exec "$c" sh -c 'mysql -uroot -p"${MYSQL_ROOT_PASSWORD:-$MARIADB_ROOT_PASSWORD}" -N -e "show databases"' 2>/dev/null | grep -vE '^(information_schema|performance_schema|mysql|sys)$' | while read -r d; do printf '@@db mysql\tdocker:%s\t%s\n' "$c" "$d"; done ;;
+            docker exec "$c" sh -c '\#(mysqlRootInContainer("mysql", "-N -e \"show databases\""))' sh 2>/dev/null | grep -vE '^(information_schema|performance_schema|mysql|sys)$' | while read -r d; do printf '@@db mysql\tdocker:%s\t%s\n' "$c" "$d"; done ;;
         esac
       done
     fi
@@ -81,7 +90,7 @@ public enum DatabaseDumps {
         case (.postgres, nil): return "pg_dump --clean --if-exists -d \(n) | gzip"
         case (.postgres, let c?): return "docker exec \(ShellQuote.quote(c)) sh -c 'pg_dump -U \"${POSTGRES_USER:-postgres}\" --clean --if-exists -d \"$1\"' sh \(n) | gzip"
         case (.mysql, nil): return "mysqldump --single-transaction --routines \(n) | gzip"
-        case (.mysql, let c?): return "docker exec \(ShellQuote.quote(c)) sh -c 'mysqldump -uroot -p\"${MYSQL_ROOT_PASSWORD:-$MARIADB_ROOT_PASSWORD}\" --single-transaction --routines \"$1\"' sh \(n) | gzip"
+        case (.mysql, let c?): return "docker exec \(ShellQuote.quote(c)) sh -c '\(mysqlRootInContainer("mysqldump", "--single-transaction --routines"))' sh \(n) | gzip"
         case (.sqlite, _):
             let f = ShellQuote.quote(db.location)
             return "{ if command -v sqlite3 >/dev/null 2>&1; then t=$(mktemp); sqlite3 \(f) \".backup '$t'\" && cat \"$t\"; rm -f \"$t\"; else cat \(f); fi; } | gzip"
@@ -95,7 +104,7 @@ public enum DatabaseDumps {
         case (.postgres, nil): return "\(z) | psql -q -v ON_ERROR_STOP=1 -d \(t) >/dev/null"
         case (.postgres, let c?): return "\(z) | docker exec -i \(ShellQuote.quote(c)) sh -c 'psql -q -v ON_ERROR_STOP=1 -U \"${POSTGRES_USER:-postgres}\" -d \"$1\"' sh \(t) >/dev/null"
         case (.mysql, nil): return "\(z) | mysql \(t)"
-        case (.mysql, let c?): return "\(z) | docker exec -i \(ShellQuote.quote(c)) sh -c 'mysql -uroot -p\"${MYSQL_ROOT_PASSWORD:-$MARIADB_ROOT_PASSWORD}\" \"$1\"' sh \(t)"
+        case (.mysql, let c?): return "\(z) | docker exec -i \(ShellQuote.quote(c)) sh -c '\(mysqlRootInContainer("mysql"))' sh \(t)"
         case (.sqlite, _): return "\(z) > \(t)"
         }
     }
@@ -206,7 +215,7 @@ public enum DatabaseDumps {
             \(exec) -d postgres -qc \(ShellQuote.quote("DROP DATABASE IF EXISTS \"\(scratch)\"")) >/dev/null 2>&1; rm -f "$E"
             """
         case .mysql:
-            let exec = db.container.map { "docker exec -i \(ShellQuote.quote($0)) sh -c 'mysql -uroot -p\"${MYSQL_ROOT_PASSWORD:-$MARIADB_ROOT_PASSWORD}\" \"$@\"' sh" } ?? "mysql"
+            let exec = db.container.map { "docker exec -i \(ShellQuote.quote($0)) sh -c '\(mysqlRootInContainer("mysql"))' sh" } ?? "mysql"
             return """
             \(exec) -e \(ShellQuote.quote("DROP DATABASE IF EXISTS `\(scratch)`; CREATE DATABASE `\(scratch)`")) || { echo '@@failed could not create a scratch database'; exit 0; }
             E=$(mktemp); if \(restorePipe(db, into: scratch, file: dump)) 2>"$E"; then
