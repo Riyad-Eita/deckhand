@@ -43,6 +43,19 @@ struct MacControlTests {
         #expect(MacControl.outcome(try run(MacControl.screenshotCommand, env: env)) == .failed("screen"))
     }
 
+    @Test func clipboardFolderIsPrivate() throws {
+        let home = FileManager.default.temporaryDirectory.appendingPathComponent("mc-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: home, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: home) }
+        // An existing, open folder is closed again.
+        try FileManager.default.createDirectory(at: home.appendingPathComponent(".deckhand/clip"), withIntermediateDirectories: true,
+                                                attributes: [.posixPermissions: 0o755])
+        #expect(MacControl.outcome(try run(MacControl.prepareClipboardCommand, env: ["HOME": home.path, "PATH": "/usr/bin:/bin"])) == .ok)
+        let mode = try FileManager.default.attributesOfItem(atPath: home.appendingPathComponent(".deckhand/clip").path)[.posixPermissions] as? Int
+        #expect(mode == 0o700)
+        #expect(MacControl.clipboardFolder.hasPrefix("~/"))
+    }
+
     @Test func checkedReportsSuccessAndFailure() throws {
         #expect(MacControl.outcome(try run(MacControl.checked("true", failure: "x"))) == .ok)
         #expect(MacControl.outcome(try run(MacControl.checked("false", failure: "shortcut"))) == .failed("shortcut"))

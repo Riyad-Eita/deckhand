@@ -40,6 +40,11 @@ public enum MacControl {
         return checked("open -a \(ShellQuote.quote(t))", failure: "app")
     }
 
+    /// The clipboard text goes up as a file into this folder of the user's own (mode 700), never into the shared /tmp:
+    /// it may be a password.
+    public static let clipboardFolder = "~/.deckhand/clip"
+    public static let prepareClipboardCommand = "umask 077; mkdir -p \"$HOME/.deckhand/clip\" && chmod 700 \"$HOME/.deckhand/clip\" && echo @@ok"
+
     /// Text onto the Mac's clipboard (sent through stdin, never on the command line).
     public static let clipboardCommand = "pbcopy && echo @@ok || echo \"@@err clipboard\""
 
