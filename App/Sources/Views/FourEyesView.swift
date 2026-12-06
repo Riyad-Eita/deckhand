@@ -329,7 +329,7 @@ enum FourEyesWatch {
                 let content = UNMutableNotificationContent()
                 content.title = String(localized: "\(r.user) needs your approval on \(server.displayName)")
                 content.body = r.command
-                content.sound = .default
+                content.sound = Quiet.notificationSound
                 content.threadIdentifier = "four-eyes"
                 try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "four-eyes-\(r.id)", content: content, trigger: nil))
             }

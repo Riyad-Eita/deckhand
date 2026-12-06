@@ -24,7 +24,7 @@ enum CostAlerts {
         content.body = state == .over
             ? String(localized: "\(money(r.soFar)) so far this month; your budget is \(money(budget(r.provider))).")
             : String(localized: "At this rate the month costs \(money(r.monthly)); your budget is \(money(budget(r.provider))).")
-        content.sound = .default
+        content.sound = Quiet.notificationSound
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: key, content: content, trigger: nil))
     }
 

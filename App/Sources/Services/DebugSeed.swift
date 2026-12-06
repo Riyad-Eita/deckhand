@@ -255,6 +255,8 @@ enum DebugSeed {
             // The Keychain survives reinstalls: forget model keys and the home card choice too.
             if env["DECKHAND_SEED_APIKEY"] == nil { AppSettings.shared.apiKey = "" }
             UserDefaults.standard.removeObject(forKey: "home.agentCardDismissed")
+            // Hands-free is a switch the user flips, so a test that flipped it must not hand it on to the next one.
+            if HandsFree.shared.enabled { HandsFree.shared.enabled = false }
             // Tests start past the onboarding, whatever an earlier test left in the simulator. A test that wants it
             // sets DECKHAND_SEED_ONBOARDING=1 or passes `-onboarding.done NO` (launch arguments win).
             if env["DECKHAND_SEED_ONBOARDING"] == "1" { UserDefaults.standard.removeObject(forKey: "onboarding.done") }
