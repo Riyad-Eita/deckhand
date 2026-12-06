@@ -34,6 +34,7 @@ struct ServerDashboardView: View {
     @State private var seedSkills = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "skills"
     @State private var seedPRs = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "pullRequests"
     @State private var seedActions = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "actions"
+    @State private var seedProcesses = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "processes"
     #endif
 
     var body: some View {
@@ -75,15 +76,15 @@ struct ServerDashboardView: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("dashboard.vault")
+                        Divider().padding(.leading, 58)
+                        NavigationLink {
+                            ProcessesView(server: server)
+                        } label: {
+                            ManageRow(title: "Processes", subtitle: "What uses CPU and memory; end stuck processes", symbol: "cpu")
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("dashboard.processes")
                         if !isMac {   // Linux only: systemd, /proc, apt, ufw …
-                            Divider().padding(.leading, 58)
-                            NavigationLink {
-                                ProcessesView(server: server)
-                            } label: {
-                                ManageRow(title: "Processes", subtitle: "What uses CPU and memory; end stuck processes", symbol: "cpu")
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("dashboard.processes")
                             Divider().padding(.leading, 58)
                             NavigationLink {
                                 PackageUpdatesView(server: server)
@@ -542,6 +543,7 @@ struct ServerDashboardView: View {
         .navigationDestination(isPresented: $seedSkills) { SkillsView(server: server) }
         .navigationDestination(isPresented: $seedPRs) { PullRequestsView(server: server) }
         .navigationDestination(isPresented: $seedActions) { ActionsView(server: server) }
+        .navigationDestination(isPresented: $seedProcesses) { ProcessesView(server: server) }
         .navigationDestination(isPresented: $seedSessions) { CLISessionsView(server: server) { _ in } }
         #endif
     }

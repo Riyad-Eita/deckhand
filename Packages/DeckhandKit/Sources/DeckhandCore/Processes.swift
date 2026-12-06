@@ -38,15 +38,31 @@ public struct ProcessSnapshot: Sendable, Hashable {
 public enum ProcessSort: String, CaseIterable, Sendable { case cpu, memory, name }
 
 public enum Processes {
-    /// Two samples of /proc/*/stat one second apart, then ps for users and command lines.
-    public static let command = [
-        "echo \"@@me $(id -un) $(getconf CLK_TCK 2>/dev/null || echo 100) $(nproc 2>/dev/null || grep -c ^processor /proc/cpuinfo) $(getconf PAGESIZE 2>/dev/null || echo 4096)\"",
-        "grep MemTotal /proc/meminfo",
-        "echo @@a; cat /proc/[0-9]*/stat 2>/dev/null",
-        "sleep 1",
-        "echo @@b; cat /proc/[0-9]*/stat 2>/dev/null",
-        "echo @@ps; ps -eww -o pid=,user:32=,etimes=,args= 2>/dev/null || true",
-    ].joined(separator: "; ")
+    /// Two samples of /proc/*/stat one second apart, then ps for users and command lines. On a Mac (no /proc) two `ps`
+    /// samples are written as the same stat lines: CPU time in 1/100 s and memory in 4 KiB pages.
+    public static let command = """
+    if [ "$(uname -s)" = Darwin ]; then
+    echo "@@me $(id -un) 100 $(sysctl -n hw.ncpu) 4096"
+    echo "MemTotal: $(( $(sysctl -n hw.memsize) / 1024 )) kB"
+    \(macSample("@@a")); sleep 1; \(macSample("@@b"))
+    echo @@ps; ps -A -ww -o pid=,user=,etime=,args= | awk '\(secondsFunction) { e = secs($3); $3 = e; print }'
+    else
+    echo "@@me $(id -un) $(getconf CLK_TCK 2>/dev/null || echo 100) $(nproc 2>/dev/null || grep -c ^processor /proc/cpuinfo) $(getconf PAGESIZE 2>/dev/null || echo 4096)"
+    grep MemTotal /proc/meminfo
+    echo @@a; cat /proc/[0-9]*/stat 2>/dev/null
+    sleep 1
+    echo @@b; cat /proc/[0-9]*/stat 2>/dev/null
+    echo @@ps; ps -eww -o pid=,user:32=,etimes=,args= 2>/dev/null || true
+    fi
+    """
+
+    /// awk: `[[dd-]hh:]mm:ss[.cc]` → seconds.
+    static let secondsFunction = #"function secs(t,  d, p, n, s, i) { d = 0; i = index(t, "-"); if (i) { d = substr(t, 1, i - 1); t = substr(t, i + 1) }; n = split(t, p, ":"); s = 0; for (i = 1; i <= n; i++) s = s * 60 + p[i]; return d * 86400 + s }"#
+
+    /// One `ps` sample on macOS as /proc/PID/stat lines (pid, (name), state, ppid, … utime at field 14, rss at 24).
+    static func macSample(_ marker: String) -> String {
+        #"echo \#(marker); ps -A -o pid=,ppid=,state=,time=,rss=,comm= | awk '\#(secondsFunction) { c = $6; for (i = 7; i <= NF; i++) c = c " " $i; sub(/.*\//, "", c); printf "%d (%s) %s %d 0 0 0 0 0 0 0 0 0 %d 0 0 0 0 0 0 0 0 0 %d\n", $1, c, substr($3, 1, 1), $2, secs($4) * 100, $5 / 4 }'"#
+    }
 
     /// Fields of one /proc/PID/stat line. The name sits in parentheses and may itself contain spaces or `)`.
     struct Stat { var pid: Int; var name: String; var state: String; var ppid: Int; var ticks: Int; var rssPages: Int }
@@ -88,7 +104,10 @@ public enum Processes {
         }
         guard !me.isEmpty, !second.isEmpty else { return nil }
         // Our own probe (the shell running this command, its timeout wrapper and ps) isn't interesting.
-        let ownProbe = { (args: String) in args.contains("/proc/[0-9]*/stat") || args.hasPrefix("ps -eww -o pid=,user:32=") }
+        let ownProbe = { (args: String) in
+            args.contains("/proc/[0-9]*/stat") || args.hasPrefix("ps -eww -o pid=,user:32=") || args.hasPrefix("ps -A -")
+                || args.contains("@@me ") || args.contains("command -v timeout") || args.contains("alarm $t")
+        }
         let rows = second.values.filter { !ownProbe(ps[$0.pid]?.args ?? "") }.map { s -> ProcessInfoRow in
             let delta = first[s.pid].map { max(0, s.ticks - $0) } ?? 0
             let cpu = Double(delta) / hz / interval * 100
