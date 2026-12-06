@@ -66,7 +66,7 @@ public enum Twin {
 
     /// The server-side helper (python3, standard library): clone, check, remove.
     static let helper = #"""
-    import json, subprocess, sys, time
+    import json, os, subprocess, sys, tempfile, time
     def sh(args, **kw): return subprocess.run(args, capture_output=True, text=True, **kw)
     def out(k, v): print("@@" + k + " " + (v if isinstance(v, str) else json.dumps(v)), flush=True)
     action, cid, tid = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -98,14 +98,22 @@ public enum Twin {
             elif m.get("Type") == "bind":
                 # Bind mounts are the real files on the host: the twin gets them read-only so it can't change them.
                 args += ["-v", m["Source"] + ":" + m["Destination"] + ":ro"]
-        for e in cfg.get("Env") or []: args += ["-e", e]
+        # The environment goes through a private file (mode 600), not -e arguments: those show up in `ps` for every
+        # account, and environments hold passwords. A value with a line break can't go into an env file.
+        fd, envfile = tempfile.mkstemp(prefix="deckhand-twin-env-")
+        with os.fdopen(fd, "w") as f:
+            for e in cfg.get("Env") or []:
+                if "\n" in e: args += ["-e", e]
+                else: f.write(e + "\n")
+        args += ["--env-file", envfile]
         if cfg.get("User"): args += ["--user", cfg["User"]]
         if cfg.get("WorkingDir"): args += ["-w", cfg["WorkingDir"]]
         if cfg.get("Entrypoint"): args += ["--entrypoint", cfg["Entrypoint"][0]]
         args.append(cfg["Image"])
         if cfg.get("Entrypoint") and len(cfg["Entrypoint"]) > 1: args += cfg["Entrypoint"][1:]
         args += cfg.get("Cmd") or []
-        r = sh(args)
+        try: r = sh(args)
+        finally: os.unlink(envfile)
         if r.returncode: out("error", r.stderr.strip()[-300:]); cleanup(); sys.exit(0)
         out("copied", copied); out("created", T); sys.exit(0)
     if action == "check":
