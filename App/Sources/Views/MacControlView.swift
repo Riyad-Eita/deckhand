@@ -120,7 +120,7 @@ struct MacControlView: View {
             let r = try await conn.run(MacControl.screenshotCommand, timeout: .seconds(30))
             guard MacControl.outcome(r.stdout) == .ok else { problem = message(for: "screen"); return }
             let data = try await conn.download(MacControl.shotPath, maxBytes: 20_000_000)
-            _ = try? await conn.run("rm -f \(MacControl.shotPath)", timeout: .seconds(10))
+            _ = try? await conn.run(MacControl.removeShotCommand, timeout: .seconds(10))
             screenshot = UIImage(data: data)
         } catch { problem = error.localizedDescription }
     }
@@ -130,7 +130,12 @@ struct MacControlView: View {
         status = nil; problem = nil
         do {
             let conn = try await connections.connection(for: server)
-            let path = try await conn.upload(Data(clip.utf8), named: "deckhand-clip.txt", into: "/tmp") { _ in }
+            // A private folder, and SFTP only: the text may be a password, so it never goes over a command line.
+            guard MacControl.outcome(try await conn.run(MacControl.prepareClipboardCommand, timeout: .seconds(10)).stdout) == .ok else {
+                problem = message(for: "folder"); return
+            }
+            let path = try await conn.upload(Data(clip.utf8), named: "clip.txt", into: MacControl.clipboardFolder,
+                                             commandLineFallback: false) { _ in }
             let q = ShellQuote.quote(path)
             let r = try await conn.run("\(MacControl.clipboardCommand) < \(q); rm -f \(q)", timeout: .seconds(15))
             switch MacControl.outcome(r.stdout) {
