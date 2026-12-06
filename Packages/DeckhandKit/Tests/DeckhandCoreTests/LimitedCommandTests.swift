@@ -81,3 +81,25 @@ struct MacServerStatsTests {
     }
     #endif
 }
+
+#if os(macOS)
+/// Processes on a Mac as a server: `ps` samples written as /proc stat lines.
+struct MacProcessesTests {
+    @Test func listsThisMacsProcesses() async throws {
+        let busy = Process()
+        busy.executableURL = URL(fileURLWithPath: "/usr/bin/yes")
+        busy.standardOutput = FileHandle.nullDevice
+        try busy.run()
+        defer { busy.terminate() }
+        let r = try await LocalShell().run(Processes.command, timeout: .seconds(30))
+        let snap = try #require(Processes.parse(r.stdout), "\(r.stderr)")
+        #expect(snap.cores > 0 && snap.memTotalKB > 1_000_000 && !snap.me.isEmpty)
+        let yes = try #require(snap.processes.first { $0.pid == Int(busy.processIdentifier) })
+        #expect(yes.name == "yes" && yes.user == snap.me && yes.cpu > 20, "\(yes)")
+        #expect(yes.rssKB > 0 && (yes.elapsed ?? -1) >= 0)
+        let launchd = try #require(snap.processes.first { $0.pid == 1 })
+        #expect(launchd.name == "launchd" && launchd.user == "root" && (launchd.elapsed ?? 0) > 60)
+        #expect(!snap.processes.contains { $0.command.hasPrefix("ps -A") }, "the probe lists itself")
+    }
+}
+#endif

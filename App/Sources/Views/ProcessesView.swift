@@ -148,7 +148,7 @@ struct ProcessesView: View {
             let conn = try await connections.connection(for: server)
             let r = try await conn.run(Processes.command, timeout: .seconds(30))
             guard let s = Processes.parse(r.stdout) else {
-                throw ToolError.failed(String(localized: "This server doesn't offer /proc — the process list works on Linux servers."))
+                throw ToolError.failed(String(localized: "The process list couldn't be read on this server."))
             }
             snapshot = s
             if error != nil && notice == nil { error = nil }
