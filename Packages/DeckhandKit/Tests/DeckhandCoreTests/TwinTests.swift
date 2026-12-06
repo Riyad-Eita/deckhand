@@ -73,8 +73,11 @@ struct TwinTests {
         try inspect.write(toFile: home + "/inspect.json", atomically: true, encoding: .utf8)
         let docker = """
         #!/usr/bin/env python3
-        import json, sys
+        import json, os, stat, sys
         open("\(home)/calls", "a").write(json.dumps(sys.argv[1:]) + "\\n")
+        if "--env-file" in sys.argv:
+            f = sys.argv[sys.argv.index("--env-file") + 1]
+            json.dump({"path": f, "mode": oct(stat.S_IMODE(os.stat(f).st_mode)), "text": open(f).read()}, open("\(home)/envfile", "w"))
         if sys.argv[1:3] == ["inspect", "shop-web-1"]: print(open("\(home)/inspect.json").read())
         """
         try docker.write(toFile: bin + "/docker", atomically: true, encoding: .utf8)
@@ -96,7 +99,12 @@ struct TwinTests {
         #expect(Array(run.suffix(5)) == ["nginx:1.29-alpine", "--quiet", "nginx", "-g", "daemon off;"])
         #expect(run.contains("\(twin)-0:/usr/share/nginx/html"))
         #expect(run.contains("/etc/shop:/etc/nginx/conf.d:ro"), "bind mounts are the real files: read-only")
-        #expect(run.contains("B=two words") && run.contains("101") && run.contains("/docker-entrypoint.sh"))
+        #expect(run.contains("101") && run.contains("/docker-entrypoint.sh"))
+        // The environment (passwords, tokens) never goes on the command line: a private env file, removed afterwards.
+        #expect(!run.contains { $0.contains("A=1") || $0.contains("B=two words") })
+        let env = try JSONDecoder().decode([String: String].self, from: Data(contentsOf: URL(fileURLWithPath: home + "/envfile")))
+        #expect(env["text"] == "A=1\nB=two words\n" && env["mode"] == "0o600")
+        #expect(!FileManager.default.fileExists(atPath: env["path"] ?? "/"), "env file removed")
         #expect(!run.contains("-p") && !run.contains("--publish") && !run.contains("8080"), "no published ports")
         #expect(run[run.firstIndex(of: "--network")! + 1] == "\(twin)-net")
         let command = try #require(Twin.createCommand(container: "shop-web-1", id: id))
