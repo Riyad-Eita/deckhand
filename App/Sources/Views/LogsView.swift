@@ -27,7 +27,8 @@ struct LogsView: View {
                     }
                 }
             } footer: {
-                Text("Files you can read under /var/log and in your home folder. " + Logs.journalHint)
+                // One localized sentence (the hint in DeckhandCore is English only).
+                Text("Files you can read under /var/log and in your home folder. Only your own journal entries are visible. Add your user to the 'adm' or 'systemd-journal' group (sudo usermod -aG adm $USER) to read system logs.")
             }
         }
         .overlay { if loading && sources.isEmpty { ProgressView() } }

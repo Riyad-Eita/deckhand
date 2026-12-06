@@ -11000,6 +11000,16 @@
         }
       }
     },
+    "Files you can read under /var/log and in your home folder. Only your own journal entries are visible. Add your user to the 'adm' or 'systemd-journal' group (sudo usermod -aG adm $USER) to read system logs.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien, die du unter /var/log und in deinem Home-Ordner lesen kannst. Du siehst nur deine eigenen Journal-Einträge. Füge deinen Benutzer der Gruppe „adm“ oder „systemd-journal“ hinzu (sudo usermod -aG adm $USER), um Systemlogs zu lesen."
+          }
+        }
+      }
+    },
     "Fill in %@.": {
       "localizations": {
         "de": {
@@ -13630,6 +13640,16 @@
         }
       }
     },
+    "It may have been removed in another window.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vielleicht wurde er in einem anderen Fenster entfernt."
+          }
+        }
+      }
+    },
     "It replaces your current reply.": {
       "localizations": {
         "de": {
@@ -15410,6 +15430,16 @@
         }
       }
     },
+    "More": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehr"
+          }
+        }
+      }
+    },
     "More for %@": {
       "localizations": {
         "de": {
@@ -15850,6 +15880,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Neue Aufgabe hier"
+          }
+        }
+      }
+    },
+    "New Window": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Fenster"
           }
         }
       }
@@ -18160,6 +18200,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "In Deckhand öffnen"
+          }
+        }
+      }
+    },
+    "Open in New Window": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In neuem Fenster öffnen"
           }
         }
       }
