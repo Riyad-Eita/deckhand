@@ -39,3 +39,42 @@ struct LimitedCommandTests {
         #expect(slow.exitCode == 124, "\(slow)")
     }
 }
+
+/// The dashboard's numbers on a Mac as a server (no /proc there).
+struct MacServerStatsTests {
+    @Test func parsesAPercentageForCPU() throws {
+        let s = try #require(ServerStats.parse("""
+        @@cpupct
+        12.5
+        @@mem
+        MemTotal: 16777216 kB
+        MemAvailable: 8388608 kB
+        SwapTotal: 2097152 kB
+        SwapFree: 1048576 kB
+        @@load
+         1.50 1.25 1.00
+        @@uptime
+        3600
+        @@cores
+        8
+        @@df
+        Filesystem 1024-blocks Used Available Capacity Mounted on
+        /dev/disk3s1s1 482797652 300000000 182797652 3% /
+        /dev/disk5s1 1000000 400000 600000 40% /Volumes/Backup Disk
+        """))
+        #expect(s.cpu == 0.125 && s.cores == 8 && s.load.0 == 1.5 && s.uptime == 3600)
+        #expect(s.memUsedFraction == 0.5)
+        #expect(s.disks.map(\.mount) == ["/", "/Volumes/Backup Disk"])
+    }
+
+    #if os(macOS)
+    @Test func probesThisMac() async throws {
+        let r = try await LocalShell().run(ServerStats.probeCommand, timeout: .seconds(30))
+        let s = try #require(ServerStats.parse(r.stdout), "\(r.stdout)\n\(r.stderr)")
+        #expect(s.cores > 0 && s.memTotalKB > 1_000_000 && s.memAvailableKB > 0 && s.memAvailableKB < s.memTotalKB)
+        #expect(s.uptime > 0 && s.load.0 >= 0 && (0...1).contains(s.cpu))
+        let root = try #require(s.disks.first { $0.mount == "/" })
+        #expect(root.usedFraction > 0.05, "the start volume counts the whole container")
+    }
+    #endif
+}

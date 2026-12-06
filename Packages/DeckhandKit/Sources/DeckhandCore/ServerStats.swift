@@ -1,6 +1,6 @@
 import Foundation
 
-/// A snapshot of a Linux server's health, gathered with one command (no agent needed on the server).
+/// A snapshot of a Linux server's (or a Mac's) health, gathered with one command (no agent needed on the server).
 public struct ServerStats: Sendable, Hashable {
     public struct Disk: Sendable, Hashable, Identifiable {
         public var mount: String
@@ -66,14 +66,27 @@ public struct ServerStats: Sendable, Hashable {
         h.combine(cpu); h.combine(memAvailableKB); h.combine(uptime); h.combine(disks)
     }
 
-    /// Two /proc/stat samples half a second apart, memory, load, uptime, cores and real filesystems.
+    /// Two /proc/stat samples half a second apart, memory, load, uptime, cores and real filesystems. On a Mac (no /proc)
+    /// the same sections come from `top`, `vm_stat` and `sysctl`, with CPU as a percentage (`@@cpupct`) and the start
+    /// volume's used space counted for the whole APFS container, as Finder shows it.
     public static let probeCommand = """
+    if [ "$(uname -s)" = Darwin ]; then
+    echo '@@cpupct'; top -l 2 -n 0 -s 1 2>/dev/null | awk '/^CPU usage/ { u = $3; s = $5 } END { sub("%", "", u); sub("%", "", s); print u + s }'
+    echo '@@mem'; vm_stat | awk -v ps="$(sysctl -n hw.pagesize)" -v t="$(sysctl -n hw.memsize)" \\
+      '/^Pages (free|inactive|speculative|purgeable):/ { a += $NF } END { printf "MemTotal: %d kB\\nMemAvailable: %d kB\\n", t / 1024, a * ps / 1024 }'
+    sysctl -n vm.swapusage | awk '{ t = $3; f = $9; sub("M", "", t); sub("M", "", f); printf "SwapTotal: %d kB\\nSwapFree: %d kB\\n", t * 1024, f * 1024 }'
+    echo '@@load'; sysctl -n vm.loadavg | tr -d '{}'
+    echo '@@uptime'; echo $(( $(date +%s) - $(sysctl -n kern.boottime | sed 's/^{ sec = \\([0-9]*\\).*/\\1/') ))
+    echo '@@cores'; sysctl -n hw.ncpu
+    echo '@@df'; df -P -k / /Volumes/* 2>/dev/null | awk 'NR == 1 || (!seen[$1]++ && $2 > 0) { if ($6 == "/") $3 = $2 - $4; print }'
+    else
     echo '@@cpu1'; head -1 /proc/stat; sleep 0.5; echo '@@cpu2'; head -1 /proc/stat
     echo '@@mem'; grep -E '^(MemTotal|MemAvailable|SwapTotal|SwapFree):' /proc/meminfo
     echo '@@load'; cat /proc/loadavg
     echo '@@uptime'; cut -d' ' -f1 /proc/uptime
     echo '@@cores'; nproc 2>/dev/null || grep -c ^processor /proc/cpuinfo
     echo '@@df'; df -P -k -x tmpfs -x devtmpfs -x overlay -x squashfs -x efivarfs 2>/dev/null
+    fi
     """
 
     public static func parse(_ output: String) -> ServerStats? {
@@ -92,9 +105,13 @@ public struct ServerStats: Sendable, Hashable {
             let total = v.reduce(0, +)
             return (total - idle, total)
         }
-        guard let a = cpuTimes("cpu1"), let b = cpuTimes("cpu2") else { return nil }
-        let dt = b.total - a.total
-        let cpu = dt > 0 ? max(0, min(1, (b.busy - a.busy) / dt)) : 0
+        let cpu: Double
+        if let a = cpuTimes("cpu1"), let b = cpuTimes("cpu2") {
+            let dt = b.total - a.total
+            cpu = dt > 0 ? max(0, min(1, (b.busy - a.busy) / dt)) : 0
+        } else if let line = sections["cpupct"]?.first, let pct = Double(line) {
+            cpu = max(0, min(1, pct / 100))
+        } else { return nil }
 
         var mem: [String: Int64] = [:]
         for line in sections["mem"] ?? [] {
