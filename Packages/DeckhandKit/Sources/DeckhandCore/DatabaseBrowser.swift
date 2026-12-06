@@ -24,7 +24,7 @@ public enum DatabaseBrowser {
         case (.postgres, nil): return feed + "psql -X -q -v ON_ERROR_STOP=1 --csv -d \(n) 2>&1"
         case (.postgres, let c?): return feed + "docker exec -i \(ShellQuote.quote(c)) sh -c 'psql -X -q -v ON_ERROR_STOP=1 --csv -U \"${POSTGRES_USER:-postgres}\" -d \"$1\"' sh \(n) 2>&1"
         case (.mysql, nil): return feed + "mysql -B \(n) 2>&1"
-        case (.mysql, let c?): return feed + "docker exec -i \(ShellQuote.quote(c)) sh -c 'mysql -B -uroot -p\"${MYSQL_ROOT_PASSWORD:-$MARIADB_ROOT_PASSWORD}\" \"$1\"' sh \(n) 2>&1"
+        case (.mysql, let c?): return feed + "docker exec -i \(ShellQuote.quote(c)) sh -c '\(DatabaseDumps.mysqlRootInContainer("mysql", "-B"))' sh \(n) 2>&1"
         case (.sqlite, _): return feed + "sqlite3 -csv -header \(allowWrites ? "" : "-readonly ")\(ShellQuote.quote(db.location)) 2>&1"
         }
     }
