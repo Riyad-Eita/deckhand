@@ -103,3 +103,31 @@ struct MacProcessesTests {
     }
 }
 #endif
+
+/// Logs on any server: following a file ends at its limit even where there's no `timeout` (a Mac).
+struct PortableLogsTests {
+    @Test func followEndsAtItsLimit() async throws {
+        let file = FileManager.default.temporaryDirectory.appending(path: "follow-\(UUID().uuidString.prefix(6)).log").path
+        try "old\n".write(toFile: file, atomically: true, encoding: .utf8)
+        defer { try? FileManager.default.removeItem(atPath: file) }
+        let start = Date()
+        let r = try await LocalShell().run("(sleep 1; echo new >> '\(file)') & " + Logs.followCommand(.file(path: file, size: 4), seconds: 3),
+                                           timeout: .seconds(30))
+        #expect(r.stdout == "new\n", "\(r)")
+        #expect(r.exitCode == 0)
+        #expect(Date().timeIntervalSince(start) < 15)
+    }
+
+    #if os(macOS)
+    @Test func findsLogFilesOnThisMac() async throws {
+        let dir = FileManager.default.homeDirectoryForCurrentUser.appending(path: "dh-logs-\(UUID().uuidString.prefix(6))").path
+        try FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(atPath: dir) }
+        try "hello\n".write(toFile: dir + "/app.log", atomically: true, encoding: .utf8)
+        let r = try await LocalShell().run(Logs.discoverCommand, timeout: .seconds(60))
+        let sources = Logs.parseSources(r.stdout)
+        #expect(sources.contains { if case .file(let p, let size) = $0 { p == dir + "/app.log" && size == 6 } else { false } }, "\(r.stdout)")
+        #expect(!sources.contains { if case .journal = $0 { true } else { false } })
+    }
+    #endif
+}
