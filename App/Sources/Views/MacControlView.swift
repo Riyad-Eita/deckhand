@@ -120,7 +120,7 @@ struct MacControlView: View {
             let r = try await conn.run(MacControl.screenshotCommand, timeout: .seconds(30))
             guard MacControl.outcome(r.stdout) == .ok else { problem = message(for: "screen"); return }
             let data = try await conn.download(MacControl.shotPath, maxBytes: 20_000_000)
-            _ = try? await conn.run("rm -f \(MacControl.shotPath)", timeout: .seconds(10))
+            _ = try? await conn.run(MacControl.removeShotCommand, timeout: .seconds(10))
             screenshot = UIImage(data: data)
         } catch { problem = error.localizedDescription }
     }

@@ -3,12 +3,20 @@ import Foundation
 /// Small things on a Mac that was added as a server, over SSH as the signed-in user: a screenshot, a Shortcut, an
 /// app or link, text to the clipboard, staying awake. Each command prints `@@ok` or `@@err <reason>` lines.
 public enum MacControl {
-    /// Where the screenshot lands on the Mac (read and removed by the app).
-    public static let shotPath = "/tmp/deckhand-screen.jpg"
+    /// Where the screenshot lands on the Mac, relative to the login's home (SFTP and commands start there); read and
+    /// removed by the app. Not in /tmp: that folder is shared by every account on the Mac, and a picture of the screen
+    /// written there with the usual umask could be read by the others.
+    public static let shotPath = ".deckhand/screen.jpg"
 
-    /// A JPEG of the main display. Needs Screen Recording permission for remote logins on the Mac.
+    /// A JPEG of the main display, readable only by the signed-in user. Needs Screen Recording permission for remote
+    /// logins on the Mac.
     public static let screenshotCommand =
-        "rm -f \(shotPath); screencapture -x -t jpg -D 1 \(shotPath) 2>&1 | tail -n 1; if [ -s \(shotPath) ]; then echo @@ok; else echo '@@err screen'; fi"
+        "umask 077; mkdir -p \"$HOME/.deckhand\" && f=\"$HOME/\(shotPath)\" && rm -f \"$f\" && "
+        + "{ screencapture -x -t jpg -D 1 \"$f\" 2>&1 | tail -n 1; }; "
+        + "if [ -s \"$f\" ] && [ ! -L \"$f\" ]; then echo @@ok; else echo '@@err screen'; fi"
+
+    /// Removes the screenshot once the app has it.
+    public static let removeShotCommand = "rm -f \"$HOME/\(shotPath)\""
 
     /// The user's Shortcuts, one per line.
     public static let listShortcutsCommand = "shortcuts list 2>/dev/null"
