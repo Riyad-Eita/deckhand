@@ -101,8 +101,10 @@ final class AccessibilityAuditUITests: XCTestCase {
         try audit(app, screen)
     }
 
-    // Known contrast findings (#457) and the audit's unconfirmed "text clipped" reports on these screens.
-    private func known() { XCTExpectFailure("#457: contrast of small status text and badges", strict: false) }
+    // The audit reports frames about 45 pt off on these screens, so it reads "text clipped" and contrast at the wrong
+    // place (measured in the screenshots: status text ≥ 5.2:1). The prompt bubble's white on blue waits for a design
+    // decision (#457).
+    private func known() { XCTExpectFailure("#457: offset audit frames; prompt bubble contrast pending", strict: false) }
 
     func testFourEyes() throws { known(); try seededScreen("fourEyes", "DECKHAND_SEED_FOUREYES", waitFor: "fourEyes.approve") }
     func testAuditLog() throws { known(); try seededScreen("audit", "DECKHAND_SEED_AUDIT", waitFor: "systemctl reload nginx") }

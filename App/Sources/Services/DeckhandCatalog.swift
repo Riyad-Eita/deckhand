@@ -54,9 +54,9 @@ enum DeckhandCatalog {
 
 private func statusColor(_ s: String?) -> Color {
     switch s?.lowercased() {
-    case "critical", "failed", "error", "down": .red
-    case "warning", "degraded", "starting", "activating": .orange
-    case "ok", "running", "active", "up", "healthy": .green
+    case "critical", "failed", "error", "down": Theme.bad
+    case "warning", "degraded", "starting", "activating": Theme.warn
+    case "ok", "running", "active", "up", "healthy": Theme.ok
     default: .secondary
     }
 }
@@ -134,8 +134,8 @@ private struct LogExcerptView: View {
 
     private func color(_ l: String) -> Color {
         let u = l.uppercased()
-        if u.contains("ERROR") || u.contains("CRIT") || u.contains("FATAL") || u.contains("EMERG") || u.contains("PANIC") { return .red }
-        if u.contains("WARN") { return .orange }
+        if u.contains("ERROR") || u.contains("CRIT") || u.contains("FATAL") || u.contains("EMERG") || u.contains("PANIC") { return Theme.bad }
+        if u.contains("WARN") { return Theme.warn }
         if u.contains("DEBUG") { return .secondary }
         return .primary
     }
@@ -192,7 +192,7 @@ private struct PortListView: View {
                     Text(p.port).font(Theme.mono.weight(.semibold)).frame(width: 64, alignment: .leading)
                     Text(p.process).lineLimit(1)
                     Spacer(minLength: 6)
-                    Text(p.address).font(.caption.monospaced()).foregroundStyle(p.address.hasPrefix("127.") || p.address == "::1" ? Color.secondary : Color.orange)
+                    Text(p.address).font(.caption.monospaced()).foregroundStyle(p.address.hasPrefix("127.") || p.address == "::1" ? Color.secondary : Theme.warn)
                 }
                 .padding(.vertical, 6)
                 .accessibilityElement(children: .combine)

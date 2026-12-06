@@ -171,8 +171,8 @@ struct PreviewStatusPill: View {
     var body: some View {
         let (text, color): (Text, Color) = switch status {
         case .building: (Text("Building"), Theme.accent)
-        case .ready: (Text("Live"), .green)
-        case .failed: (Text("Failed"), .red)
+        case .ready: (Text("Live"), Theme.ok)
+        case .failed: (Text("Failed"), Theme.bad)
         case .waiting: (Text("Waiting"), .secondary)
         }
         text.font(.caption2.weight(.semibold)).foregroundStyle(color)

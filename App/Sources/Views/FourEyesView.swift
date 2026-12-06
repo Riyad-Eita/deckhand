@@ -88,7 +88,7 @@ struct FourEyesView: View {
                         Text(r.created.formatted(.relative(presentation: .named))).font(.caption).foregroundStyle(.secondary)
                     }
                     Text(r.command).font(Theme.mono).textSelection(.enabled)
-                    Text([r.reason, r.device, r.folder].filter { !$0.isEmpty }.joined(separator: " · ")).font(.caption).foregroundStyle(.orange)
+                    Text([r.reason, r.device, r.folder].filter { !$0.isEmpty }.joined(separator: " · ")).font(.caption).foregroundStyle(Theme.warn)
                     HStack {
                         Button { Task { await decide(r, approve: true) } } label: {
                             HStack { if busy == r.id { ProgressView() }; Text("Approve") }.frame(maxWidth: .infinity)
@@ -96,7 +96,7 @@ struct FourEyesView: View {
                         .buttonStyle(.borderedProminent)
                         .accessibilityIdentifier("fourEyes.approve")
                         Button("Deny", role: .destructive) { denying = r }
-                            .buttonStyle(.bordered)
+                            .buttonStyle(.bordered).tint(Theme.bad)
                             .accessibilityIdentifier("fourEyes.deny")
                     }
                     .disabled(busy != nil)
@@ -114,7 +114,7 @@ struct FourEyesView: View {
             LabeledContent("Requests expire after", value: Duration.seconds(p.minutes * 60).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated)))
             if !setup.member {
                 Label("This account (\(setup.me)) isn't part of four-eyes yet, so its risky steps are refused. Change the rules to add it, then sign in again.", systemImage: "person.fill.questionmark")
-                    .font(.footnote).foregroundStyle(.orange)
+                    .font(.footnote).foregroundStyle(Theme.warn)
             }
             Button("Change the rules") { editing = true }.accessibilityIdentifier("fourEyes.edit")
             Button("Turn off", role: .destructive) {
@@ -147,7 +147,7 @@ struct FourEyesView: View {
         switch event { case "requested": "hand.raised"; case "approved": "checkmark.seal"; case "denied": "xmark.seal"; case "ran": "play.circle"; default: "exclamationmark.circle" }
     }
     static func color(_ event: String) -> Color {
-        switch event { case "approved", "ran": .green; case "denied", "failed": .red; default: .secondary }
+        switch event { case "approved", "ran": Theme.ok; case "denied", "failed": Theme.bad; default: .secondary }
     }
     static func sentence(_ e: FourEyes.LogEntry) -> String {
         switch e.event {
