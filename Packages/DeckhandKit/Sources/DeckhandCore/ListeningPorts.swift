@@ -11,8 +11,9 @@ public enum ListeningPorts {
         public var id: Int { port }
     }
 
-    /// `ss`, else `netstat` (BusyBox), else the kernel's own tables — works on minimal systems too.
-    public static let command = "ss -ltnpH 2>/dev/null || netstat -ltnp 2>/dev/null || netstat -ltn 2>/dev/null || cat /proc/net/tcp /proc/net/tcp6 2>/dev/null"
+    /// `ss`, else `netstat` (BusyBox), else the kernel's own tables — works on minimal systems too. On a Mac `lsof`
+    /// (the account's own programs, which is where dev servers run).
+    public static let command = "[ \"$(uname -s)\" = Darwin ] && { lsof -nP -iTCP -sTCP:LISTEN 2>/dev/null; true; } || ss -ltnpH 2>/dev/null || netstat -ltnp 2>/dev/null || netstat -ltn 2>/dev/null || cat /proc/net/tcp /proc/net/tcp6 2>/dev/null"
 
     public static func parse(_ output: String, hiding: Set<Int> = []) -> [Port] {
         var byPort: [Int: Port] = [:]
@@ -29,11 +30,13 @@ public enum ListeningPorts {
                 byPort[port] = p
                 continue
             }
-            let local = f[3]
+            // lsof: "node 4242 me 23u IPv4 0x… 0t0 TCP 127.0.0.1:3000 (LISTEN)" — the program comes first.
+            let lsof = f.count >= 10 && f.last == "(LISTEN)" && f[f.count - 3] == "TCP"
+            let local = lsof ? f[f.count - 2] : f[3]
             guard let colon = local.lastIndex(of: ":"), let port = Int(local[local.index(after: colon)...]), !hiding.contains(port) else { continue }
             let address = String(local[..<colon])
             let loopback = address.hasPrefix("127.") || address == "[::1]" || address == "::1"
-            let process = line.range(of: #"users:\(\("([^"]+)""#, options: .regularExpression)
+            let process = lsof ? f[0].replacingOccurrences(of: "\\x20", with: " ") : line.range(of: #"users:\(\("([^"]+)""#, options: .regularExpression)
                 .map { String(line[$0]).replacingOccurrences(of: "users:((\"", with: "").replacingOccurrences(of: "\"", with: "") }
                 ?? f.last.flatMap { last in last.range(of: #"^\d+/\S+$"#, options: .regularExpression).map { _ in String(last.split(separator: "/").last ?? "") } }
             if var existing = byPort[port] {
