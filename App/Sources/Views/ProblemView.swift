@@ -23,13 +23,17 @@ struct ProblemView: View {
 
     var body: some View {
         if compact {
-            Label {
+            // Not a Label: at the accessibility sizes a list row reflows a Label's text around the icon and indents the
+            // second paragraph.
+            AdaptiveStack(spacing: 8) {
+                Image(systemName: symbol).foregroundStyle(.red).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(problem.message).foregroundStyle(.red)
                     Text(problem.suggestion).foregroundStyle(.secondary)
                     details
                 }
-            } icon: { Image(systemName: symbol).foregroundStyle(.red) }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
             .font(.footnote)
         } else {
             VStack(spacing: 10) {
