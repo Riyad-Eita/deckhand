@@ -871,7 +871,7 @@ struct UserBubble: View {
         .foregroundStyle(.white)
         .tint(.white)
         .padding(.horizontal, 14).padding(.vertical, 10)
-        .background(Theme.userBubble.opacity(dimmed ? 0.7 : 1), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(dimmed ? Theme.userBubbleDimmed : Theme.userBubble, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .environment(\.colorScheme, .dark)   // code blocks and tables on the bubble keep their contrast
     }
 }

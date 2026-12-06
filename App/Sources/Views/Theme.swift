@@ -11,7 +11,10 @@ enum Theme {
     /// Card surface that sits on grouped backgrounds in light and dark mode.
     static let card = Color(uiColor: .secondarySystemGroupedBackground)
     static let hairline = Color.primary.opacity(0.08)
-    static let userBubble = Color.accentColor
+    /// The prompt bubble keeps one deep brand blue in both modes: white text on it passes 4.5:1, which the lighter
+    /// dark-mode accent does not. Queued prompts use a calm slate instead of fading the bubble, for the same reason.
+    static let userBubble = dynamic(light: 0x3566E0, dark: 0x3566E0)
+    static let userBubbleDimmed = dynamic(light: 0x5A6FA8, dark: 0x5A6FA8)
     static let codeBackground = Color.primary.opacity(0.05)
 
     /// Status colors for text, badges and small marks: a darker shade in light mode and a lighter one in dark mode,

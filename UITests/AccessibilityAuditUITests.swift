@@ -102,9 +102,8 @@ final class AccessibilityAuditUITests: XCTestCase {
     }
 
     // The audit reports frames about 45 pt off on these screens, so it reads "text clipped" and contrast at the wrong
-    // place (measured in the screenshots: status text ≥ 5.2:1). The prompt bubble's white on blue waits for a design
-    // decision (#457).
-    private func known() { XCTExpectFailure("#457: offset audit frames; prompt bubble contrast pending", strict: false) }
+    // place (measured in the screenshots: status text ≥ 5.2:1, prompt bubble 5.1:1).
+    private func known() { XCTExpectFailure("#457: offset audit frames", strict: false) }
 
     func testFourEyes() throws { known(); try seededScreen("fourEyes", "DECKHAND_SEED_FOUREYES", waitFor: "fourEyes.approve") }
     func testAuditLog() throws { known(); try seededScreen("audit", "DECKHAND_SEED_AUDIT", waitFor: "systemctl reload nginx") }
