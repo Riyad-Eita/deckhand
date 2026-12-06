@@ -393,6 +393,7 @@ private struct StatusWidgetLinks: ViewModifier {
 struct ServerRow: View {
     let server: Server
     let state: Connections.State
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Query private var servers: [Server]
     private var jumpName: String? {
         server.jumpHostID.flatMap { id in servers.first { $0.id == id }?.displayName }
@@ -413,17 +414,31 @@ struct ServerRow: View {
                     // Agents signed in on this server.
                     ForEach(AgentStatus.shared.clis(for: server), id: \.self) { BrandIcon(brand: $0.brand, size: 18) }
                 }
-                Text(jumpName.map { String(localized: "\(server.address) via \($0)") } ?? server.address)
+                Text(breakable(jumpName.map { String(localized: "\(server.address) via \($0)") } ?? server.address))
                     .font(Theme.monoSmall).foregroundStyle(.secondary)
-                    .lineLimit(1).truncationMode(.middle)   // a narrow sidebar must not hyphenate host names
+                    // A narrow sidebar must not hyphenate host names; at the largest sizes the address gets a second line.
+                    .lineLimit(typeSize.isAccessibilitySize ? 2 : 1).truncationMode(.middle)
+                // At the largest sizes the status goes under the address, so the address keeps the row's width.
+                if typeSize.isAccessibilitySize { status }
             }
             Spacer(minLength: 8)
-            HStack(spacing: 6) {
-                StatusDot(state: state)
-                Text(statusText).font(.caption).foregroundStyle(.secondary)
-            }
+            if !typeSize.isAccessibilitySize { status }
         }
         .padding(.vertical, 4)
+    }
+
+    /// At the largest sizes the address may take two lines: break after "@" and "." (zero-width spaces), never
+    /// inside a name with a hyphen.
+    private func breakable(_ address: String) -> String {
+        guard typeSize.isAccessibilitySize else { return address }
+        return address.replacingOccurrences(of: "@", with: "@\u{200B}").replacingOccurrences(of: ".", with: ".\u{200B}")
+    }
+
+    private var status: some View {
+        HStack(spacing: 6) {
+            StatusDot(state: state)
+            Text(statusText).font(.caption).foregroundStyle(.secondary)
+        }
     }
 
     private var statusText: String {
