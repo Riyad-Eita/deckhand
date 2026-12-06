@@ -133,7 +133,7 @@ public enum Docker {
     }
 
     public static func followLogsCommand(container: String, seconds: Int = 600) -> String {
-        "timeout \(seconds) docker logs -f --tail 0 --timestamps \(ShellQuote.quote(container)) 2>&1 || true"
+        ShellQuote.limited("docker logs -f --tail 0 --timestamps \(ShellQuote.quote(container)) 2>&1", seconds: seconds, login: false) + " || true"
     }
 
     public static func composeCommand(_ action: ComposeAction, project: ComposeProject) -> String {

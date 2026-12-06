@@ -35,6 +35,7 @@ struct ServerDashboardView: View {
     @State private var seedPRs = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "pullRequests"
     @State private var seedActions = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "actions"
     @State private var seedProcesses = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "processes"
+    @State private var seedLogs = ProcessInfo.processInfo.environment["DECKHAND_SEED_SCREEN"] == "logs"
     #endif
 
     var body: some View {
@@ -100,14 +101,15 @@ struct ServerDashboardView: View {
                                 ManageRow(title: "Services", subtitle: "systemd: status, restart, logs", symbol: "gearshape.2")
                             }
                             .buttonStyle(.plain)
-                            Divider().padding(.leading, 58)
-                            NavigationLink {
-                                LogsView(server: server)
-                            } label: {
-                                ManageRow(title: "Logs", subtitle: "Journal and log files: follow, search, explain", symbol: "text.alignleft")
-                            }
-                            .buttonStyle(.plain)
                         }
+                        Divider().padding(.leading, 58)
+                        NavigationLink {
+                            LogsView(server: server)
+                        } label: {
+                            ManageRow(title: "Logs", subtitle: isMac ? "Log files: follow, search, explain" : "Journal and log files: follow, search, explain",
+                                      symbol: "text.alignleft")
+                        }
+                        .buttonStyle(.plain)
                         Divider().padding(.leading, 58)
                         NavigationLink {
                             DockerView(server: server)
@@ -544,6 +546,7 @@ struct ServerDashboardView: View {
         .navigationDestination(isPresented: $seedPRs) { PullRequestsView(server: server) }
         .navigationDestination(isPresented: $seedActions) { ActionsView(server: server) }
         .navigationDestination(isPresented: $seedProcesses) { ProcessesView(server: server) }
+        .navigationDestination(isPresented: $seedLogs) { LogsView(server: server) }
         .navigationDestination(isPresented: $seedSessions) { CLISessionsView(server: server) { _ in } }
         #endif
     }

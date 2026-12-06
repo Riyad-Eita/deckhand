@@ -45,12 +45,20 @@ public struct LogLine: Sendable, Hashable, Identifiable {
 }
 
 public enum Logs {
-    /// Readable log files under /var/log and the home folder, newest first, plus the journal.
+    /// Readable log files under /var/log and the home folder, newest first, plus the journal. On a Mac (BSD find, no
+    /// journal) also /Library/Logs and ~/Library/Logs; the rest of ~/Library stays out.
     public static let discoverCommand = """
+    if [ "$(uname -s)" = Darwin ]; then
+    { find /var/log /Library/Logs -maxdepth 3 -type f \\( -name '*.log' -o -name '*.err' -o -name '*.out' \\) -size +0 2>/dev/null
+      find ~/Library/Logs -maxdepth 3 -type f \\( -name '*.log' -o -name '*.txt' \\) -size +0 2>/dev/null
+      find ~ -maxdepth 4 -type f -name '*.log' -size +0 -not -path "$HOME/Library/*" -not -path '*/node_modules/*' -not -path '*/.cache/*' 2>/dev/null
+    } | while IFS= read -r f; do [ -r "$f" ] && stat -f '%m %z %N' "$f"; done | sort -rn | head -60
+    else
     command -v journalctl >/dev/null 2>&1 && echo '@@journal'
     { find /var/log -maxdepth 3 -type f -readable \\( -name '*.log' -o -name syslog -o -name messages -o -name '*.err' -o -name '*.out' \\) -size +0 -printf '%T@ %s %p\\n' 2>/dev/null
       find ~ -maxdepth 4 -type f -readable -name '*.log' -size +0 -not -path '*/node_modules/*' -not -path '*/.cache/*' -not -path '*/.vscode-server*' -printf '%T@ %s %p\\n' 2>/dev/null
     } | sort -rn | head -60
+    fi
     """
 
     public static func parseSources(_ output: String) -> [LogSource] {
@@ -78,14 +86,14 @@ public enum Logs {
         }
     }
 
-    /// Follows new lines; bounded so nothing keeps running on the server if the app disappears.
+    /// Follows new lines; bounded so nothing keeps running on the server if the app disappears (also on a Mac).
     public static func followCommand(_ source: LogSource, seconds: Int = 600) -> String {
         switch source {
         case .journal(let unit):
             let u = unit.map { " -u \(ShellQuote.quote($0))" } ?? ""
-            return "timeout \(seconds) journalctl -q --no-pager -o short-iso -f -n 0\(u) || true"
+            return ShellQuote.limited("journalctl -q --no-pager -o short-iso -f -n 0\(u)", seconds: seconds, login: false) + " || true"
         case .file(let path, _):
-            return "timeout \(seconds) tail -n 0 -F \(ShellQuote.quote(path)) 2>/dev/null || true"
+            return ShellQuote.limited("tail -n 0 -F \(ShellQuote.quote(path)) 2>/dev/null", seconds: seconds, login: false) + " || true"
         }
     }
 
