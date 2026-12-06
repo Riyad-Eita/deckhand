@@ -375,10 +375,11 @@ public actor SSHConnection: StreamingShell {
         return client
     }
 
-    /// Runs `command` with bash as a login shell so PATH matches what the user sees in a terminal.
+    /// Runs `command` with bash as a login shell so PATH matches what the user sees in a terminal, stopped after `timeout`
+    /// (on Linux and on a Mac, which has no `timeout` command).
     public func run(_ command: String, timeout: Duration) async throws -> CommandResult {
         let seconds = max(Int(timeout.components.seconds), 1)
-        return try await execute("timeout -k 5 \(seconds) bash -lc \(ShellQuote.quote(command))", seconds: seconds)
+        return try await execute(ShellQuote.limited(command, seconds: seconds), seconds: seconds)
     }
 
     /// Sends `command` exactly as it is, without a shell or time limit around it — for a forced command on the

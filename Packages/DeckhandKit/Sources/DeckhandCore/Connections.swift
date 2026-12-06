@@ -119,7 +119,7 @@ public enum ConnectionSync {
     /// Runs the sync on the server; the tokens go over the channel's stdin.
     public static func sync(_ connections: [(MCPConnection, token: String?)], on shell: any ChannelShell,
                             timeout seconds: Int = 180) async throws -> [String: [ServerCLI: Bool]] {
-        let channel = try await shell.openChannel("timeout -k 5 \(seconds) bash -c \(ShellQuote.quote(script(connections))) 2>&1")
+        let channel = try await shell.openChannel(ShellQuote.limited(script(connections), seconds: seconds, login: false) + " 2>&1")
         return try await run(connections, through: channel)
     }
 
