@@ -21,6 +21,10 @@ final class RunbookStore {
 
     init() {
         loading = true
+        #if DEBUG
+        // UI tests start empty: an earlier test's entries made rows ambiguous.
+        if ProcessInfo.processInfo.environment["DECKHAND_RESET"] == "1" { try? FileManager.default.removeItem(at: Self.file) }
+        #endif
         if let data = try? Data(contentsOf: Self.file), let list = try? JSONDecoder().decode([Runbook].self, from: data) { runbooks = list }
         #if DEBUG
         if ProcessInfo.processInfo.environment["DECKHAND_SEED_RUNBOOKS"] == "1" { runbooks = RunbookDemo.books }

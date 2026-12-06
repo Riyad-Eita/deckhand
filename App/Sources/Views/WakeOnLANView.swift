@@ -13,6 +13,10 @@ final class WakeStore {
     init() {
         loading = true
         #if DEBUG
+        // UI tests start empty: an earlier test's entries made rows ambiguous.
+        if ProcessInfo.processInfo.environment["DECKHAND_RESET"] == "1" { try? FileManager.default.removeItem(at: Self.file) }
+        #endif
+        #if DEBUG
         if let seed = ProcessInfo.processInfo.environment["DECKHAND_SEED_WAKE"], let list = try? JSONDecoder().decode([WakeOnLAN.Device].self, from: Data(seed.utf8)) {
             devices = list; loading = false; return
         }

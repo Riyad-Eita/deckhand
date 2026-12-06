@@ -20,6 +20,10 @@ final class HTTPStore {
 
     init() {
         loading = true
+        #if DEBUG
+        // UI tests start empty: an earlier test's entries made rows ambiguous.
+        if ProcessInfo.processInfo.environment["DECKHAND_RESET"] == "1" { try? FileManager.default.removeItem(at: Self.file) }
+        #endif
         if let data = try? Data(contentsOf: Self.file), let list = try? JSONDecoder().decode([HTTPClient.Collection].self, from: data) {
             collections = list
         }
