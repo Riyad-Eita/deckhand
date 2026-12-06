@@ -51,7 +51,7 @@ final class TaskNotifier: NSObject, UNUserNotificationCenterDelegate {
         let content = UNMutableNotificationContent()
         content.title = "\(app) \(version)"
         content.body = String(localized: String.LocalizationValue(AppStoreConnect.describe(state)))
-        content.sound = .default
+        content.sound = Quiet.notificationSound
         content.threadIdentifier = "appstore"
         center.add(UNNotificationRequest(identifier: "asc-\(app)-\(version)-\(state)", content: content, trigger: nil))
     }
@@ -60,7 +60,7 @@ final class TaskNotifier: NSObject, UNUserNotificationCenterDelegate {
         let content = UNMutableNotificationContent()
         content.title = title
         content.body = body
-        content.sound = .default
+        content.sound = Quiet.notificationSound
         content.userInfo = ["thread": thread.uuidString]
         content.threadIdentifier = thread.uuidString
         center.add(UNNotificationRequest(identifier: id, content: content, trigger: nil))
@@ -112,7 +112,7 @@ final class TaskNotifier: NSObject, UNUserNotificationCenterDelegate {
     nonisolated func userNotificationCenter(
         _ center: UNUserNotificationCenter, willPresent notification: UNNotification
     ) async -> UNNotificationPresentationOptions {
-        [.banner, .sound]
+        Quiet.isOn ? [.banner] : [.banner, .sound]
     }
 
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {

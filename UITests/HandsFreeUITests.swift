@@ -20,14 +20,26 @@ final class HandsFreeUITests: XCTestCase {
         XCTAssertTrue(read.waitForExistence(timeout: 5))
         let a = XCTAttachment(screenshot: app.screenshot()); a.name = "read-aloud-menu"; a.lifetime = .keepAlways; add(a)
         read.tap()
+        _ = read.waitForNonExistence(timeout: 5)
 
-        app.buttons["chat.attach"].tap()
-        let toggle = app.switches["chat.handsFree"].exists ? app.switches["chat.handsFree"] : app.buttons["chat.handsFree"]
-        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        let toggle = openHandsFreeItem(app)
         toggle.tap()
+        // The menu closes with an animation: reopen it only once it's gone, or the closing one is read.
+        _ = toggle.waitForNonExistence(timeout: 5)
+        let again = openHandsFreeItem(app)
+        let on = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in (again.value as? String) == "1" || again.isSelected }, object: nil)
+        XCTAssertEqual(XCTWaiter().wait(for: [on], timeout: 5), .completed, "hands-free is on: \(String(describing: again.value))")
+    }
+
+    /// Opens the composer's menu and returns the hands-free item once it can be tapped (a switch or a button, by iOS version).
+    private func openHandsFreeItem(_ app: XCUIApplication) -> XCUIElement {
         app.buttons["chat.attach"].tap()
-        let again = app.switches["chat.handsFree"].exists ? app.switches["chat.handsFree"] : app.buttons["chat.handsFree"]
-        XCTAssertTrue(again.waitForExistence(timeout: 5))
-        XCTAssertTrue((again.value as? String) == "1" || again.isSelected, "hands-free is on: \(String(describing: again.value))")
+        let item = app.descendants(matching: .any).matching(identifier: "chat.handsFree")
+            .matching(NSPredicate(format: "elementType == %d OR elementType == %d",
+                                  XCUIElement.ElementType.switch.rawValue, XCUIElement.ElementType.button.rawValue)).firstMatch
+        XCTAssertTrue(item.waitForExistence(timeout: 5))
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isHittable == true"), object: item)
+        _ = XCTWaiter().wait(for: [ready], timeout: 3)
+        return item
     }
 }

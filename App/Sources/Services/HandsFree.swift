@@ -22,6 +22,7 @@ final class HandsFree: NSObject, AVSpeechSynthesizerDelegate {
     private let synthesizer = AVSpeechSynthesizer()
     private var afterSpeech: (() -> Void)?
     private var listenTask: Task<Void, Never>?
+    private var quietSpeech: Task<Void, Never>?
 
     override init() {
         super.init()
@@ -33,17 +34,37 @@ final class HandsFree: NSObject, AVSpeechSynthesizerDelegate {
         let text = SpokenText.from(markdown, codeNote: String(localized: "There is code on the screen."))
         guard !text.isEmpty else { then?(); return }
         stopSpeaking()
+        afterSpeech = then
+        isSpeaking = true
+        if Quiet.isOn { pretendToSpeak(text); return }
         configureAudio()
         let u = AVSpeechUtterance(string: text)
         u.voice = AVSpeechSynthesisVoice(language: Locale.preferredLanguages.first ?? "en-US")
         u.prefersAssistiveTechnologySettings = true
-        afterSpeech = then
-        isSpeaking = true
         synthesizer.speak(u)
+    }
+
+    /// Test runs never touch the speaker: the speech "lasts" about as long as it would, then finishes as usual.
+    private func pretendToSpeak(_ text: String) {
+        let seconds = min(4, 0.5 + Double(text.count) * 0.02)
+        quietSpeech = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(seconds))
+            guard !Task.isCancelled, let self, self.isSpeaking else { return }
+            self.finishSpeaking()
+        }
+    }
+
+    private func finishSpeaking() {
+        isSpeaking = false
+        let next = afterSpeech
+        afterSpeech = nil
+        if !Quiet.isOn { try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
+        next?()
     }
 
     func stopSpeaking() {
         afterSpeech = nil
+        quietSpeech?.cancel(); quietSpeech = nil
         if synthesizer.isSpeaking { synthesizer.stopSpeaking(at: .immediate) }
         isSpeaking = false
     }
@@ -133,12 +154,6 @@ final class HandsFree: NSObject, AVSpeechSynthesizerDelegate {
     // MARK: AVSpeechSynthesizerDelegate
 
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
-        Task { @MainActor in
-            self.isSpeaking = false
-            let next = self.afterSpeech
-            self.afterSpeech = nil
-            try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
-            next?()
-        }
+        Task { @MainActor in self.finishSpeaking() }
     }
 }
