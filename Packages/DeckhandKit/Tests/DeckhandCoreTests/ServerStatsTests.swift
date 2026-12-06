@@ -28,6 +28,7 @@ import Testing
     @Test func parsesRealOutput() throws {
         let s = try #require(ServerStats.parse(Self.sample))
         #expect(abs(s.cpu - 6.0 / 201.0) < 0.0001)
+        #expect(!s.isMac)
         #expect(s.cores == 4)
         #expect(s.load.0 == 0.29)
         #expect(s.memTotalKB == 8_388_608)

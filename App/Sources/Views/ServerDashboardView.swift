@@ -58,6 +58,7 @@ struct ServerDashboardView: View {
                             fraction: stats.cores > 0 ? min(1, stats.load.0 / Double(stats.cores)) : 0)
                         MetricCard(title: "Uptime", value: ByteFormat.duration(stats.uptime), detail: String(localized: "since last boot"), fraction: nil)
                     }
+                    if isMac { macCard }
                     VStack(spacing: 0) {
                         NavigationLink {
                             FilesView(server: server, runInTerminal: runInTerminal)
@@ -74,36 +75,38 @@ struct ServerDashboardView: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("dashboard.vault")
-                        Divider().padding(.leading, 58)
-                        NavigationLink {
-                            ProcessesView(server: server)
-                        } label: {
-                            ManageRow(title: "Processes", subtitle: "What uses CPU and memory; end stuck processes", symbol: "cpu")
+                        if !isMac {   // Linux only: systemd, /proc, apt, ufw …
+                            Divider().padding(.leading, 58)
+                            NavigationLink {
+                                ProcessesView(server: server)
+                            } label: {
+                                ManageRow(title: "Processes", subtitle: "What uses CPU and memory; end stuck processes", symbol: "cpu")
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("dashboard.processes")
+                            Divider().padding(.leading, 58)
+                            NavigationLink {
+                                PackageUpdatesView(server: server)
+                            } label: {
+                                ManageRow(title: "Updates", subtitle: "Waiting packages, security first; restart hint", symbol: "arrow.down.circle")
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("dashboard.updates")
+                            Divider().padding(.leading, 58)
+                            NavigationLink {
+                                ServicesView(server: server)
+                            } label: {
+                                ManageRow(title: "Services", subtitle: "systemd: status, restart, logs", symbol: "gearshape.2")
+                            }
+                            .buttonStyle(.plain)
+                            Divider().padding(.leading, 58)
+                            NavigationLink {
+                                LogsView(server: server)
+                            } label: {
+                                ManageRow(title: "Logs", subtitle: "Journal and log files: follow, search, explain", symbol: "text.alignleft")
+                            }
+                            .buttonStyle(.plain)
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("dashboard.processes")
-                        Divider().padding(.leading, 58)
-                        NavigationLink {
-                            PackageUpdatesView(server: server)
-                        } label: {
-                            ManageRow(title: "Updates", subtitle: "Waiting packages, security first; restart hint", symbol: "arrow.down.circle")
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("dashboard.updates")
-                        Divider().padding(.leading, 58)
-                        NavigationLink {
-                            ServicesView(server: server)
-                        } label: {
-                            ManageRow(title: "Services", subtitle: "systemd: status, restart, logs", symbol: "gearshape.2")
-                        }
-                        .buttonStyle(.plain)
-                        Divider().padding(.leading, 58)
-                        NavigationLink {
-                            LogsView(server: server)
-                        } label: {
-                            ManageRow(title: "Logs", subtitle: "Journal and log files: follow, search, explain", symbol: "text.alignleft")
-                        }
-                        .buttonStyle(.plain)
                         Divider().padding(.leading, 58)
                         NavigationLink {
                             DockerView(server: server)
@@ -135,14 +138,16 @@ struct ServerDashboardView: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("dashboard.deploys")
-                        Divider().padding(.leading, 58)
-                        NavigationLink {
-                            DomainsView(server: server)
-                        } label: {
-                            ManageRow(title: "Domains", subtitle: "Point a domain at a service, with HTTPS", symbol: "globe")
+                        if !isMac {   // Linux only: systemd, /proc, apt, ufw …
+                            Divider().padding(.leading, 58)
+                            NavigationLink {
+                                DomainsView(server: server)
+                            } label: {
+                                ManageRow(title: "Domains", subtitle: "Point a domain at a service, with HTTPS", symbol: "globe")
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("dashboard.domains")
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("dashboard.domains")
                         Divider().padding(.leading, 58)
                         NavigationLink {
                             DNSView(server: server)
@@ -183,14 +188,16 @@ struct ServerDashboardView: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("dashboard.apps")
-                        Divider().padding(.leading, 58)
-                        NavigationLink {
-                            LocalModelView(server: server)
-                        } label: {
-                            ManageRow(title: "Your own AI model", subtitle: "Ollama with a model that fits, private to you", symbol: "cpu")
+                        if !isMac {   // Linux only: systemd, /proc, apt, ufw …
+                            Divider().padding(.leading, 58)
+                            NavigationLink {
+                                LocalModelView(server: server)
+                            } label: {
+                                ManageRow(title: "Your own AI model", subtitle: "Ollama with a model that fits, private to you", symbol: "cpu")
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("dashboard.localModel")
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("dashboard.localModel")
                         Divider().padding(.leading, 58)
                         NavigationLink {
                             BrowserSetupView(server: server)
@@ -303,14 +310,16 @@ struct ServerDashboardView: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("dashboard.history")
-                        Divider().padding(.leading, 58)
-                        NavigationLink {
-                            ServerXrayView(server: server)
-                        } label: {
-                            ManageRow(title: "Server X-ray", subtitle: "What runs here, how it fits together, and what's risky", symbol: "rectangle.and.text.magnifyingglass")
+                        if !isMac {   // Linux only: systemd, /proc, apt, ufw …
+                            Divider().padding(.leading, 58)
+                            NavigationLink {
+                                ServerXrayView(server: server)
+                            } label: {
+                                ManageRow(title: "Server X-ray", subtitle: "What runs here, how it fits together, and what's risky", symbol: "rectangle.and.text.magnifyingglass")
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("dashboard.xray")
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("dashboard.xray")
                         Divider().padding(.leading, 58)
                         NavigationLink {
                             ScheduledTasksView(server: server)
@@ -341,37 +350,41 @@ struct ServerDashboardView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Security").font(.headline).padding(.leading, 4)
                         VStack(spacing: 0) {
-                            NavigationLink {
-                                SecurityAuditView(server: server)
-                            } label: {
-                                ManageRow(title: "Security check-up", subtitle: "A score and a list of fixes, worst first", symbol: "checkmark.shield")
+                            if !isMac {   // Linux only: systemd, /proc, apt, ufw …
+                                NavigationLink {
+                                    SecurityAuditView(server: server)
+                                } label: {
+                                    ManageRow(title: "Security check-up", subtitle: "A score and a list of fixes, worst first", symbol: "checkmark.shield")
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("dashboard.audit")
+                                if !isMac {   // Linux only: systemd, /proc, apt, ufw …
                             }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("dashboard.audit")
-                            Divider().padding(.leading, 58)
-                            NavigationLink {
-                                MalwareScanView(server: server)
-                            } label: {
-                                ManageRow(title: "Malware scans", subtitle: "Rootkits and known malware, weekly, explained", symbol: "ladybug")
+                                Divider().padding(.leading, 58)
+                                NavigationLink {
+                                    MalwareScanView(server: server)
+                                } label: {
+                                    ManageRow(title: "Malware scans", subtitle: "Rootkits and known malware, weekly, explained", symbol: "ladybug")
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("dashboard.malware")
+                                Divider().padding(.leading, 58)
+                                NavigationLink {
+                                    HardeningProfilesView(preselected: server)
+                                } label: {
+                                    ManageRow(title: "Hardening profile", subtitle: "Web server, database or home lab preset, previewed first", symbol: "shield.lefthalf.filled")
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("dashboard.profiles")
+                                Divider().padding(.leading, 58)
+                                NavigationLink {
+                                    ProvisionView(server: server)
+                                } label: {
+                                    ManageRow(title: "Secure a fresh server", subtitle: "Admin user, key login, firewall and more in one go", symbol: "sparkles.rectangle.stack")
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("dashboard.provision")
                             }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("dashboard.malware")
-                            Divider().padding(.leading, 58)
-                            NavigationLink {
-                                HardeningProfilesView(preselected: server)
-                            } label: {
-                                ManageRow(title: "Hardening profile", subtitle: "Web server, database or home lab preset, previewed first", symbol: "shield.lefthalf.filled")
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("dashboard.profiles")
-                            Divider().padding(.leading, 58)
-                            NavigationLink {
-                                ProvisionView(server: server)
-                            } label: {
-                                ManageRow(title: "Secure a fresh server", subtitle: "Admin user, key login, firewall and more in one go", symbol: "sparkles.rectangle.stack")
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("dashboard.provision")
                             Divider().padding(.leading, 58)
                             NavigationLink {
                                 ChangesView(server: server)
@@ -380,30 +393,32 @@ struct ServerDashboardView: View {
                             }
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("dashboard.changes")
-                            Divider().padding(.leading, 58)
-                            NavigationLink {
-                                SSHPortView(server: server)
-                            } label: {
-                                ManageRow(title: "SSH port", subtitle: "Move SSH off port 22 without locking yourself out", symbol: "door.left.hand.closed")
+                            if !isMac {   // Linux only: systemd, /proc, apt, ufw …
+                                Divider().padding(.leading, 58)
+                                NavigationLink {
+                                    SSHPortView(server: server)
+                                } label: {
+                                    ManageRow(title: "SSH port", subtitle: "Move SSH off port 22 without locking yourself out", symbol: "door.left.hand.closed")
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("dashboard.sshPort")
+                                Divider().padding(.leading, 58)
+                                NavigationLink {
+                                    PrivateSSHView(server: server)
+                                } label: {
+                                    ManageRow(title: "Private SSH", subtitle: "SSH only through Tailscale, closed to the internet", symbol: "point.3.connected.trianglepath.dotted")
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("dashboard.privateSSH")
+                                Divider().padding(.leading, 58)
+                                NavigationLink {
+                                    FirewallView(server: server)
+                                } label: {
+                                    ManageRow(title: "Firewall", subtitle: "Rules, presets and a check from outside", symbol: "flame")
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("dashboard.firewall")
                             }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("dashboard.sshPort")
-                            Divider().padding(.leading, 58)
-                            NavigationLink {
-                                PrivateSSHView(server: server)
-                            } label: {
-                                ManageRow(title: "Private SSH", subtitle: "SSH only through Tailscale, closed to the internet", symbol: "point.3.connected.trianglepath.dotted")
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("dashboard.privateSSH")
-                            Divider().padding(.leading, 58)
-                            NavigationLink {
-                                FirewallView(server: server)
-                            } label: {
-                                ManageRow(title: "Firewall", subtitle: "Rules, presets and a check from outside", symbol: "flame")
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("dashboard.firewall")
                             Divider().padding(.leading, 58)
                             NavigationLink {
                                 HouseRulesView(server: server)
@@ -412,54 +427,56 @@ struct ServerDashboardView: View {
                             }
                             .buttonStyle(.plain)
                             .accessibilityIdentifier("dashboard.rules")
-                            Divider().padding(.leading, 58)
-                            NavigationLink {
-                                PanicView(server: server)
-                            } label: {
-                                ManageRow(title: "Panic button", subtitle: "Think someone's in? Save evidence and lock it down", symbol: "light.beacon.max")
+                            if !isMac {   // Linux only: systemd, /proc, apt, ufw …
+                                Divider().padding(.leading, 58)
+                                NavigationLink {
+                                    PanicView(server: server)
+                                } label: {
+                                    ManageRow(title: "Panic button", subtitle: "Think someone's in? Save evidence and lock it down", symbol: "light.beacon.max")
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("dashboard.panic")
+                                Divider().padding(.leading, 58)
+                                NavigationLink {
+                                    TripwireView(server: server)
+                                } label: {
+                                    ManageRow(title: "Tripwires", subtitle: "Decoy files that tell you when someone snoops", symbol: "sensor.tag.radiowaves.forward")
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("dashboard.tripwires")
+                                Divider().padding(.leading, 58)
+                                NavigationLink {
+                                    Fail2banView(server: server)
+                                } label: {
+                                    ManageRow(title: "Blocked logins", subtitle: "fail2ban: who's banned and why", symbol: "hand.raised")
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("dashboard.fail2ban")
+                                Divider().padding(.leading, 58)
+                                NavigationLink {
+                                    LoginAlertsView(server: server)
+                                } label: {
+                                    ManageRow(title: "Login alerts", subtitle: "A push for every SSH login you don't expect", symbol: "bell.badge")
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("dashboard.loginAlerts")
+                                Divider().padding(.leading, 58)
+                                NavigationLink {
+                                    TeamView(server: server)
+                                } label: {
+                                    ManageRow(title: "People", subtitle: "Invite someone with their own account and the rights you pick", symbol: "person.2")
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("dashboard.team")
+                                Divider().padding(.leading, 58)
+                                NavigationLink {
+                                    FourEyesView(server: server)
+                                } label: {
+                                    ManageRow(title: "Four-eyes approvals", subtitle: "Risky steps wait for a second person to approve them on their own device", symbol: "person.2.badge.key")
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityIdentifier("dashboard.fourEyes")
                             }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("dashboard.panic")
-                            Divider().padding(.leading, 58)
-                            NavigationLink {
-                                TripwireView(server: server)
-                            } label: {
-                                ManageRow(title: "Tripwires", subtitle: "Decoy files that tell you when someone snoops", symbol: "sensor.tag.radiowaves.forward")
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("dashboard.tripwires")
-                            Divider().padding(.leading, 58)
-                            NavigationLink {
-                                Fail2banView(server: server)
-                            } label: {
-                                ManageRow(title: "Blocked logins", subtitle: "fail2ban: who's banned and why", symbol: "hand.raised")
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("dashboard.fail2ban")
-                            Divider().padding(.leading, 58)
-                            NavigationLink {
-                                LoginAlertsView(server: server)
-                            } label: {
-                                ManageRow(title: "Login alerts", subtitle: "A push for every SSH login you don't expect", symbol: "bell.badge")
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("dashboard.loginAlerts")
-                            Divider().padding(.leading, 58)
-                            NavigationLink {
-                                TeamView(server: server)
-                            } label: {
-                                ManageRow(title: "People", subtitle: "Invite someone with their own account and the rights you pick", symbol: "person.2")
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("dashboard.team")
-                            Divider().padding(.leading, 58)
-                            NavigationLink {
-                                FourEyesView(server: server)
-                            } label: {
-                                ManageRow(title: "Four-eyes approvals", subtitle: "Risky steps wait for a second person to approve them on their own device", symbol: "person.2.badge.key")
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityIdentifier("dashboard.fourEyes")
                         }
                         .background(Theme.card, in: RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))
                         .overlay(RoundedRectangle(cornerRadius: Theme.corner, style: .continuous).stroke(Theme.hairline))
@@ -482,24 +499,7 @@ struct ServerDashboardView: View {
                             .font(.caption).foregroundStyle(.tertiary).frame(maxWidth: .infinity)
                     }
                 } else if isMac {
-                    // A Mac with Remote Login: no /proc stats, but Xcode.
-                    VStack(alignment: .leading, spacing: 0) {
-                        Label("This server is a Mac", systemImage: "desktopcomputer").font(.headline).padding(16)
-                        Divider()
-                        NavigationLink { XcodeView(server: server) } label: {
-                            ManageRow(title: "Xcode", subtitle: "Build, test, archive and upload your apps", symbol: "hammer")
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("dashboard.xcode")
-                        Divider().padding(.leading, 16)
-                        NavigationLink { MacControlView(server: server) } label: {
-                            ManageRow(title: "Control this Mac", subtitle: "Screen, Shortcuts, apps and links, clipboard, stay awake", symbol: "macwindow")
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("dashboard.macControl")
-                    }
-                    .background(Theme.card, in: RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: Theme.corner, style: .continuous).stroke(Theme.hairline))
+                    macCard
                 } else if let error {
                     VStack(spacing: 14) {
                         ProblemView(message: error)
@@ -546,6 +546,27 @@ struct ServerDashboardView: View {
         #endif
     }
 
+    /// A Mac with Remote Login: Xcode and control of the Mac, above the tools that work there.
+    private var macCard: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Label("This server is a Mac", systemImage: "desktopcomputer").font(.headline).padding(16)
+            Divider()
+            NavigationLink { XcodeView(server: server) } label: {
+                ManageRow(title: "Xcode", subtitle: "Build, test, archive and upload your apps", symbol: "hammer")
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("dashboard.xcode")
+            Divider().padding(.leading, 16)
+            NavigationLink { MacControlView(server: server) } label: {
+                ManageRow(title: "Control this Mac", subtitle: "Screen, Shortcuts, apps and links, clipboard, stay awake", symbol: "macwindow")
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("dashboard.macControl")
+        }
+        .background(Theme.card, in: RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: Theme.corner, style: .continuous).stroke(Theme.hairline))
+    }
+
     private func percent(_ f: Double) -> String { "\(Int((f * 100).rounded())) %" }
 
     private func refresh() async {
@@ -559,6 +580,10 @@ struct ServerDashboardView: View {
                     return
                 }
                 throw ToolError.failed("This server doesn't look like Linux (no /proc).")
+            }
+            if s.isMac {
+                isMac = true
+                if !server.isMac { server.isMac = true }
             }
             stats = s
             error = nil

@@ -44,6 +44,7 @@ struct LimitedCommandTests {
 struct MacServerStatsTests {
     @Test func parsesAPercentageForCPU() throws {
         let s = try #require(ServerStats.parse("""
+        @@darwin
         @@cpupct
         12.5
         @@mem
@@ -65,6 +66,7 @@ struct MacServerStatsTests {
         #expect(s.cpu == 0.125 && s.cores == 8 && s.load.0 == 1.5 && s.uptime == 3600)
         #expect(s.memUsedFraction == 0.5)
         #expect(s.disks.map(\.mount) == ["/", "/Volumes/Backup Disk"])
+        #expect(s.isMac)
     }
 
     #if os(macOS)
@@ -75,6 +77,7 @@ struct MacServerStatsTests {
         #expect(s.uptime > 0 && s.load.0 >= 0 && (0...1).contains(s.cpu))
         let root = try #require(s.disks.first { $0.mount == "/" })
         #expect(root.usedFraction > 0.05, "the start volume counts the whole container")
+        #expect(s.isMac)
     }
     #endif
 }

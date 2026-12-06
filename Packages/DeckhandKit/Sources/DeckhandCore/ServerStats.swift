@@ -24,6 +24,8 @@ public struct ServerStats: Sendable, Hashable {
     public var swapFreeKB: Int64
     public var uptime: TimeInterval
     public var disks: [Disk]
+    /// The probe ran on macOS (a Mac with Remote Login).
+    public var isMac = false
 
     public var memUsedFraction: Double {
         memTotalKB > 0 ? Double(memTotalKB - memAvailableKB) / Double(memTotalKB) : 0
@@ -71,6 +73,7 @@ public struct ServerStats: Sendable, Hashable {
     /// volume's used space counted for the whole APFS container, as Finder shows it.
     public static let probeCommand = """
     if [ "$(uname -s)" = Darwin ]; then
+    echo '@@darwin'
     echo '@@cpupct'; top -l 2 -n 0 -s 1 2>/dev/null | awk '/^CPU usage/ { u = $3; s = $5 } END { sub("%", "", u); sub("%", "", s); print u + s }'
     echo '@@mem'; vm_stat | awk -v ps="$(sysctl -n hw.pagesize)" -v t="$(sysctl -n hw.memsize)" \\
       '/^Pages (free|inactive|speculative|purgeable):/ { a += $NF } END { printf "MemTotal: %d kB\\nMemAvailable: %d kB\\n", t / 1024, a * ps / 1024 }'
@@ -94,7 +97,7 @@ public struct ServerStats: Sendable, Hashable {
         var current = ""
         for raw in output.split(separator: "\n") {
             let line = raw.trimmingCharacters(in: .whitespaces)
-            if line.hasPrefix("@@") { current = String(line.dropFirst(2)); continue }
+            if line.hasPrefix("@@") { current = String(line.dropFirst(2)); sections[current, default: []] += []; continue }
             sections[current, default: []].append(line)
         }
         func cpuTimes(_ key: String) -> (busy: Double, total: Double)? {
@@ -138,7 +141,7 @@ public struct ServerStats: Sendable, Hashable {
             load: (loads.count > 0 ? loads[0] : 0, loads.count > 1 ? loads[1] : 0, loads.count > 2 ? loads[2] : 0),
             memTotalKB: mem["MemTotal"] ?? 0, memAvailableKB: mem["MemAvailable"] ?? 0,
             swapTotalKB: mem["SwapTotal"] ?? 0, swapFreeKB: mem["SwapFree"] ?? 0,
-            uptime: uptime, disks: disks)
+            uptime: uptime, disks: disks, isMac: sections["darwin"] != nil)
     }
 }
 
