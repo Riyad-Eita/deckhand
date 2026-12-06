@@ -14,6 +14,19 @@ enum Theme {
     static let userBubble = Color.accentColor
     static let codeBackground = Color.primary.opacity(0.05)
 
+    /// Status colors for text, badges and small marks: a darker shade in light mode and a lighter one in dark mode,
+    /// so small text keeps 4.5:1 contrast on cards, grouped backgrounds and its own tinted capsule.
+    static let ok = dynamic(light: 0x1B7430, dark: 0x30D158)
+    static let warn = dynamic(light: 0xA04B00, dark: 0xFF9F0A)
+    static let bad = dynamic(light: 0xC0271D, dark: 0xFF6961)
+
+    private static func dynamic(light: Int, dark: Int) -> Color {
+        func rgb(_ v: Int) -> UIColor {
+            UIColor(red: CGFloat(v >> 16 & 0xFF) / 255, green: CGFloat(v >> 8 & 0xFF) / 255, blue: CGFloat(v & 0xFF) / 255, alpha: 1)
+        }
+        return Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? rgb(dark) : rgb(light) })
+    }
+
     static func statusColor(_ state: Connections.State) -> Color {
         switch state {
         case .connected: .green

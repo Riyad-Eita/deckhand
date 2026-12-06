@@ -70,7 +70,7 @@ private struct ServiceRow: View {
                 Text(unit.description).font(.caption).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer()
-            Text(unit.isFailed ? "failed" : unit.sub).font(.caption).foregroundStyle(unit.isFailed ? .red : .secondary)
+            Text(unit.isFailed ? "failed" : unit.sub).font(.caption).foregroundStyle(unit.isFailed ? Theme.bad : .secondary)
         }
     }
     private var color: Color { unit.isFailed ? .red : unit.isRunning ? .green : .secondary.opacity(0.4) }
