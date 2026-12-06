@@ -13,7 +13,7 @@ import Testing
         let gh = MCPConnection(name: "GitHub", transport: .http(url: "https://api.githubcopilot.com/mcp/"))
         let fs = MCPConnection(name: "files", transport: .stdio(command: "npx -y @modelcontextprotocol/server-filesystem ~"))
         let s = ConnectionSync.script([(gh, "tok'en"), (fs, nil)])
-        #expect(s.contains("claude mcp add -s user --transport http 'github' 'https://api.githubcopilot.com/mcp/' -H \"Authorization: Bearer ${DECKHAND_MCP_GITHUB_TOKEN}\""))
+        #expect(s.contains("claude mcp add -s user --transport http 'github' 'https://api.githubcopilot.com/mcp/' -H 'Authorization: Bearer ${DECKHAND_MCP_GITHUB_TOKEN}'"), "the token's name only: Claude Code expands it")
         #expect(s.contains("codex mcp add 'github' --url 'https://api.githubcopilot.com/mcp/' --bearer-token-env-var DECKHAND_MCP_GITHUB_TOKEN"))
         #expect(s.contains("codex mcp add 'files' -- bash -lc 'npx -y @modelcontextprotocol/server-filesystem ~'"))
     }
@@ -46,9 +46,11 @@ import Testing
         }
         let first = try await run([(gh, "secret"), (wiki, nil)])
         #expect(first == ["github": [.claudeCode: true, .codex: true], "wiki": [.claudeCode: true, .codex: true]])
-        // Claude Code got the header with the token from the env file; the stubs don't read stdin, so nothing hung.
+        // Claude Code got only the variable's name (it expands it when it runs): the token is never in its arguments
+        // or its config. The stubs don't read stdin, so nothing hung.
         let claudeLog = try String(contentsOfFile: home + "/claude.log", encoding: .utf8)
-        #expect(claudeLog.contains("-H Authorization: Bearer secret"))
+        #expect(claudeLog.contains("-H Authorization: Bearer ${DECKHAND_MCP_GITHUB_TOKEN}"))
+        #expect(!claudeLog.contains("secret"))
         let env = try String(contentsOfFile: home + "/.config/deckhand/env", encoding: .utf8)
         #expect(env == "export DECKHAND_MCP_GITHUB_TOKEN='secret'\n")
         let attrs = try FileManager.default.attributesOfItem(atPath: home + "/.config/deckhand/env")

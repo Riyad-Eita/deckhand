@@ -65,7 +65,8 @@ public enum ConnectionSync {
             lines.append(
                 "grep -q 'config/deckhand/env' \(rc) 2>/dev/null || printf '\\n# deckhand\\n[ -f ~/.config/deckhand/env ] && . ~/.config/deckhand/env\\n' >> \(rc)")
         }
-        // Tokens arrive on stdin (Codex reads bearer tokens from env vars; Claude Code gets the expanded header).
+        // Tokens arrive on stdin. Codex and Claude Code both get only the variable's name and read the token from the
+        // environment when they run (Claude Code expands ${VAR} in headers): never on a command line or in their config.
         lines.append(": > \(envFile).new")
         lines.append("while IFS= read -r L && [ \"$L\" != '\(endOfTokens)' ]; do printf '%s\\n' \"$L\" >> \(envFile).new; done")
         lines.append("mv -f \(envFile).new \(envFile) && chmod 600 \(envFile)")
@@ -86,7 +87,7 @@ public enum ConnectionSync {
             switch c.transport {
             case .http(let url):
                 claude = "claude mcp add -s user --transport http \(name) \(ShellQuote.quote(url))"
-                if hasToken { claude += " -H \"Authorization: Bearer ${\(c.tokenEnvVar)}\"" }
+                if hasToken { claude += " -H 'Authorization: Bearer ${\(c.tokenEnvVar)}'" }
                 codex = "codex mcp add \(name) --url \(ShellQuote.quote(url))"
                 if hasToken { codex += " --bearer-token-env-var \(c.tokenEnvVar)" }
             case .stdio(let command):

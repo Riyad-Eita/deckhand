@@ -77,9 +77,9 @@ import Testing
 
     @Test func commandsQuoteAndResume() {
         let c = ServerCLIRun.command(.codex, prompt: "fix it's bug", workingDirectory: "~/app", sessionID: "abc", access: .edit)
-        #expect(c == "cd ~/'app' && codex exec --json --skip-git-repo-check -s workspace-write resume 'abc' 'fix it'\\''s bug' < /dev/null")
+        #expect(c == ServerCLIRun.connectionEnv + "cd ~/'app' && codex exec --json --skip-git-repo-check -s workspace-write resume 'abc' 'fix it'\\''s bug' < /dev/null")
         let k = ServerCLIRun.command(.claudeCode, prompt: "hi", workingDirectory: "/srv", sessionID: nil, access: .readOnly)
-        #expect(k == "cd '/srv' && claude -p 'hi' --output-format stream-json --verbose --include-partial-messages --permission-mode plan < /dev/null")
+        #expect(k == ServerCLIRun.connectionEnv + "cd '/srv' && claude -p 'hi' --output-format stream-json --verbose --include-partial-messages --permission-mode plan < /dev/null")
     }
 
     /// Full access: bypassPermissions for a normal login; as root (where Claude Code refuses it) every shell command is allowed.

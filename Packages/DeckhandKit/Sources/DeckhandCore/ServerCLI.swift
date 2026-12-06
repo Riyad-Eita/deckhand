@@ -82,6 +82,11 @@ public enum CLIAccess: String, Sendable, Codable, CaseIterable, Identifiable {
 
 public enum ServerCLIRun {
     /// The shell command for one headless turn. `sessionID` continues an earlier conversation.
+    /// Loads the connection tokens (MCPConnections' env file) for a run: Claude Code and Codex read MCP bearer tokens
+    /// from the environment, and a login shell only loads them through ~/.profile or ~/.bashrc, which a custom
+    /// ~/.bash_profile can skip.
+    static let connectionEnv = "[ -f ~/.config/deckhand/env ] && . ~/.config/deckhand/env; "
+
     public static func command(
         _ cli: ServerCLI, prompt: String, workingDirectory: String, sessionID: String?, access: CLIAccess, options: CLIOptions = .init()
     ) -> String {
@@ -97,7 +102,7 @@ public enum ServerCLIRun {
             case .edit: "workspace-write"
             case .full: "danger-full-access"
             }
-            var cmd = "cd \(dir) && codex exec --json --skip-git-repo-check -s \(sandbox)" + CLIModels.flags(cli, options)
+            var cmd = connectionEnv + "cd \(dir) && codex exec --json --skip-git-repo-check -s \(sandbox)" + CLIModels.flags(cli, options)
             if let sessionID { cmd += " resume \(ShellQuote.quote(sessionID))" }
             return cmd + " \(p) < /dev/null"
         case .claudeCode:
@@ -109,7 +114,7 @@ public enum ServerCLIRun {
             case .full: #"$([ "$(id -u)" = 0 ] && echo '--permission-mode acceptEdits --allowedTools Bash' || echo '--permission-mode bypassPermissions')"#
             }
             let asks = access == .edit ? options.askDirectory : nil
-            var cmd = "cd \(dir) && " + (asks.map(PermissionPrompt.prefix) ?? "")
+            var cmd = connectionEnv + "cd \(dir) && " + (asks.map(PermissionPrompt.prefix) ?? "")
                 + "claude -p \(p) --output-format stream-json --verbose --include-partial-messages \(mode)" + CLIModels.flags(cli, options)
                 + (asks != nil ? PermissionPrompt.claudeFlags : "")
             if let sessionID { cmd += " --resume \(ShellQuote.quote(sessionID))" }
