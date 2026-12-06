@@ -101,7 +101,9 @@ actor RemoteSession {
         let c = try await connected()
         for attempt in 1...20 {
             let target = FilesDomain.join(dir, FilesDomain.conflictName(name, attempt: attempt))
-            if (try? await item(at: target)) != nil { continue }
+            // Only "not there" makes a name free: a lookup that failed for another reason (connection, permissions)
+            // must not lead to writing over a file that exists.
+            do { _ = try await item(at: target); continue } catch Failure.missing {}
             try await c.uploadFile(from: url, to: target)
             return
         }
