@@ -52,11 +52,12 @@ public enum Simulators {
         udid.range(of: "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$", options: .regularExpression) != nil
     }
 
-    /// Prints the screenshot as base64 between markers (PNG).
+    /// Prints the screenshot as base64 between markers (PNG). The file is the one `mktemp` made (private to the account),
+    /// and it is removed afterwards.
     public static func screenshotCommand(_ udid: String) -> String? {
         guard valid(udid) else { return nil }
         return """
-        F=$(mktemp -t deckhand-shot).png
+        F=$(mktemp -t deckhand-shot) || { echo "@@failed no temporary file"; exit 0; }
         E=$(xcrun simctl io \(udid) screenshot --type=png "$F" 2>&1); ok=$?
         # Devices with two screens (foldables) want a display: take the first one simctl names.
         if [ $ok -ne 0 ]; then D=$(printf '%s' "$E" | grep -o -- '--display=[0-9]*' | head -n 1)
