@@ -1,6 +1,7 @@
 import CryptoKit
 import Foundation
 import NIOSSH
+import Security
 import Testing
 @testable import DeckhandSSH
 import DeckhandCore
@@ -20,6 +21,11 @@ struct SecureEnclaveKeyTests {
         #expect(pub.isValidSignature(signature, for: message))
         _ = try SSHKeys.authenticationMethod(username: "me", credential: .privateKey(made.privateKey, passphrase: nil))
         #expect(SSHKeys.fingerprint(openSSHPublicKey: made.publicKey).hasPrefix("SHA256:"))
+    }
+
+    /// Background checks run while the phone is locked: the key must work after the first unlock, on this device only.
+    @Test func usableWhileLocked() {
+        #expect(SecureEnclaveKeys.accessibility == kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly)
     }
 
     @Test func foreignHandlesAreRefused() {
