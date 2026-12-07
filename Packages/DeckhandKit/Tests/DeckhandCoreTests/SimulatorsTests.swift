@@ -32,7 +32,10 @@ struct SimulatorsTests {
         let list = try await shell.run(Simulators.listCommand, timeout: .seconds(60))
         let devices = Simulators.parse(list.stdout)
         guard let booted = devices.first(where: \.booted) else { return }
+        let count = "ls \"${TMPDIR:-/tmp}\" | grep -c '^deckhand-shot' || true"
+        let before = try await shell.run(count, timeout: .seconds(10)).stdout
         let shot = try await shell.run(Simulators.screenshotCommand(booted.udid)!, timeout: .seconds(60))
+        #expect(try await shell.run(count, timeout: .seconds(10)).stdout == before, "the temporary file stayed")
         let png = try #require(Simulators.parseScreenshot(shot.stdout), "\(shot.stdout.prefix(300)) \(shot.stderr.prefix(300))")
         #expect(png.prefix(4) == Data([0x89, 0x50, 0x4E, 0x47]))
     }
