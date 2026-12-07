@@ -15,10 +15,15 @@ public enum SecureEnclaveKeys {
 
     public static func isSecureEnclave(_ stored: String) -> Bool { stored.hasPrefix(prefix) }
 
+    /// When the chip may sign with a new key.
+    static var accessibility: CFString { kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly }
+
     /// A new key in the Secure Enclave: the stored handle and the `ecdsa-sha2-nistp256 AAAA… comment` line.
     public static func generate(comment: String) throws -> (privateKey: String, publicKey: String) {
         var error: Unmanaged<CFError>?
-        guard let access = SecAccessControlCreateWithFlags(nil, kSecAttrAccessibleWhenUnlockedThisDeviceOnly, .privateKeyUsage, &error) else {
+        // Usable after the first unlock, like the other login secrets: checks and pushes run in the background while
+        // the phone is locked. Face ID protection (KeyProtection) is a separate, stricter choice.
+        guard let access = SecAccessControlCreateWithFlags(nil, accessibility, .privateKeyUsage, &error) else {
             throw error?.takeRetainedValue() ?? SSHError.unsupportedKey("Secure Enclave")
         }
         let key = try SecureEnclave.P256.Signing.PrivateKey(accessControl: access)
