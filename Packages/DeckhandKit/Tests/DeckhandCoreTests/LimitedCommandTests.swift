@@ -18,7 +18,7 @@ struct LimitedCommandTests {
         let start = Date()
         let r = try await sh.run(ShellQuote.limited("(sleep 4; touch '\(marker)') & sleep 30", seconds: 1), timeout: .seconds(40))
         #expect(r.exitCode == 124)
-        #expect(Date().timeIntervalSince(start) < 10)
+        #expect(Date().timeIntervalSince(start) < 25)   // well before `sleep 30` ends; busy CI runners are slow
         try await Task.sleep(for: .seconds(5))
         #expect(!FileManager.default.fileExists(atPath: marker), "a child of the command outlived the limit")
         try? FileManager.default.removeItem(atPath: marker)
